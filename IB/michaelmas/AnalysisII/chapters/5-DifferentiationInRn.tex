@@ -967,6 +967,9 @@ If we take a point $a \in U$ and set $B = D^2f(a)$ for a $C^2$ function $f: U \t
     \item If $f$ has a local maximum at $x = a$, then $a$ is a critical point and $H_{f, a}$ is negative semidefinite.
   \end{enumerate}
 \end{theorem}
+\begin{remark}
+  From IB Linear Algebra, positive (or negative) definiteness of $H_{f, a}(h) = D^2f(a)[h, h]$ is equivalent to all of the eigenvalues of the symmetric matrix $(D_{i j} f(a))_{1 \leq i, j \leq n}$ being positive (or negative respectively).
+\end{remark}
 \begin{proof}[\textbf{i}]
   For a $C^2$ function $g: [0, 1] \to \R$ (i.e. where we take one-sided derivatives at the endpoints), then using integration by parts, we have:
   \[
@@ -995,7 +998,8 @@ If we take a point $a \in U$ and set $B = D^2f(a)$ for a $C^2$ function $f: U \t
     &\int_{0}^{1} (1 - t)g''(t) \d{t} \\
     &= \int_{0}^{1} (1 - t)\left[\sum_{i, j = 1}^{n} h_i h_j D_{i j} f(a + th)\right] \d{t} \\
     &= \sum_{i, j = 1}^{n} h_i h_j \left[\int_{0}^{1} (1 - t)D_{i j}f(a + th) \d{t}\right] \\
-    &= \sum_{i, j = 1}^{n} h_i h_j D_{i j}f(a) \left[\int_{0}^{1} (1 - t) \d{t}\right] + \sum_{i, j = 1}^{n} h_i h_j \left[\int_{0}^{1} (1 - t)(D_{i j}f(a + th) - D_{i j}f(a)) \d{t}\right] \\
+    &= \sum_{i, j = 1}^{n} h_i h_j D_{i j}f(a) \left[\int_{0}^{1} (1 - t) \d{t}\right] \\
+    &\hspace{0.4cm} + \sum_{i, j = 1}^{n} h_i h_j \left[\int_{0}^{1} (1 - t)(D_{i j}f(a + th) - D_{i j}f(a)) \d{t}\right] \\
     &= \frac{1}{2}\sum_{i, j = 1}^{n} h_i h_j D_{i j}f(a) + \sum_{i, j = 1}^{n} h_i h_j \left[\int_{0}^{1} (1 - t)(D_{i j}f(a + th) - D_{i j}f(a)) \d{t}\right] \\
     &= \frac{1}{2}D^2f(a)[h, h] + \underbrace{\sum_{i, j = 1}^{n} h_i h_j\left[\int_{0}^{1} (1 - t)(D_{i j}f(a + th) - D_{i j}f(a)) \d{t}\right]}_{E(h)}
   \end{align*}

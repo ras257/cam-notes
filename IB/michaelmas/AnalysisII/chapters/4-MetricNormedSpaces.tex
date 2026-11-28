@@ -1118,11 +1118,11 @@ Similarly to continuity for $f: \R \to \R$, it is useful to have a sequential ch
 \end{proof}
 There are also other ways to characterise continuity using open and closed sets.
 \begin{theorem}
-  If $(X, d)$ and $(X', d')$ are metric spaces and $f: X \to X'$, then the following are equivalent:
+  If $(X, d)$ and $(X', d')$ are metric spaces and $f: X \to X'$, then the following are equivalent: \label{ctyEquiv}
   \begin{enumerate}
     \item $f$ is continuous on $X$.
     \item $f(x_k) \to f(x)$ for every sequence $(x_k)_{k \in \N}$ on $X$ with $x_k \to x$.
-    \item $f^{-1}(V)$ is open on $X$ for every open set $V \subseteq X'$.
+    \item $f^{-1}(V)$ is open in $X$ for every open set $V \subseteq X'$.
     \item $f^{-1}(E)$ is closed for every closed set $E \subseteq X'$.
   \end{enumerate}
 \end{theorem}
@@ -1165,7 +1165,7 @@ We can also extend this more general notion of continuity to uniform continuity.
 \end{definition}
 We can also introduce an even stronger notion of continuity.
 \begin{definition}[Lipschitz]
-  We say that $f: X \to X'$ is \textit{Lipschitz} if there exists $L \in [0, \infty)$ such that:
+  We say that $f: X \to X'$ is \textit{Lipschitz} if there exists $L \in [0, \infty)$ such that: \label{lzDef}
   \[
     d'(f(x), f(y)) \leq L d(x, y)
   \]
