@@ -319,7 +319,7 @@
   \begin{align*}
     p(x_{i + 1} - x_i) &= q(x_i - x_{i - 1}) \\
     \implies (x_{i + 1} - x_i) &= \frac{q}{p} (x_i - x_{i - 1}) \\
-                               &= \left(\frac{q}{p}\right)^n (x_1 - 1)
+                               &= \left(\frac{q}{p}\right)^{i} (x_1 - 1)
   \end{align*}
   For $i \geq 1$, we can then write:
   \begin{align}
@@ -1358,7 +1358,7 @@ Or equivalently, if we treat $\pi$ is a row vector, $\pi = \pi P$.
       So for $\pi$ to be invariant we require:
       \begin{align*}
         \pi_0 &= q \pi_1 + q \pi_0 \\
-        \pi_k &= q \pi_{k - 1} + q \pi_{k + 1} \text{ for } k \geq 1
+        \pi_k &= p \pi_{k - 1} + q \pi_{k + 1} \text{ for } k \geq 1
       \end{align*}
       Upon solving, this yields:
       \[
