@@ -234,7 +234,7 @@
 \begin{remark}
   In particular, $V \neq \{\vec{0}\}$ always has an orthonormal basis because we can take any $v \in V \setminus \{\vec{0}\}$, normalise it to length 1 so that the set $\{v\}$ is orthonormal and then use the above to extend it to an orthonormal basis for $V$.
 \end{remark}
-\subsection{Orthogonal Sums and Projections}
+\subsection{Orthogonal Sums and Projections} \label{orthSumSec}
 \begin{definition}[Orthogonal direct sum]
 For an inner product space $(V, \langle \argdot, \argdot \rangle)$ and $U, W \leq V$, we say that $V$ is the \textit{orthogonal direct sum} of $U$ and $W$ if:
   \begin{enumerate}
@@ -252,7 +252,7 @@ For an inner product space $(V, \langle \argdot, \argdot \rangle)$ and $U, W \le
   \]
 \end{remark}
 \begin{lemma}
-  If $V$ is finite dimensional and $W \leq V$, then we can write $V = W \obot W^{\perp}$.
+  If $V$ is finite dimensional and $W \leq V$, then we can write $V = W \obot W^{\perp}$. \label{VOrthoSum}
 \end{lemma}
 \begin{proof}
   By definition of $W^{\perp}$, $\langle u, w \rangle = 0$ for all $u \in W$ and $v \in W^{\perp}$, so \textbf{(ii)} is satisfied.
@@ -272,7 +272,7 @@ For an inner product space $(V, \langle \argdot, \argdot \rangle)$ and $U, W \le
   Both conditions are satisfied so $V = W \obot W^{\perp}$.
 \end{proof}
 \begin{corollary}
-  If $V$ is finite dimensional then for any $W \leq V$:
+  If $V$ is finite dimensional then for any $W \leq V$: \label{VOrthoDim}
   \[
     \dim(V) = \dim(W) + \dim(W^{\perp})
   \]
@@ -370,6 +370,7 @@ For an inner product space $(V, \langle \argdot, \argdot \rangle)$ and $U, W \le
 \begin{remark}[Note]
   Henceforth, assume that $(V, \langle \argdot, \argdot \rangle_{V})$ and $(W, \langle \argdot, \argdot \rangle_{W})$ are finite dimensional inner product spaces.
 \end{remark}
+\subsection{Definitions}
 \begin{theorem}
   If $\alpha \in \mathcal{L}(V, W)$, and $B$ and $C$ are orthonormal bases for $V$ and $W$ respectively then: \label{adjUnique}
   \begin{enumerate}
@@ -479,7 +480,7 @@ For an inner product space $(V, \langle \argdot, \argdot \rangle)$ and $U, W \le
   Inner products on $\C$ are sesquilinear forms so do not have to be bilinear.
 \end{remark}
 \begin{theorem}[Riesz representation]
-  If $(V, \langle \argdot, \argdot \rangle)$ is a finite dimensional \textbf{real} inner product space, then $\varphi_{R, V}: V \to V^{*}$ is an isomorphism.
+  If $(V, \langle \argdot, \argdot \rangle)$ is a finite dimensional \textbf{real} inner product space, then $\varphi_{R, V}: V \to V^{*}$ is an isomorphism. \label{riesz}
 \end{theorem}
 \begin{proof}
   We saw in \cref{dualSize} that $\dim(V^{*}) = \dim(V)$ and so by \cref{linPidg}, it suffices to show that $\varphi_{R, V}$ is linear and injective.
@@ -491,5 +492,239 @@ For an inner product space $(V, \langle \argdot, \argdot \rangle)$ and $U, W \le
     0 = \varphi_{R, V}(v)[v] = \langle v, v \rangle
   \]
   Since $\langle \argdot, \argdot \rangle$ is positive definite, we must have $v = \vec{0}$, i.e. $\ker \varphi_{R, V}$ is trivial, so $\varphi_{R, V}$ is injective.
+\end{proof}
+\begin{remark}[Relation between the adjoint and the dual map]
+  \nonexaminable
+  Consider the following diagram:
+  \begin{center}
+  \begin{tikzpicture}
+  \node[scale=1.5] at (0, 0) {
+    \begin{tikzcd}
+      W \arrow{d}[swap]{\varphi_{R, W}} \arrow{r}{\alpha^*_\text{adj}} & V \arrow{d}{\varphi_{R, V}} \\
+      W^* \arrow{r}[swap]{\alpha^*_\text{dual}} & V^*
+    \end{tikzcd}
+  };
+  \end{tikzpicture}
+  \end{center}
+  Starting from an element $w \in W$, following the arrows round clockwise to $V^{*}$ we obtain:
+  \[
+    \varphi_{R, V} \circ \alpha^{*}_{\text{adj}}(w) \in V^{*},\ u \mapsto \langle u, \alpha^{*}(w) \rangle
+  \]
+  If we instead follow the arrows round anti-clockwise to $V^{*}$, using the definition of the dual map from \cref{dualMapDef}, we obtain:
+  \[
+    \alpha^{*}_{\text{dual}} \circ \varphi_{R, W}(w) = \varphi_{R, W}(w) \circ \alpha \in V^{*}: u \mapsto \langle \alpha(u), w \rangle
+  \]
+  By definition of the adjoint map $\langle u, \alpha^{*}(w) \rangle = \langle \alpha(u), w \rangle$ and thus:
+  \[
+    \varphi_{R, V} \circ \alpha^{*}_{\text{adj}} =  \alpha^{*}_{\text{dual}} \circ \varphi_{R, W}
+  \]
+  So for any element $w \in W$, following the arrows in either direction gives the same resulting element of $V^{*}$, we therefore say that this diagram \textit{commutes}.
+
+  In the case of $\F = \R$, by \cref{riesz}, $\varphi_{R, V}$ is an isomorphism (in particular it is invertible), so in this case we could equivalently define the adjoint to be the unique map $\alpha^{*}$ which makes the above diagram commute, i.e. given a linear map $\alpha$, we define its adjoint $\alpha^{*}_{\text{adj}}$ as:
+  \[
+    \alpha_{\text{adj}}^{*} =\varphi_{R, V}^{-1} \circ \alpha^{*}_{\text{dual}} \circ \varphi_{R, W}
+  \]
+\end{remark}
+\subsection{Self-Adjoint Maps}
+\begin{definition}[Self-Adjoint]
+  We say that $\alpha \in \mathcal{L}(V, V)$ is \textit{self-adjoint} if $\alpha^{*} = \alpha$.
+\end{definition}
+\begin{remark}[Reminder]
+  We are assuming that all mentioned vector spaces are finite dimensional.
+\end{remark}
+\begin{lemma}
+  If $V$ is over $\F = \R$ (or respectively $\F = \C$), then $\alpha \in \mathcal{L}(V, V)$ is self adjoint if and only if for some (or equivalently any) orthonormal basis $B$ for $V$, $[\alpha]^{B}_{B}$ is symmetric (or respectively Hermitian). \label{selfAdjSym}
+\end{lemma}
+\begin{proof}
+  Fix an orthonormal basis $B$ for $V$.
+  From \cref{adjUnique} \textbf{(ii)}, we have that $[\alpha^{*}]^{B}_{B} = ([\alpha]^{B}_{B})^{\dag}$.
+
+  We therefore have:
+  \begin{align*}
+    \alpha \text{ is self adjoint} &\iff [\alpha^{*}]^{B}_{B} = [\alpha]^{B}_{B} \\
+                                   &\iff ([\alpha]^{B}_{B})^{\dag} = [\alpha]^{B}_{B}
+  \end{align*}
+  which is exactly $[\alpha]^{B}_{B}$ being symmetric (or respectively Hermitian).
+\end{proof}
+\begin{example}[Orthogonal Projection]
+  For $W \leq V$ recall from \cref{orthSumSec} that $V = W \obot W^{\perp}$, i.e. each element $v \in V$ can be written uniquely as $v = w + u$ for $w \in W$ and $u \in W^{\perp}$.
+  Moreover, we can define a \textit{projection map} $\pi_{W} \in \mathcal{L}(V, V)$ given by $\pi_W(w + u) = w$.
+
+  For any $v, v' \in V$ we can uniquely write $v = w + u$ and $v = w' + u'$ where $w, w' \in W$ and $u, u' \in W$:
+  \begin{align*}
+    \langle \pi_{W}(v), v' \rangle &= \langle \pi_{W}(w + u), w' + u' \rangle \\
+                                   &= \langle w, w' + u' \rangle \\
+                                   &= \langle w, w' \rangle \text{ as $w \in W$ and $u' \in W^{\perp}$} \\
+                                   &= \langle u + w, w' \rangle \text{ as $w' \in W$ and $u \in W^{\perp}$} \\
+                                   &= \langle u + w, \pi_{W}(w' + u') \rangle \\
+                                   &= \langle v, \pi_{W}(v') \rangle
+  \end{align*}
+  So $\pi_{W}$ satisfies \cref{adjUnique} \textbf{(i)} and so by uniqueness of adjoint $\pi_{W}^{*} = \pi_sbW$, i.e. $\pi_{W}$ is self-adjoint.
+\end{example}
+\begin{lemma}
+  If $\alpha \in \mathcal{L}(V, V)$ is self-adjoint, then every eigenvalue of $\alpha$ is real. \label{selfAdjEval}
+\end{lemma}
+\begin{proof}
+  Let $\lambda$ be an arbitrary eigenvalue of $\alpha$.
+  Since $\lambda$ is an eigenvalue there exists $v \in V_{\lambda} \setminus \{\vec{0}\}$.
+  We then have:
+  \begin{align*}
+    \lambda \langle v, v \rangle &= \langle \lambda v, v \rangle \\
+                                 &= \langle \alpha(v), v \rangle \\
+                                 &= \langle v, \alpha(v) \rangle \text{ as $\alpha$ is self-adjoint} \\
+                                 &= \overline{\lambda} \langle v, v \rangle \\
+    \implies \norm{v}^2(\lambda - \overline{\lambda}) &= 0
+  \end{align*}
+  Since $v \neq \vec{0}$, $\norm{v}^2 \neq 0$ and thus $\lambda = \overline{\lambda}$, i.e. $\lambda \in \R$.
+\end{proof}
+\begin{corollary}
+  If $A \in \mathcal{M}_{n \times n}(\C)$ is Hermitian, then every eigenvalue of $A$ is real. \label{complexRealEval}
+\end{corollary}
+\begin{remark}
+  Eigenvalues of $A \in \mathcal{M}_{n \times n}(\R)$ are already all real so there is nothing to show in the case of $\F = \R$.
+\end{remark}
+\begin{proof}
+  Define the linear map $\alpha: \C^{n} \to \C^{n},\ v \mapsto Av$ on $\C$ equipped with the standard complex inner product.
+  The eigenvalues of $\alpha$ are exactly the eigenvalues of $A$ and so by \cref{complexRealEval}, they are all real.
+\end{proof}
+\begin{proposition}
+  If $\alpha \in \mathcal{L}(V, V)$ is self-adjoint, then for any $\lambda \neq \mu$ in $\F$, $\lambda$-eigenvectors of $\alpha$ and $\mu$-eigenvectors of $\alpha$ are perpendicular, that is, $V_{\lambda} \leq V_{\mu}^{\perp}$.
+\end{proposition}
+\begin{proof}
+  For $v \in V_{\lambda} \setminus \{\vec{0}\}$ and $w \in V_{\mu} \setminus \{\vec{0}\}$, we have:
+  \begin{align*}
+    \lambda \langle v, w \rangle &= \langle \lambda v, w \rangle \\
+                                 &= \langle \alpha(v), w \rangle \\
+                                 &= \langle v, \alpha(w) \rangle \text{ as $\alpha$ is self-adjoint} \\
+                                 &= \langle v, \mu w \rangle \\
+                                 &= \overline{\mu} \langle v, w \rangle \\
+                                 &= \mu \langle v, w \rangle \text{ as $\mu \in \R$ by \cref{selfAdjEval}} \\
+    \implies \langle v, w \rangle(\lambda - \mu) &= 0
+  \end{align*}
+  Since $\lambda \neq \mu$, we must have $\langle v, w \rangle = 0$.
+\end{proof}
+\subsection{Spectral Theorem}
+\begin{theorem}[Spectral theorem -- Self-adjoint maps]
+  If $\alpha \in \mathcal{L}(V, V)$ is self-adjoint, then $V$ has an orthonormal basis consisting of eigenvectors of $\alpha$ with real eigenvalues. \label{spectral}
+\end{theorem}
+To show this, we first need a few supplementary lemmas.
+\begin{lemma}
+  If $\alpha \in \mathcal{L}(V, V)$ and $W \leq V$ are such that $\alpha(W) \leq W$, then $\alpha^{*}(W^{\perp}) \leq W^{\perp}$. \label{adjPreserve}
+\end{lemma}
+\begin{remark}
+  In particular, if $\alpha$ is self adjoint, then $\alpha^{*} = \alpha$ and so $\alpha(W^{\perp}) \leq \alpha(W^{\perp})$.
+\end{remark}
+\begin{proof}
+  For any $w \in W$ and $u \in W^{\perp}$ we have:
+  \begin{align*}
+    \langle w, \alpha^{*}(u) \rangle &= \langle \alpha(w), u \rangle \text{ by definition of $\alpha^{*}$} \\
+                                     &= 0 \text{ as $\alpha(w) \in W$ and $u \in W^{\perp}$}
+  \end{align*}
+  Thus $\alpha^{*}(u) \in W^{\perp}$ for all $u \in W^{\perp}$, i.e. $\alpha^{*}(W^{\perp}) \leq W^{\perp}$.
+\end{proof}
+\begin{lemma}
+  If $\alpha \in \mathcal{L}(V, V)$ is self-adjoint, then $\alpha$ has an eigenvector. \label{eValExist}
+\end{lemma}
+\begin{proof}
+  Let $B$ be an orthonormal basis for $V$ and let $A = [\alpha]^{B}_{B}$.
+  Consider the characteristic polynomial $\chi_{A}(t)$ as a complex polynomial (i.e. one in $\C[t]$), regardless of if $\F = \R$ or $\F = \C$.
+  Then by the fundamental theorem of algebra (\cref{FTA}), $\chi_{A}$ has a root $\lambda \in \C$.
+
+  \begin{proofcases}
+    \begin{case}{$\F = \C$}
+      If $\F = \C$, then we are done as we have an eigenvalue $\lambda \in \F$ and so must have at least one associated eigenvector when the matrix is viewed over $\C$.
+    \end{case}
+    \begin{case}{$\F = \R$}
+      Since $A$ is a real matrix and $\alpha$ is self adjoint, by \cref{selfAdjSym}, we have that $A$ is symmetric (i.e. $A = A^{\trans}$).
+      Moreover, if we consider $A$ to be a matrix over $\C$, since $\lambda \in \C$ is an eigenvalue of $A$, applying \cref{complexRealEval}, we must have $\lambda \in \R$.
+
+      Since $\lambda$ is an eigenvalue of $A$ over $\C$, there must be a $\lambda$-eigenvector $v \in \C^{n} \setminus \{\vec{0}\}$.
+      We can write $v = u + iw$ for $u, w \in \R^{n}$, we then observe that:
+      \[
+        Av = Au + iAw = \lambda v = \lambda u + i \lambda w
+      \]
+      Thus since $\lambda \in \R$ and $u, w \in \R^{n}$, equating real and imaginary parts, $Au = \lambda u$ and $Aw = \lambda w$.
+      For these to be $\lambda$ eigenvectors, we first need to establish if they are non-zero.
+
+      Suppose that both $u = \vec{0}$ and $w = \vec{0}$.
+      We then have $v = \vec{0}$, which is a contradiction as $v$ is an eigenvector.
+      Thus at least one of $u$ or $w$ must be non-zero and thus is a real $\lambda$-eigenvector in $\R^{n}$.
+
+      So we have a real $\lambda$-eigenvector for $\lambda \in \R$, which is our desired eigenvector when $A$ is viewed as matrix over $\R$.
+    \end{case}
+    In either case, we were able to find an eigenvalue and eigenvector over the appropriate field, as required.
+  \end{proofcases}
+\end{proof}
+We are now equipped with the tools required need to prove the spectral theorem.
+\begin{proof}[Spectral theorem -- \cref{spectral}]
+  Appealing to \cref{eValExist}, for some $\lambda \in \F$, there must exist an $\lambda$-eigenvector $v_1 \in V \setminus \{\vec{0}\}$ of $\alpha$.
+  Since $\alpha$ is self-adjoint, by \cref{selfAdjEval}, we must have $\lambda \in \R$.
+  Moreover, since $v_1 \neq \vec{0}$, by rescaling, we can assume that $\norm{v_1} = 1$.
+
+  Since $v_1$ is an eigenvector, $\alpha(\langle v_1 \rangle) \leq \langle v_1 \rangle$.
+  Thus since $\alpha$ is self-adjoint, we can appeal to \cref{adjPreserve} to conclude that $\alpha(\langle v_1 \rangle^{\perp}) \leq \langle v_1 \rangle^{\perp}$.
+
+  We can therefore define the restriction $\alpha' = \at{\alpha}{\langle v_1 \rangle^{\perp}}: \langle v_1 \rangle^{\perp} \to \langle v_1 \rangle^{\perp}$.
+  We then observe that for any $u, w \in \langle v_1 \rangle^{\perp}$:
+  \begin{align*}
+    \langle \alpha'(u), w \rangle &= \langle \alpha(u), w \rangle \text{ as $\alpha'$ is a restriction of $\alpha$} \\
+                                  &= \langle u, \alpha(w) \rangle \text{ as $\alpha$ is self-adjoint} \\
+                                  &= \langle u, \alpha'(w) \rangle \text{ as $\alpha'$ is a restriction of $\alpha$}
+  \end{align*}
+  i.e. $\alpha'$ is also self-adjoint.
+  Moreover, Since $V$ is finite dimensional, using \cref{VOrthoDim}, we have:
+  \[
+    \dim(\langle v_1 \rangle^{\perp}) = \dim(V) - \dim(\langle v_1 \rangle) = \dim(V) - 1
+  \]
+
+  We can therefore induct on then dimension of the space.
+  If $\dim(V) = 1$, then $\{v_1\}$ is our desired orthonormal basis.
+  Otherwise, as $\dim(\langle v_1 \rangle^{\perp}) = \dim(V) - 1$ and $\alpha'$ is self-adjoint, by the induction hypothesis there exists an orthonormal basis $B'$ for $\langle v_1 \rangle^{\perp}$ consisting of eigenvectors of $\alpha'$ with real eigenvalues, which are therefore also eigenvectors of $\alpha$.
+  Finally, by \cref{VOrthoSum} we have $V = \langle v_1 \rangle \obot \langle v_1 \rangle^{\perp}$ and so $B = \{v_1\} \cup B'$ is the desired basis for $V$ consisting of eigenvalues of $\alpha$ corresponding to real eigenvalues.
+\end{proof}
+\begin{remark}[Recap]
+  Recall from IA Groups that the \textit{orthogonal group} as is defined as:
+  \[
+    O(n) = \{A \in \mathcal{M}_{n \times n}(\R): A^{\trans} A = I_n\} \leq \GL_n(\R)
+  \]
+  That is, the matrices in $\GL_n(\R)$ of which $A^{-1} = A^{\trans}$.
+
+  Moreover, we defined the \textit{unitary group} as:
+  \[
+    U(n) = \{A \in \mathcal{M}_{n \times n}(\C): A^{\dag} A = I_n\} \leq \GL_n(\C)
+  \]
+  That is, the matrices in $\GL_n(\C)$ of which $A^{-1} = A^{\dag}$.
+
+  We also saw that:
+  \begin{enumerate}
+    \item For $A \in \mathcal{M}_{n \times n}(\R)$, $A \in O(n)$ if and only if the columns of $A$ form an orthonormal basis for $\R^{n}$ with respect to the standard dot product on $\R^{n}$.
+    \item For $A \in \mathcal{M}_{n \times n}(\C)$, $A \in U(n)$ if and only if the columns of $A$ form an orthonormal basis for $\C^{n}$ with respect to the standard dot product on $\C^{n}$.
+  \end{enumerate}
+\end{remark}
+\begin{corollary}[Diagonalisability of symmetric and Hermitian matrices]
+  We have the following:
+  \begin{enumerate}
+    \item If $A \in \mathcal{M}_{n \times n}(\R)$ is symmetric, then there exists $P \in O(n)$ such that $P^{-1} AP$ is diagonal.
+    \item If $A \in \mathcal{M}_{n \times n}(\C)$ is Hermitian, then there exists $P \in U(n)$ such that $P^{-1} AP$ is diagonal and has only real entries.
+  \end{enumerate}
+\end{corollary}
+\begin{proof}
+  Since $A$ is symmetric/Hermitian, the map $\alpha: \F^{n} \to \F^{n},\ v \mapsto Av$ is self adjoint with respect to the standard dot product.
+  So by applying \cref{spectral} to $\alpha$, we obtain an orthonormal basis $B = \{v_1, \ldots, v_n\}$ for $V$ which consists of eigenvalues of $\alpha$ corresponding to the (not necessarily distinct) real eigenvalues $\lambda_1, \ldots, \lambda_n$.
+
+  Define $P$ to have $v_1, \ldots, v_n$ as its columns, i.e.:
+  \[
+    P = [v_1 \vert \cdots \vert v_n]
+  \]
+  Thus, as discussed in the above recap, if $\F = \R$, then $P \in O(n)$, and if $\F = \C$, then $P \in U(n)$.
+
+  We then see that:
+  \begin{align*}
+    AP &= [Av_1 \vert \cdots \vert Av_n] \\
+       &= [\lambda_1 v_1 \vert \cdots \vert \lambda_n v_n] \\
+       &= [v_1 \vert \cdots \vert v_n] \diag(\lambda_1, \ldots, \lambda_n) \\
+       &= P \diag(\lambda_1, \ldots, \lambda_n)
+  \end{align*}
+  So since $P$ is invertible, $P^{-1}AP = \diag(\lambda_1, \ldots, \lambda_n)$, which is diagonal and has only real entries.
 \end{proof}
 \end{document}
