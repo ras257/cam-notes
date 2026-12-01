@@ -385,9 +385,9 @@ We would like to define a higher dimensional analogue to the Fourier transform i
   \]
 \end{definition}
 As in the 1D case, there is a Fourier inversion formula, allowing us to recover the original function from its Fourier transform:
-\[
-  f(\vec{x}) = \frac{1}{(2\pi)^{n}} \int_{\R^{n}} e^{i \vec{\lambda} \cdot \vec{x}} \hat{f}(\vec{\lambda}) \d^{n}{\vec{\lambda}}
-\]
+\begin{equation}
+  f(\vec{x}) = \frac{1}{(2\pi)^{n}} \int_{\R^{n}} e^{i \vec{\lambda} \cdot \vec{x}} \hat{f}(\vec{\lambda}) \d^{n}{\vec{\lambda}} \label{RnInv}
+\end{equation}
 
 We can also define a convolution for $f, g: \R^{n} \to \C$ over $\R^{n}$ as:
 \[
@@ -421,9 +421,9 @@ Taking the Fourier transform of this, using the sampling property we obtain:
   \hat{\delta}(\vec{\lambda}) = 1 \label{FTDelta}
 \end{equation}
 So using the inversion formula, we obtain a higher dimensional analogue of the identity in \cref{deltaFormula}:
-\[
-  \delta(\vec{x}) = \frac{1}{(2\pi)^{n}} \int_{\R^{n}}  e^{i \vec{\lambda} \cdot \vec{x}} \d^{n}{\vec{\lambda}}
-\]
+\begin{equation}
+  \delta(\vec{x}) = \frac{1}{(2\pi)^{n}} \int_{\R^{n}}  e^{i \vec{\lambda} \cdot \vec{x}} \d^{n}{\vec{\lambda}} \label{deltaFormRn}
+\end{equation}
 \subsection{Higher Dimensional Gaussian}
 \begin{remark}[Recap]
   Recall from \cref{gaussSec} that if we define:
@@ -461,7 +461,7 @@ This extends to a higher dimensional Gaussian:
   \end{align*}
   which is as required.
 \end{proof}
-\section{The Green's Function for the Heat Equation in \texorpdfstring{$\R^{n}$}{higher dimensions}}
+\section{Green's Function for the Heat Equation in \texorpdfstring{$\R^{n}$}{Higher Dimensions}} \label{heatEqnRn}
 Suppose we want to solve the heat equation (\cref{heatEqn}) over $\R^{n}$ subject to a constant forcing/heating term $F(\vec{x}, t)$ and arbitrary initial heat distribution $f(\vec{x})$.
 This problem is therefore described by the following IVP:
 \[
@@ -581,16 +581,16 @@ To solve these we make use of the \textit{heat-kernel}.
   So applying inversion gives the desired result.
 \end{proof}
 Suppose we define the function:
-\[
-  G(\vec{x}, t; \vec{y}, s) = H(t - s)K_{t - s}(\vec{x} - \vec{y})
-\]
+\begin{equation}
+  G(\vec{x}, t; \vec{y}, s) = H(t - s)K_{t - s}(\vec{x} - \vec{y}) \label{heatEqnDGRn}
+\end{equation}
 where $H$ is the Heaviside step function.
 
 If we extend $F$ to $t \in \R$ by setting $F(\vec{x}, t) = 0$ for $t < 0$, then we can rewrite the solution to \textbf{(B)} as:
 \[
   u(\vec{x}, t) = \int_{-\infty}^{\infty} \int_{\R^{n}} G(\vec{x}, t; \vec{y}, s) F(\vec{y}, s) \d{\vec{y}} \d{s}
 \]
-We then call $G$ is Dirichlet Green's function for the heat equation on $\R^{n}$.
+We then call $G$ the Green's function for the heat equation on $\R^{n}$.
 It satisfies the following:
 \begin{equation}
   G_t - \kappa \Delta G = \delta(t - s) \delta(\vec{x} - \vec{y}) \label{DGRn} \tag{$\dag$}
@@ -842,4 +842,254 @@ The process for this is best explained using an example.
     u(\vec{x}) = -\frac{1}{4\pi} \int_{\Omega} \left[\frac{1}{|\vec{x} - \vec{y}|} - \frac{1}{|\vec{x} - \widetilde{\vec{y}}|}\right] F(\vec{y}) \d^3{\vec{y}}
   \]
 \end{example}
+\section{Green's Function for the Wave Equation in \texorpdfstring{$\R^{n}$}{Higher Dimensions}}
+We would like the wave equation from \cref{waveEqnSec} but instead over all of $\R^{n}$, that is, we wish to solve the IVP:
+\begin{equation}
+  \label{waveEqnRnIVP}
+  \begin{cases}
+    u_{t t} - c^2 \Delta u = F(\vec{x}, t) & \text{ for } (\vec{x}, t) \in \R^{n} \times (0, \infty) \\
+    u(\vec{x}, 0) = f(\vec{x}) & \text{ for } \vec{x} \in \R^{n} \\
+    u_t(\vec{x}, 0) = g(\vec{x}) & \text{ for } \vec{x} \in \R^{n}
+  \end{cases}
+\end{equation}
+Similarly to with the heat equation over $\R^{n}$ in \cref{heatEqnRn}, dealing with both the forcing term $F(\vec{x}, t)$ and the initial condition $f(\vec{x})$ and $g(\vec{x})$ simultaneously is difficult and so we split the above into two separate problems and then utilise superposition:
+\begin{itemize}
+  \item \textbf{Problem (A) -} Zero forcing (i.e. $F = 0$) and arbitrary initial displacement $f = f(\vec{x})$ and initial velocity $g = g(\vec{x})$.
+  \item \textbf{Problem (B) -} Zero initial displacement and velocity (i.e. $f = 0$ and $g = 0$) and arbitrary forcing $F = F(\vec{x}, t)$.
+\end{itemize}
+Similarly to how we introduced the heat kernel in \cref{heatEqnRn}, we will solve the wave equation in $\R^{n}$ using a function $\Phi_t(\vec{x})$ defined implicitly by its Fourier transform:
+\[
+  \hat{\Phi}_t(\vec{\lambda}) = \frac{\sin(ct |\vec{\lambda}|)}{c |\vec{\lambda}|}
+\]
+Inverting this using \cref{RnInv}, we see that $\Phi_t(\vec{x})$ is given explicitly by:
+\[
+  \Phi_t(\vec{x}) = \frac{1}{(2\pi)^{n}} \int_{\R^{n}} e^{i \vec{\lambda} \cdot \vec{x}} \frac{\sin(ct |\vec{\lambda}|)}{c|\vec{\lambda}|} \d^{n}{\vec{\lambda}}
+\]
+Unfortunately, this is difficult to compute in an arbitrary dimension.
+Notably, the result varies quite significantly depending on the parity of $n$.
+\begin{proposition}
+  In the case of $n = 1$, $\Phi_t(x)$ is given by:
+  \[
+    \Phi_t(x) = \frac{1}{2c}[H(x + ct) - H(x - ct)]
+  \]
+  where $H$ is the Heaviside step function.
+\end{proposition}
+\begin{proof}
+  To show this, we will show that the Fourier transform of the above desired expression matches that which defines $\Phi_t$.
+  We start by noting that:
+  \[
+    \frac{1}{2c}[H(x + ct) - H(x - ct)] = \begin{cases}
+    0 & x < - ct \\
+    \frac{1}{2c} & -ct < x < ct \\
+    0 & x > ct
+    \end{cases}
+  \]
+  So taking a Fourier transform of this:
+  \begin{align*}
+    \hat{\Phi}_t(\lambda) &= \frac{1}{2c} \int_{-ct}^{ct} e^{-i\lambda x} \d{x} \\
+                          &= -\frac{1}{2i\lambda c}[e^{-i\lambda ct} - e^{i \lambda ct}] \\
+                          &= \frac{\sin(c \lambda t)}{c \lambda} \\
+                          &= \frac{\sin(c t|\lambda|)}{c|\lambda|}
+  \end{align*}
+  This matches the definition of $\Phi_t$ and so the result follows by Fourier inversion.
+\end{proof}
+\begin{proposition}
+  In the case of $n = 3$, $\Phi_t(\vec{x})$ is given by:
+  \[
+    \Phi_t(\vec{x}) = \frac{1}{4\pi c |\vec{x}|}[\delta(|\vec{x}| - ct) - \delta(|\vec{x}| + ct)]
+  \]
+\end{proposition}
+\begin{proof}
+  Unlike in the case of $n = 1$, we will directly use the inversion formula to find $\hat{\Phi}(\vec{\lambda})$.
+  This is most easily done using spherical polars and so we perform the change of variables:
+  \[
+    \vec{\lambda}(r, \theta, \varphi) = (r \cos \phi \sin \theta, r \sin \phi \sin \theta, r \cos \theta)
+  \]
+  where, as usual:
+  \[
+    (r, \theta, \varphi) \in [0, \infty) \times [0, \pi] \times [0, 2\pi)
+  \]
+  For a given input $\vec{x}$, we choose to align the $\lambda_y$ axis along the $\vec{x}$ direction so that:
+  \[
+    \vec{x} \cdot \vec{\lambda} = |\vec{x}| |\vec{\lambda}| \cos \theta = |\vec{x}| r \cos \theta
+  \]
+  We will consider the integral over a ball of radius $R$, which we will then take to infinity.
+  Since we have performed a change of variables, we need to include the Jacobian $|J| = r^2 \sin \theta$:
+  \begin{align*}
+    \int_{|\vec{\lambda}| < R} \hat{\Phi}_t(\vec{\lambda}) e^{i \vec{\lambda} \cdot \vec{x}} \d^3{\vec{\lambda}} &= \int_{0}^{R}  \int_{0}^{2\pi} \int_{0}^{\pi} r^2 \sin \theta \cdot \frac{\sin(crt)}{cr} e^{i r |\vec{x}| \cos \theta} \d{\theta} \d{\phi} \d{r} \\
+                                                                                                                 &= -\frac{2\pi}{c} \int_{0}^{R} \frac{\sin(crt)}{i |\vec{x}|} \left[-\int_{0}^{\pi} ir |\vec{x}| \sin \theta \cdot e^{ir |\vec{x}| \cos \theta} \d{\theta}\right] \d{r} \\
+                                                                                                                 &= -\frac{2\pi}{c} \int_{0}^{R} \frac{\sin(crt)}{i |\vec{x}|} \left[\int_{0}^{\pi} \pderiv{}{\theta}[e^{i r |\vec{x}| \cos \theta}] \d{\theta}\right] \d{r} \\
+                                                                                                                 &= -\frac{2\pi}{c} \int_{0}^{R} \frac{\sin(crt)}{i |\vec{x}|} \left[e^{-ir|\vec{x}|} - e^{ir|\vec{x}|}\right] \d{r} \\
+                                                                                                                 &= \frac{4\pi}{c |\vec{x}|} \int_{0}^{R} \sin(crt) \left[\frac{e^{ir|\vec{x}|} - e^{-ir |\vec{x}|}}{2i}\right] \d{r}  \\
+                                                                                                                 &= \frac{4\pi}{c |\vec{x}|} \int_{0}^{R} \sin(crt) \sin(r|\vec{x}|) \d{r} \\
+                                                                                                                 &= \frac{2\pi}{c |\vec{x}|} \int_{-R}^{R} \sin(crt) \sin(r |\vec{x}|) \d{r} \text{ as the integrand is even}
+  \end{align*}
+  To deal with this product of sines, we utilise the following identity:
+  \[
+    \sin A \sin B = \frac{1}{2}[\cos(A - B) - \cos(A + B)] = \frac{1}{2}\Re[e^{i(A - B)} - e^{i(A + B)}]
+  \]
+  Thus, taking $R \to \infty$ to appeal to the inversion formula, we obtain:
+  \begin{align*}
+    \Phi_t(\vec{x}) &= \lim_{R \to \infty} \frac{1}{(2\pi)^3} \int_{|\vec{\lambda}| < R}  e^{i \vec{\lambda \cdot \vec{x}}} \hat{\Phi}_r(\vec{\lambda}) \d^3{\vec{\lambda}} \\
+                    &= \lim_{R \to \infty} \frac{1}{(2\pi)^3} \cdot \frac{\pi}{c |\vec{x}|} \Re\left[\int_{-R}^{R} e^{ir(|\vec{x}| - ct)} - e^{ir(|\vec{x}| + ct)} \d{r}\right] \\
+                    &= \frac{1}{8 \pi^2} \cdot \frac{\pi}{c |\vec{x}|} \Re\left[\int_{-\infty}^{\infty} e^{ir(|\vec{x}| - ct)} \d{r} - \int_{-\infty}^{\infty} e^{ir(|\vec{x}| + ct)} \d{r}\right] \\
+                    &= \frac{1}{8 \pi^2} \cdot \frac{\pi}{c |\vec{x}|} [2\pi \delta(|\vec{x}| - ct) - 2\pi \delta(|\vec{x}| + ct)]
+  \end{align*}
+  where in the last line we used the identity from \cref{deltaFormRn}.
+
+  Thus:
+  \[
+    \Phi_t(\vec{x}) = \frac{1}{4\pi c |\vec{x}|}[\delta(|\vec{x}| - ct) - \delta(|\vec{x}| + ct)]
+  \]
+  as required.
+\end{proof}
+We notice that in both cases of $n = 1$ and $n = 3$ that we can write $\Phi_t(\vec{x})$ as:
+\[
+  \Phi_t(\vec{x}) = \Phi^{+}_t(\vec{x}) - \Phi^{-}_t(\vec{x})
+\]
+where, for example, in the case of $n = 1$:
+\[
+  \Phi^{\pm}_t(x) = \frac{1}{2c} H(x \pm ct)
+\]
+and in the case of $n = 3$:
+\[
+  \Phi^{\pm}_t(\vec{x}) = \frac{\delta(|\vec{x}| \mp ct)}{4\pi c |\vec{x}|}
+\]
+We then call $\Phi^{+}_t$ the \textit{advanced part} of $\Phi$ and $\Phi^{-}_t(\vec{x})$ the \textit{retarded part} of $\Phi$.
+
+Observe also that in the case of $n = 3$ and $t > 0$, $\Phi^{-}_t(\vec{x}) = 0$, i.e. $\Phi_t(\vec{x}) = \Phi^{+}_t(\vec{x})$.
+\begin{proposition}
+  The solution to \textbf{(A)} is:
+  \[
+    u(\vec{x}, t) = \Phi_t \ast g(\vec{x}) + \pderiv{}{t}[\Phi_t \ast f(\vec{x})]
+  \]
+\end{proposition}
+\begin{proof}
+  Recall from \cref{waveEqnRnIVP} that for \textbf{(A)} we wish to solve:
+  \[
+    u_{t t} - c^2 \Delta u = 0 \text{ with } u(\vec{x}, 0) = f(\vec{x}) \text{ and } u_t(\vec{x}, 0) = g(\vec{x})
+  \]
+  and so taking Fourier transforms in $\vec{x}$ of both sides, using \cref{FTLP} we obtain:
+  \[
+    \hat{u}_{t t} + c^2 |\vec{\lambda}|^2\hat{u} = 0 \text{ with } \hat{u}(\vec{\vec{\lambda}}, 0) = \hat{f}(\vec{\lambda}) \text{ and } \hat{u}_t(\vec{\lambda}, 0) = \hat{g}(\vec{\lambda})
+  \]
+  Thus we have an ODE in $\hat{u}$ with respect to $t$ which has general solution:
+  \[
+    \hat{u}(\vec{\lambda}, t) = A \sin(c |\vec{\lambda}|t) + B\cos(c|\vec{\lambda}|t)
+  \]
+  Upon applying the initial conditions, we obtain that:
+  \[
+    B = \hat{f}(\vec{\lambda}) \text{ and } A = \frac{\hat{g}(\vec{\lambda})}{c |\vec{\lambda}|}
+  \]
+  and so:
+  \begin{align*}
+    \hat{u}(\vec{\lambda}, t) &= \frac{\sin(c|\vec{\lambda}|t)}{c|\vec{\lambda}|} \hat{g}(\vec{\lambda}) + \cos(c|\vec{\lambda}| t) \hat{f}(\vec{\lambda}) \\
+                              &= \hat{\Phi}_t(\vec{\lambda}) \hat{g}(\vec{\lambda}) + \pderiv{}{t}[\hat{\Phi}_t(\vec{\lambda}) \hat{f}(\vec{\lambda})] \\
+                              &= \mathcal{F}_{\vec{x} \to \vec{\lambda}}\left[\hat{\Phi}_t \ast g(\vec{x}) + \pderiv{}{t}\left[\Phi_{t} \ast f(\vec{x})\right]\right]
+  \end{align*}
+  So by inverting the Fourier transform in $\vec{x}$, we obtain:
+  \[
+    u(\vec{x}, t) = \Phi_t \ast g(\vec{x}) + \pderiv{}{t}[\Phi_t \ast f(\vec{x})]
+  \]
+  as required.
+\end{proof}
+Looking at the first part of this solution, in the case of $n = 3$ for $t > 0$ we have:
+\begin{align*}
+  \Phi_t \ast g(\vec{x}) &= \int_{\R^3} \Phi_t(\vec{y}) g(\vec{x} - \vec{y}) \d^3{\vec{y}} \\
+                         &= \int_{\R^3} \Phi^{+}_t(\vec{y}) g(\vec{x} - \vec{y}) \d^3{\vec{y}} \\
+                         &= \int_{\R^3} \frac{\delta(|\vec{y}| - ct)}{4 \pi c |\vec{y}|} g(\vec{x} - \vec{y}) \d^3{\vec{y}} \text{ as $\Phi^{-}_t = 0$ for $t > 0$} \\
+                         &= \frac{t}{4\pi (ct)^2} \int_{|\vec{y}| = ct} g(\vec{x} - \vec{y}) \d{S} \\
+                         &= t \cdot \frac{1}{4\pi (ct)^2} \int_{\partial B_{ct}(\vec{x})} g(\vec{y}) \d{S} \\
+                         &= t \cdot (\text{average of $g$ on the surface of a sphere radius $ct$ centered at $\vec{x}$})
+\end{align*}
+In fact, in general for odd $n$, $\Phi_t \ast g(\vec{x})$ is $t$ times the average over the boundary of a higher dimensional sphere.
+Interestingly, in general for even $n$, $\Phi_t \ast g(\vec{x})$ is $t$ times the average over an entire higher dimensional ball.
+\begin{remark}[Huygens principle]
+  \nonexaminable
+  The above leads to a phenomenon called \textit{Huygens principle}.
+  Suppose we have a light source constrained to a particular region.
+
+  In the case of odd $n$, as $t$ increases, the radius increases until the boundary hits the region.
+  During this region this term is non-zero and the boundary of the higher dimensional sphere intersects with the region.
+  However before and after this term is zero, leading to a ``flash'' of light as we increase $t$.
+
+  In the case of even $n$, as $t$ increases, this term is zero until the higher dimensional ball hits the boundary, then, after that point this term is always non-zero but decays over time as we average over an ever larger region.
+\end{remark}
+\begin{proposition}
+  The solution to \textbf{(B)} is:
+  \[
+    u(\vec{x}, t) = \int_{0}^{t} \int_{\R^n} \Phi_{t - s}(\vec{x} - \vec{y}) F(\vec{y}, s) \d^{n}{\vec{y}} \d{s}
+  \]
+\end{proposition}
+\begin{proof}
+  Recall from \cref{waveEqnRnIVP} that for \textbf{(B)} we wish to solve:
+  \[
+    u_{t t} - c^2 \Delta u = F(\vec{x}, t) \text{ with } u(\vec{x}, 0) = 0 \text{ and } u_t(\vec{x}, 0) = 0
+  \]
+  and so taking Fourier transforms in $\vec{x}$ of both sides, using \cref{FTLP} we obtain:
+  \[
+    \hat{u}_{t t} + c^2 |\vec{\lambda}|^2\hat{u} = \hat{F}(\vec{\lambda}, t) \text{ with } \hat{u}(\vec{\vec{\lambda}}, 0) = 0 \text{ and } \hat{u}_t(\vec{\lambda}, 0) = 0
+  \]
+  This is an inhomogeneous linear second order ODE in $t$ for $\hat{u}$.
+  To solve this, we need the Green's function for the operator:
+  \[
+    \mathcal{L} = \deriv[2]{}{t} + c^2 |\vec{\lambda}|^2
+  \]
+  We saw how to find Green's functions for initial value problems in \cref{initialGreens}.
+  Applying this method, we obtain:
+  \begin{align*}
+    G(t; s) &= \begin{cases}
+    0 & 0 < t < s \\
+    \frac{\sin(c|\vec{\lambda}|(t - s))}{c |\vec{\lambda}|} & t > s
+    \end{cases} \\
+            &= \begin{cases}
+    0 & 0 < t < s \\
+    \hat{\Phi}_{t - s}(\vec{\lambda})& t > s
+    \end{cases}
+  \end{align*}
+  So using \cref{tIVPGreen}, the solution to the ODE for $\hat{u}$ is:
+  \begin{align*}
+    \hat{u}(\vec{\lambda}, t) &= \int_{0}^{t} G(t, s) \hat{F}(\vec{\lambda}, s) \d{s} \\
+                              &= \int_{0}^{t} \hat{\Phi}_{t - s} \hat{F}(\vec{\lambda, s}) \d{s} \\
+                              &= \int_{0}^{t} \mathcal{F}_{\vec{x} \to \vec{\lambda}}[\Phi_{t - s} \ast F(\vec{x}, s)] \d{s} \text{ by the convolution theorem} \\
+                              &= \mathcal{F}_{\vec{x} \to \vec{\lambda}}\left[\int_{0}^{t} \int_{\R^{n}} \Phi_{t - s}(\vec{x} - \vec{y}) F(\vec{y}, s) \d^{n}{\vec{y}} \d{s}\right]
+  \end{align*}
+  Thus the result follows by taking inverting the Fourier transform.
+\end{proof}
+We can define a function that is similar to that of \cref{heatEqnDGRn} but instead for the wave equation.
+Suppose we define the function:
+\[
+  G(\vec{x}, t; \vec{y}, s) = H(t - s) \Phi_{t - s}(\vec{x} - \vec{y})
+\]
+where $H$ is the Heaviside step function.
+
+If we extend $F$ to $t \in \R$ by setting $F(\vec{x}, t) = 0$ for $t < 0$, then we can rewrite the solution to \textbf{(B)} as:
+\[
+  u(\vec{x}, t) = \int_{-\infty}^{\infty} \int_{\R^{n}} G(\vec{x}, t; \vec{y}, s) F(\vec{y}, s) \d^{n}{\vec{y}} \d{x}
+\]
+We then call $G(\vec{x}, t; \vec{y}, s)$ the \textit{Dirichlet Green's function for the wave operator} on $\R^{n}$.
+It satisfies the following:
+\begin{equation}
+  G_{t t} - c^2 \Delta G = \delta(\vec{x} - \vec{y})\delta(t - s) \label{DGRnWave} \tag{$\dag$}
+\end{equation}
+or equivalently by taking Fourier transforms:
+\begin{align}
+  \hat{G}_{t t} + c^2 |\vec{\lambda}|^2 \hat{G} = e^{-i \vec{\lambda} \cdot \vec{y}} \delta(t - s) \label{ODEGWave} \tag{$\star$}
+\end{align}
+
+To verify \cref{DGRnWave}, we can show that the Fourier transform of $G$ as defined satisfies \cref{ODEGWave}.
+The Fourier transform of $G$ is:
+\begin{align*}
+  \hat{G}(\vec{\lambda}, t; \vec{y}, s) &= \mathcal{F}_{\vec{x} \to \vec{\lambda}}[H(t - s)\Phi_{t - s}(\vec{x} - \vec{y})] \\
+                                        &= H(t - s) \mathcal{F}_{\vec{x} \to \vec{\lambda}} [\Phi_{t - s}(\vec{x} - \vec{y})] \\
+                                        &= H(t - s) e^{-i \vec{\lambda} \cdot \vec{y}} \mathcal{F}_{\vec{x} \to \vec{\lambda}}[\Phi_{t - s}(\vec{x})] \text{ using \cref{FTShift}} \\
+                                        &= H(t - s) e^{-i \vec{\lambda} \cdot \vec{y}} \cdot \frac{\sin(c|\vec{\lambda}|(t - s))}{c |\vec{\lambda}|}
+\end{align*}
+We can easily check that this satisfies the ODE in \cref{ODEGWave} for $s > t$ and $s < t$.
+In the case of $s = t$, we have the following:
+\begin{align*}
+  \eval{\hat{G}(\vec{\lambda}, t; \vec{y}, s)}{t = s^{-}}{t = s^{+}} &= e^{-i \vec{\lambda} \cdot \vec{y}} - 0\\
+                                                                     &= e^{-i \vec{\lambda} \cdot \vec{y}}
+\end{align*}
+Which is the same jump condition obtained when taking the integral over $t \in (s - \varepsilon, s + \varepsilon)$ of \cref{DGRnWave} and sending $\varepsilon \to 0^{+}$.
 \end{document}
