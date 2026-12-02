@@ -55,7 +55,7 @@ This has the following properties:
   \begin{align*}
     [\hat{x}, \hat{p}]\psi &= \hat{x}\hat{p}\psi - \hat{p}\hat{x}\psi \\
                            &= i\hbar x \pderiv{\psi}{x} + i\hbar\psi - i\hbar x \pderiv{\psi}{x} \\
-                           &= i\hbar x \psi
+                           &= i\hbar \psi
   \end{align*}
   and so $[\hat{x}, \hat{p}] = i\hbar \hat{I}$ where $\hat{I}$ is the \textit{identity operator}.
 \end{example}
@@ -269,7 +269,7 @@ We would like to check that $\Delta_{\psi} A$ is always real.
     (\psi, \{\hat{A}', \hat{B}'\} \psi) &= (\{\hat{A}', \hat{B}'\}^{\dag} \psi, \psi) \text{ by definition (\cref{hermConjDef})} \\
                                         &= (\{\hat{A}', \hat{B}'\} \psi, \psi) \text{ by \cref{commHerm}} \\
                                         &= (\psi, \{\hat{A}', \hat{B}'\}\psi)^{*} \text{ by hermitianity of $(\argdot, \argdot)$} \\
-    \implies (\psi, [\hat{A}', \hat{B}'] \psi) &\in \R
+    \implies (\psi, \{\hat{A}', \hat{B}'\} \psi) &\in \R
   \end{align*}
   This makes the modulus in \cref{absEqn} particularly easy to compute:
   \begin{align*}
