@@ -471,6 +471,46 @@ For an inner product space $(V, \langle \argdot, \argdot \rangle)$ and $U, W \le
   \end{align*}
   So the adjoint of $A$ is its Hermitian conjugate $A^{\dag}$.
 \end{example}
+\begin{corollary}
+  If $\alpha, \beta \in \mathcal{L}(V, W)$, and $\gamma \in \mathcal{L}(U, V)$ have adjoints $\alpha^{*}$, $\beta^{*}$, and $\gamma^{*}$ respectively, then:
+  \begin{enumerate}
+    \item For any $\lambda \in \F$, $(\alpha + \lambda \beta)^{*} = \alpha^{*} + \overline{\lambda} \beta^{*}$.
+    \item $(\beta \circ \gamma)^{*} = \gamma^{*} \circ \beta^{*}$.
+    \item If $\beta$ is an isomorphism, then $(\beta^{-1})^{*} = (\beta^{*})^{-1}$.
+  \end{enumerate}
+\end{corollary}
+\begin{proof}[\textbf{i}]
+  For any $v \in V$ and $w \in W$, we have:
+  \begin{align*}
+    \langle v, (\alpha^{*} + \overline{\lambda} \beta^{*})[w] \rangle_{V} &= \langle v, \alpha^{*}(w) + \overline{\lambda} \beta^{*}(w) \rangle_{V} \\
+                                                                          &= \langle v, \alpha^{*}(w) \rangle_V + \lambda \langle v, \beta^{*}( w) \rangle_{V} \\
+                                                                          &= \langle \alpha(v), w \rangle_{W} + \lambda \langle \beta(v), w \rangle_{W} \\
+                                                                          &= \langle \alpha(v) + \lambda \beta(v), w \rangle_{W} \\
+                                                                          &= \langle (\alpha + \lambda \beta)[v], w \rangle_{W}
+  \end{align*}
+  So by \cref{adjUnique}, $(\alpha + \lambda \beta)^{*} = \alpha^{*} + \overline{\lambda} \beta^{*}$.
+\end{proof}
+\begin{proof}[\textbf{ii}]
+  For any $u \in U$ and $w \in W$, we have:
+  \begin{align*}
+    \langle u, \gamma^{*} \circ \beta^{*}(w) \rangle_{U} &= \langle u, \gamma^{*}(\beta^{*}(w)) \rangle_{U} \\
+                                                         &= \langle \gamma(u), \beta^{*}(w) \rangle_{V} \\
+                                                         &= \langle \beta(\gamma(u)), w \rangle_{W} \\
+                                                         &= \langle \beta \circ \gamma(u), w \rangle_{W}
+  \end{align*}
+  So by \cref{adjUnique}, $(\beta \circ \gamma)^{*} = \gamma^{*} \circ \beta^{*}$.
+\end{proof}
+\begin{proof}[\textbf{iii}]
+  Applying \textbf{ii}, we have:
+  \[
+    \id_V = (\id_W)^{*} = (\beta \circ \beta^{-1})^{*} = \beta^{*} \circ (\beta^{-1})^{*}
+  \]
+  and:
+  \[
+    \id_W = (\id_V)^{*} = (\beta^{-1} \circ \beta)^{*} = (\beta^{-1})^{*} \circ \beta^{*}
+  \]
+  So $(\beta^{-1})^{*} = (\beta^{*})^{-1}$.
+\end{proof}
 \begin{remark}[Recap]
   Recall from \cref{linRightMap} that if $(V, \langle \argdot, \argdot \rangle)$ is a \textbf{real} inner product space and $\varphi(v, w) = \langle v, w \rangle$, then the map $\varphi_{R, V}: V \to V^{*}$ is linear where for any $v \in V$:
   \[
@@ -702,7 +742,7 @@ We are now equipped with the tools required need to prove the spectral theorem.
   \end{enumerate}
 \end{remark}
 \begin{corollary}[Diagonalisability of symmetric and Hermitian matrices]
-  We have the following:
+  We have the following: \label{matrixDiag}
   \begin{enumerate}
     \item If $A \in \mathcal{M}_{n \times n}(\R)$ is symmetric, then there exists $P \in O(n)$ such that $P^{-1} AP$ is diagonal.
     \item If $A \in \mathcal{M}_{n \times n}(\C)$ is Hermitian, then there exists $P \in U(n)$ such that $P^{-1} AP$ is diagonal and has only real entries.
@@ -726,5 +766,208 @@ We are now equipped with the tools required need to prove the spectral theorem.
        &= P \diag(\lambda_1, \ldots, \lambda_n)
   \end{align*}
   So since $P$ is invertible, $P^{-1}AP = \diag(\lambda_1, \ldots, \lambda_n)$, which is diagonal and has only real entries.
+\end{proof}
+\begin{corollary}
+  If $\F = \R$ (or respectively $\F = \C$) and $V$ is a finite dimensional $\F$-vector space equipped with symmetric (or respectively Hermitian) bilinear forms $\varphi, \psi: V \times V \to \F$ such that $\varphi$ is positive definite, then there exists a basis $B$ for $V$ such that $[\varphi]_B = I_n$ and $[\psi]_B$ is diagonal.
+\end{corollary}
+\begin{remark}[Warning]
+  The above not true if $\varphi$ is not positive definite.
+  For example, there is no $P \in \GL_2(\R)$ such that $PAP^{\trans}$ and $PBP^{\trans}$ are both diagonal where:
+  \[
+    A = \begin{pmatrix}
+    1 & 0 \\
+    0 & -1 \\
+    \end{pmatrix} \text{ and } B = \begin{pmatrix}
+    0 & 1 \\
+    1 & 0 \\
+    \end{pmatrix}
+  \]
+  This can be seen via direct matrix computation.
+\end{remark}
+\begin{proof}
+  Since $V$ is finite dimensional, by \cref{orthoBasis}, there exists an orthonormal basis $\widetilde{B} = \{\widetilde{b}_1, \ldots, \widetilde{b}_n\}$ for $V$ which is orthonormal with respect to $\varphi$.
+  We then have $[\varphi]_{\widetilde{B}} = I_n$.
+
+  Since $\psi$ is symmetric (or respectively hermitian), $A = [\psi]_{\widetilde{B}}$ is symmetric (or respectively Hermitian) as a matrix.
+  Thus by \cref{matrixDiag}, there exists $P \in O(n)$ (or respectively $P \in U(n)$) such that $D = PAP^{\dag}$ is diagonal.
+
+  For $i \in \{1, \ldots, n\}$, define $b_i \in V$ by its component vector in $\widetilde{B}$ as:
+  \[
+    [b_i]_{\widetilde{B}} = (\text{$i$-th row of $P$})^{\trans} = P^{\trans} e_i
+  \]
+  So using \cref{seqMam}:
+  \begin{align*}
+    \varphi(b_i, b_j) &= [b_i]_{\widetilde{B}}^{\trans} [\varphi]_{\widetilde{B}} \overline{[b_j]_{\widetilde{B}}} \\
+                      &= [b_i]_{\widetilde{B}}^{\trans} \overline{[b_j]_{\widetilde{B}}} \text{ as } [\varphi]_{\widetilde{B}} = I_n \\
+                      &= \delta_{i j} \text{ as $P$ is orthogonal/unitary}
+  \end{align*}
+  So $B = \{b_1, \ldots, b_n\}$ is an orthonormal set with respect to $\varphi$ of size $n = \dim(V)$.
+  Thus by \cref{vExpr} \textbf{(ii)}, it is linearly independent so is a basis for $V$.
+  Since it is also orthogonal with respect to $\varphi$, we still have $[\varphi]_{B} = I_n$.
+
+  By virtue of how we constructed $B$ using the diagonalisation of $A = [\psi]_{\widetilde{B}}$, $\psi$ also has a nice form in this basis.
+  Again using \cref{seqMam}, we have:
+  \begin{align*}
+    \psi(b_i, b_j) &= [b_i]^{\trans}_{\widetilde{B}} A \overline{[b_j]_{\widetilde{B}}} \\
+                   &= (P^{\trans} e_i)^{\trans} A \overline{(P^{\trans} e_j)} \\
+                   &= e^{\trans}_i (PAP^{\dag}) e_j \\
+                   &= e^{\trans}_i D e_j \\
+                   &= d_{i j}
+  \end{align*}
+  Thus $D = [\psi]_{B}$, i.e. $[\psi]_{B}$ is diagonal.
+\end{proof}
+\section{Isometries}
+\begin{definition}[Isometry]
+  We say that a linear map $\alpha \in \mathcal{L}(V, W)$ is an \textit{isometry}, if for all $v_1, v_2 \in V$ we have:
+  \[
+    \langle \alpha(v_1), \alpha(v_2) \rangle_{W} = \langle v_1, v_2 \rangle_{V}
+  \]
+\end{definition}
+\begin{remark}[Remarks]
+  \begin{enumerate}
+    \item By polarisation (\cref{polarisation} or \cref{seqPolar}), $\alpha$ is an isometry if and only if:
+      \[
+        \norm{\alpha(v)}_{W} = \norm{v}_{V}
+      \]
+      for all $v \in V$.
+    \item Further from \textbf{(i)}, $\alpha$ is an isometry if and only if it is distance preserving, i.e. for all $v_1, v_2 \in V$:
+      \[
+        \norm{\alpha(v_1) - \alpha(v_2)}_{W} = \norm{v_1 - v_2}_{V}
+      \]
+    \item By \textbf{(i)}, $\alpha(v) = 0 \iff v = \vec{0}$, so isometries are always injective but need not be surjective.
+    \item If $\alpha$ is an isometry and $E \subseteq V$ is orthonormal then for any $v_i, v_j \in E$:
+      \[
+        \langle \alpha(v_i), \alpha(v_j) \rangle_{W} = \langle v_i, v_j \rangle_{V} = \delta_{i j}
+      \]
+      So $\alpha(E) \subseteq W$ is orthonormal also.
+  \end{enumerate}
+\end{remark}
+\begin{proposition}
+  If $\alpha \in \mathcal{L}(V, W)$ is invertible, then it is an isometry if and only if $\alpha^{-1} = \alpha^{*}$ where $\alpha^{*}$ denotes the adjoint map of $\alpha$. \label{isomAdj}
+\end{proposition}
+\begin{proof}
+  We start by noting that for any $v_1, v_2 \in V$, by definition of the adjoint map:
+  \[
+    \langle \alpha(v_1), \alpha(v_2) \rangle_{W} = \langle v_1, \alpha^{*}(\alpha(v_2)) \rangle_{V}
+  \]
+  \begin{proofdirection}{Assume $\alpha$ is an isometry}
+    Since $\alpha$ is an isometry, for any $v_1, v_2 \in V$:
+    \begin{align*}
+      \langle v_1, \alpha^{*}(\alpha(v_2)) \rangle_V = \langle \alpha(v_1), \alpha(v_2) \rangle_{W} &= \langle v_1, v_2 \rangle_{V} \\
+      \implies \langle v_1, v_2 - \alpha^{*}(\alpha(v_2)) \rangle_{V} &= 0
+    \end{align*}
+    If we take $v_1 = v_2 - \alpha^{*}(\alpha(v_2))$, then:
+    \[
+      \norm{v_2 - \alpha^{*}(\alpha(v_2))}_V = 0
+    \]
+    So $\alpha^{*}(\alpha(v_2)) = v_2$ for all $v_2 \in V$ and thus $\alpha^{*} = \alpha^{-1}$.
+  \end{proofdirection}
+  \begin{proofdirection}{Assume $\alpha^{-1} = \alpha^{*}$}
+    If $\alpha^{-1} = \alpha^{*}$, then $\alpha^{*}(\alpha(v_2)) = v_2$ for all $v_2 \in V$.
+    Thus for any $v_1, v_2 \in V$, we have:
+    \[
+      \langle \alpha(v_1), \alpha(v_2) \rangle_{W} = \langle v_1, \alpha^{*}(\alpha(v_2)) \rangle_{V} = \langle v_1, v_2 \rangle_{V}
+    \]
+    i.e. $\alpha$ is an isometry.
+  \end{proofdirection}
+\end{proof}
+\begin{corollary}
+  If $\F = \R$ (or respectively $\C$), then $\alpha \in \mathcal{L}(V, V)$ is an isometry if and only if for some (or equivalently any) orthonormal basis $B$ for $V$, $[\alpha]_B$ is orthogonal (or respectively unitary).
+\end{corollary}
+\begin{proof}
+  Using \cref{adjUnique} \textbf{(ii)} and \cref{matrixComp}, we see that:
+  \[
+    [\alpha \circ \alpha^{*}]^{B}_{B} = [\alpha]^{B}_{B} [\alpha^{*}]^{B}_{B} = [\alpha]^{B}_{B} ([\alpha]^{B}_{B})^{\dag}
+  \]
+  Thus:
+  \begin{align*}
+    \alpha \text{ is an isometry} &\iff \alpha \circ \alpha^{*} = \id_V \text{ by \cref{isomAdj}} \\
+                                  &\iff I_n = [\alpha \circ \alpha^{*}]^{B}_{B} = [\alpha]^{B}_{B} ([\alpha]^{B}_{B})^{\dag} \\
+                                  &\iff [\alpha]^{B}_{B} \text{ is orthogonal (or respectively unitary)}
+  \end{align*}
+  as required.
+\end{proof}
+Our original definitions of orthogonal and unitary were for square matrices, however now we have an equivalence between isometries $\alpha \in \mathcal{L}(V, V)$ and orthogonal/unitary matrices, we can define an orthogonal group and a unitary group for linear maps.
+\begin{definition}[Orthogonal/Unitary groups of linear maps]
+  If $V$ is a finite dimensional inner product space, then:
+  \begin{enumerate}
+    \item In the case of $\F = \R$, we define the \textit{orthogonal group of $V$} as:
+      \begin{align*}
+        O(V) &= \{\alpha \in \mathcal{L}(V, V): \text{$\alpha$ is an isometry}\} \\
+             &= \{\alpha \in \mathcal{L}(V, V): \text{$[\alpha]^{B}_{B}$ is orthogonal for some orthogonal basis $B$ of $V$}\}
+      \end{align*}
+    \item In the case of $\F = \C$, we define the \textit{unitary group of $V$} as:
+      \begin{align*}
+        U(V) &= \{\alpha \in \mathcal{L}(V, V): \text{$\alpha$ is an isometry}\} \\
+             &= \{\alpha \in \mathcal{L}(V, V): \text{$[\alpha]^{B}_{B}$ is unitary for some orthogonal basis $B$ of $V$}\}
+      \end{align*}
+  \end{enumerate}
+\end{definition}
+\begin{remark}
+  If $\F = \R$ (or respectively $\F = \C$) with $\dim(V) = n$ and $B$ is an orthonormal basis for $V$, then the map:
+  \[
+    \alpha \mapsto [\alpha]^{B}_{B}
+  \]
+  defines group isomorphism $O(V) \to O(n)$ (or respectively $U(V) \to U(n)$).
+\end{remark}
+\begin{theorem}[Spectral theorem -- Unitary maps]
+  If $V$ is a finite dimensional $\C$-vector space and $\alpha \in U(V)$, then $V$ has an orthonormal basis of eigenvectors of $\alpha$ which all correspond to eigenvalues of modulus one. \label{spectralUnitary}
+\end{theorem}
+\begin{remark}[Note]
+  Instead of providing a proof of the above, we will instead prove a generalisation of this relating to \textit{normal} endomorphisms on Example Sheet 4.
+\end{remark}
+\begin{remark}
+  This does not hold for isometries of $\R$-vector spaces.
+  Consider:
+  \[
+    A = \begin{pmatrix}
+    \cos \theta & -\sin \theta \\
+    \sin \theta & \cos \theta \\
+    \end{pmatrix} \in O(2)
+  \]
+  for $\theta \in (0, \pi)$.
+  If there exists $P \in O(2)$ such that $PAP^{\trans}$ is diagonal, then $A$ is diagonalisable over $\R$ as $P^{\trans} = P^{-1}$, which is a contradiction as we saw in \cref{realNotDiag} that the eigenvalues of $A$ are non-real.
+\end{remark}
+The proof of the above is very similar to the proof for the spectral theorem for self-adjoint maps (\cref{spectral}).
+However, we note the following:
+\begin{itemize}
+  \item Since we are always working over $\C$, it is immediate that every linear map has an eigenvalue and so we no longer need \cref{eValExist}.
+  \item We can still use \cref{adjPreserve} and so $W \leq V$ with $\alpha(W) \leq W \implies \alpha^{*}(W^{\perp}) \leq W^{\perp}$.
+  \item We can no longer use \cref{complexRealEval} and so do not know that every eigenvalue of $\alpha$ is real.
+\end{itemize}
+As we can no longer use \cref{complexRealEval}, we instead introduce the following lemma:
+\begin{lemma}
+  If $(V, \langle \argdot, \argdot \rangle)$ is an inner product space and $\alpha \in \mathcal{L}(V, V)$ is an isometry, then: \label{unitLemma}
+  \begin{enumerate}
+    \item All eigenvalues $\lambda \in \F$ of $\alpha$ satisfy $|\lambda| = 1$.
+    \item Eigenvectors corresponding to distinct eigenvalues are orthogonal.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}[\textbf{i}]
+  Let $v \in V \setminus \{\vec{0}\}$ be a $\lambda$-eigenvector of $\alpha$.
+  We see that:
+  \begin{align*}
+    \langle v, v \rangle &= \langle \alpha(v), \alpha(v) \rangle \text{ as $\alpha$ is an isometry} \\
+                         &= \langle \lambda v, \lambda v \rangle \\
+                         &= \lambda \overline{\lambda} \langle v, v \rangle \\
+                         &= |\lambda|^2 \langle v, v \rangle \\
+    \implies \norm{v}^2 (|\lambda|^2 - 1) &= 0
+  \end{align*}
+  As $v \neq \vec{0}$, $\norm{v} \neq 0$ and so $|\lambda|^2 = 1 \implies |\lambda| = 1$, as required.
+\end{proof}
+\begin{proof}[\textbf{ii}]
+  Suppose that $\alpha(v) = \lambda v$ and $\alpha(w) = \mu w$ for $\lambda \neq \mu$.
+  If $\lambda = 0$ or $\mu = 0$, then the result follows trivially so assume that $\lambda \neq 0$ and $\mu \neq 0$.
+
+  We then see that:
+  \begin{align*}
+    \langle v, w \rangle &= \langle \alpha(v), \alpha(w) \rangle \text{ as $\alpha$ is an isometry} \\
+                         &= \langle \lambda v, \mu w \rangle \\
+                         &= \lambda \overline{\mu} \langle v, w \rangle \\
+                         &= \lambda \mu^{-1} \langle v, w \rangle \text{ by \textbf{(i)}} \\
+    \implies \langle v, w \rangle(\lambda \mu^{-1} - 1) &= 0
+  \end{align*}
+  Since $\lambda \neq \mu$, $\lambda \mu^{-1} \neq 1$.
+  Thus $\langle v, w \rangle = 0$, i.e. $v$ and $w$ are orthogonal.
 \end{proof}
 \end{document}
