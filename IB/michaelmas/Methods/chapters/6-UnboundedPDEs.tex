@@ -842,7 +842,7 @@ The process for this is best explained using an example.
     u(\vec{x}) = -\frac{1}{4\pi} \int_{\Omega} \left[\frac{1}{|\vec{x} - \vec{y}|} - \frac{1}{|\vec{x} - \widetilde{\vec{y}}|}\right] F(\vec{y}) \d^3{\vec{y}}
   \]
 \end{example}
-\section{Green's Function for the Wave Equation in \texorpdfstring{$\R^{n}$}{Higher Dimensions}}
+\section{Green's Function for the Wave Equation in \texorpdfstring{$\R^{n}$}{Higher Dimensions}} \label{waveEqnRn}
 We would like the wave equation from \cref{waveEqnSec} but instead over all of $\R^{n}$, that is, we wish to solve the IVP:
 \begin{equation}
   \label{waveEqnRnIVP}
@@ -852,7 +852,7 @@ We would like the wave equation from \cref{waveEqnSec} but instead over all of $
     u_t(\vec{x}, 0) = g(\vec{x}) & \text{ for } \vec{x} \in \R^{n}
   \end{cases}
 \end{equation}
-Similarly to with the heat equation over $\R^{n}$ in \cref{heatEqnRn}, dealing with both the forcing term $F(\vec{x}, t)$ and the initial condition $f(\vec{x})$ and $g(\vec{x})$ simultaneously is difficult and so we split the above into two separate problems and then utilise superposition:
+Similarly to with the heat equation over $\R^{n}$ in \cref{heatEqnRn}, dealing with both the forcing term $F(\vec{x}, t)$ and the initial conditions $f(\vec{x})$ and $g(\vec{x})$ simultaneously is difficult and so we split the above into two separate problems and then utilise superposition:
 \begin{itemize}
   \item \textbf{Problem (A) -} Zero forcing (i.e. $F = 0$) and arbitrary initial displacement $f = f(\vec{x})$ and initial velocity $g = g(\vec{x})$.
   \item \textbf{Problem (B) -} Zero initial displacement and velocity (i.e. $f = 0$ and $g = 0$) and arbitrary forcing $F = F(\vec{x}, t)$.
@@ -959,7 +959,7 @@ We then call $\Phi^{+}_t$ the \textit{advanced part} of $\Phi$ and $\Phi^{-}_t(\
 
 Observe also that in the case of $n = 3$ and $t > 0$, $\Phi^{-}_t(\vec{x}) = 0$, i.e. $\Phi_t(\vec{x}) = \Phi^{+}_t(\vec{x})$.
 \begin{proposition}
-  The solution to \textbf{(A)} is:
+  The solution to \textbf{(A)} is: \label{waveRnNoForce}
   \[
     u(\vec{x}, t) = \Phi_t \ast g(\vec{x}) + \pderiv{}{t}[\Phi_t \ast f(\vec{x})]
   \]
@@ -1016,7 +1016,7 @@ Interestingly, in general for even $n$, $\Phi_t \ast g(\vec{x})$ is $t$ times th
   In the case of even $n$, as $t$ increases, this term is zero until the higher dimensional ball hits the boundary, then, after that point this term is always non-zero but decays over time as we average over an ever larger region.
 \end{remark}
 \begin{proposition}
-  The solution to \textbf{(B)} is:
+  The solution to \textbf{(B)} is: \label{waveRnNoIC}
   \[
     u(\vec{x}, t) = \int_{0}^{t} \int_{\R^n} \Phi_{t - s}(\vec{x} - \vec{y}) F(\vec{y}, s) \d^{n}{\vec{y}} \d{s}
   \]
@@ -1092,4 +1092,274 @@ In the case of $s = t$, we have the following:
                                                                      &= e^{-i \vec{\lambda} \cdot \vec{y}}
 \end{align*}
 Which is the same jump condition obtained when taking the integral over $t \in (s - \varepsilon, s + \varepsilon)$ of \cref{DGRnWave} and sending $\varepsilon \to 0^{+}$.
+\section{The Wave Equation on the Half-Line}
+Suppose that we instead want to solve the wave equation but on the half line $x > 0$ for $x \in \R$.
+That is, we wish to solve the IBVP:
+\begin{equation}
+  \label{halfLineOrig}
+  \begin{cases}
+  v_{tt} - c^2 v_{x x} = P(x, t) & \text{ for } x > 0,\ t > 0 \\
+  v(0, t) = p(t) & \text{ for } t > 0 \\
+  v(x, 0) = q(x) & \text{ for } x > 0 \\
+  v_t(x, 0) = r(x) & \text{ for } x > 0
+  \end{cases}
+\end{equation}
+So that the initial conditions and boundary conditions are consistent, we assume the following \textit{compatibility conditions}:
+\begin{equation}
+  p(0) = q(0) \text{ and } p'(0) = r(0) \label{compatConds}
+\end{equation}
+\begin{proposition}
+  The IBVP in \cref{halfLineOrig} is equivalent to:
+  \begin{equation}
+    \label{halfLineNew}
+    \begin{cases}
+    u_{tt} - c^2 u_{x x} = F(x, t) & \text{ for } x > 0,\ t > 0 \\
+    u(0, t) = 0 & \text{ for } t > 0 \\
+    u(x, 0) = f(x) & \text{ for } x > 0 \\
+    u_t(x, 0) = g(x) & \text{ for } x > 0
+    \end{cases}
+  \end{equation}
+  where $F(0, t) = 0$ for all $t > 0$ and $f(0) = f(0) = 0$.
+\end{proposition}
+\begin{proof}
+  Suppose that $v$ is a solution of \cref{halfLineOrig}.
+  Define $u$ as:
+  \[
+    u(x, t) = v(x, t) - \left[p\left(t + \frac{x}{c}\right) + Q(t) - Q\left(t + \frac{x}{c}\right)\right]
+  \]
+  where:
+  \[
+    Q(t) = \int_{0}^{t} (t - s)P(0, s) \d{s}
+  \]
+  We observe that:
+  \begin{align*}
+    Q'(t) &= \int_{0}^{t} \pderiv{}{t}[(t - s)P(0, s)] \d{s} + 1 \cdot (t - t)P(0, t) \\
+          &= \int_{0}^{t} P(0, s) \d{s} \\
+    \implies Q''(t) &= P(0, t)
+  \end{align*}
+  In particular, $Q(0) = Q'(0) = 0$ and $Q''(t) = P(0, t)$.
+  We therefore have:
+  \begin{align*}
+    c^2 u_{x x} &= c^2 v_{x x} - c^2\left[\frac{1}{c^2}p''\left(t + \frac{x}{c}\right)  - \frac{1}{c^2}Q''\left(t + \frac{x}{c}\right)\right] \\
+                &= c^2 v_{x x} - p''\left(t + \frac{x}{c}\right) + P\left(0, t + \frac{x}{c}\right)
+  \end{align*}
+  and:
+  \begin{align*}
+    u_{t t} &= v_{t t} - p''\left(t + \frac{x}{c}\right) - Q''(t) + Q''\left(t + \frac{x}{c}\right) \\
+            &= v_{t t} - p''\left(t + \frac{x}{c}\right) - P(0, t) + P\left(0, t + \frac{x}{c}\right)
+  \end{align*}
+  So combining these:
+  \begin{align*}
+    u_{t t} - c^2 u_{x x} &= [v_{t t} - c^2 v_{x x}] - P(0, t) \\
+                          &= P(x, t) - P(0, t) \\
+                          &= F(x, t)
+  \end{align*}
+  where we define $F(x, t) = P(x, t) - P(0, t)$.
+
+  We notice that $F(0, t) = 0$ for all $t > 0$ desired.
+  Checking the boundary condition, we see that:
+  \begin{align*}
+    u(0, t) &= p(t) - [p(t) + Q(t) - Q(t)] \\
+            &= 0
+  \end{align*}
+  as desired
+
+  For the first initial condition:
+  \begin{align*}
+    u(x, 0) &= v(x, 0) - \left[p\left(\frac{x}{c}\right) + Q(0) - Q\left(\frac{x}{c}\right)\right] \\
+            &= q(x) - \left[p\left(\frac{x}{c}\right) - Q\left(\frac{x}{c}\right)\right] \equiv f(x)
+  \end{align*}
+  We see that $f$ satisfies:
+  \begin{align*}
+    f(0) &= q(0) - p(0) + Q(0) \\
+         &= q(0) - p(0) \text{ as } Q(0) = 0 \\
+         &= 0 \text{ by the compatibility conditions in \cref{compatConds}}
+  \end{align*}
+  as desired.
+
+  For the second initial condition:
+  \begin{align*}
+    u_t(x, 0) &= v_t(x, 0) - \left[p'\left(\frac{x}{c}\right) - Q'\left(\frac{x}{c}\right)\right] \\
+              &= r(x) - \left[p'\left(\frac{x}{c}\right) - Q'\left(\frac{x}{c}\right)\right] \equiv g(x)
+  \end{align*}
+  We see that $g$ satisfies:
+  \begin{align*}
+    g(0) &= r(0) - p'(0) + Q'(0) \\
+         &= r(0) - p'(0) \text{ as } Q'(0) = 0 \\
+         &= 0 \text{ by the compatibility conditions in \cref{compatConds}}
+  \end{align*}
+  as desired.
+
+  Thus $u$ satisfies \cref{halfLineNew} with $f, g$, and $F$ as defined above if and only if $v$ satisfies \cref{halfLineOrig}.
+\end{proof}
+Because of the equivalence shown in the above proof, without loss of generality, we consider only IBVPs of the simplified form in \cref{halfLineNew}.
+
+To solve the problem in \cref{halfLineNew}, similarly to with the wave equation over $\R^{n}$ in \cref{waveEqnRn}, dealing with both the forcing term $F(x, t)$ and the initial conditions $f(x)$ and $g(x)$ simultaneously is difficult and so we split the above into two separate problems and then utilise superposition:
+\begin{itemize}
+  \item \textbf{Problem (A) -} Zero forcing (i.e. $F = 0$) and arbitrary initial displacement $f = f(x)$ and initial velocity $g = g(x)$.
+  \item \textbf{Problem (B) -} Zero initial displacement and velocity (i.e. $f = 0$ and $g = 0$) and arbitrary forcing $F = F(x, t)$.
+\end{itemize}
+How can we solve \textbf{(A)}?
+We would like to make use of our solution on the full line from \cref{waveEqnRn} in the case of $n = 1$, however, we would then not know if we have the additional boundary condition $u(0, t) = 0$ for $t > 0$.
+
+We can however get round this.
+The key idea is to extend the initial position conditions to $x < 0$ so that it is ``equal and opposite'' either side of $x = 0$.
+Mathematically, we replace $f$ with its odd extension:
+\[
+  f_{\text{odd}} = \begin{cases}
+  f(x) & \text{ if } x \geq 0 \\
+  -f(-x) & \text{ if } x \leq 0
+  \end{cases}
+\]
+This is a suitable continuous initial condition since transforming the problem allowed us to assume that $f(0) = 0$.
+
+We first need a lemma about how the parity of functions changes under Fourier transforms:
+\begin{lemma}
+  If $f: \R \to \C$ and $a \in \R \setminus \{0\}$, then: \label{FTScale}
+  \begin{enumerate}
+    \item Scaling the input to $f$ by $a$ scales the input to $\hat{f}$ by $a^{-1}$:
+      \[
+        \mathcal{F}_{x \to \lambda}[f(ax)] = \frac{1}{|a|}\hat{f}\left(\frac{\lambda}{a}\right)
+      \]
+    \item Dual to \textbf{(i)}, scaling the input to $\hat{f}$ by $a$ scales the input to $f$ by $a^{-1}$:
+      \[
+        \mathcal{F}^{-1}_{\lambda \to x}[\hat{f}(a\lambda)] = \frac{1}{|a|}f\left(\frac{x}{a}\right)
+      \]
+  \end{enumerate}
+\end{lemma}
+\begin{proof}[\textbf{i}]
+  We see that:
+  \begin{align*}
+    \mathcal{F}_{x \to \lambda}[f(ax)] &= \int_{-\infty}^{\infty} e^{-i \lambda x} f(ax) \d{x} \\
+                                       &= \frac{\operatorname{sign}(a)}{a} \int_{-\infty}^{\infty} e^{-i(\lambda / a) x} f(x) \d{x} \text{ by substituting } x \mapsto \frac{x}{a} \\
+                                       &= \frac{1}{|a|} \hat{f}\left(\frac{\lambda}{a}\right)
+  \end{align*}
+  as required.
+\end{proof}
+\begin{proof}[\textbf{ii}]
+  Using \textbf{(i)} with $a \mapsto \frac{1}{a}$, we obtain:
+  \[
+    \mathcal{F}_{x \to \lambda}\left[f\left(\frac{x}{a}\right)\right] = |a| \hat{f}(a \lambda)
+  \]
+  Thus, inverting Fourier transforms we obtain:
+  \[
+    \mathcal{F}^{-1}_{\lambda \to x}[\hat{f}(a\lambda)] = \frac{1}{|a|} f\left(\frac{x}{a}\right)
+  \]
+\end{proof}
+\begin{corollary}[Parity of Fourier transforms]
+  For $f: \R \to \R$ we have: \label{FTParity}
+  \begin{enumerate}
+    \item $f(x)$ is even if and only if its Fourier transform $f(\lambda)$ is even.
+    \item $f(x)$ is odd if and only if its Fourier transform $f(\lambda)$ is odd.
+  \end{enumerate}
+\end{corollary}
+\begin{proof}[\textbf{i}]
+  \begin{proofdirection}{Assume $f$ is even}
+    Using \cref{FTScale} \textbf{(i)}, we have:
+    \[
+      \hat{f}(\lambda) = \mathcal{F}_{x \to \lambda}[f(x)] = \mathcal{F}_{x \to \lambda} [f(-x)] = \frac{1}{|-1|} \hat{f}(-\lambda) = \hat{f}(-\lambda)
+    \]
+    i.e. $\hat{f}$ is also even.
+  \end{proofdirection}
+  \begin{proofdirection}{Assume $\hat{f}$ is even}
+    Using \cref{FTScale} \textbf{(ii)}, we have:
+    \[
+      f(x) = \mathcal{F}^{-1}_{\lambda \to x}[\hat{f}(\lambda)] = \mathcal{F}^{-1}_{\lambda \to x} [\hat{f}(-\lambda)] = \frac{1}{|-1|} f(-x) = f(-x)
+    \]
+    i.e. $f$ is also even.
+  \end{proofdirection}
+\end{proof}
+\begin{proof}[\textbf{ii}]
+  \begin{proofdirection}{Assume $f$ is odd}
+    Using \cref{FTScale} \textbf{(i)}, we have:
+    \[
+      \hat{f}(\lambda) = \mathcal{F}_{x \to \lambda}[f(x)] = -\mathcal{F}_{x \to \lambda} [f(-x)] = -\frac{1}{|-1|} \hat{f}(-\lambda) = -\hat{f}(-\lambda)
+    \]
+    i.e. $\hat{f}$ is also odd.
+  \end{proofdirection}
+  \begin{proofdirection}{Assume $\hat{f}$ is even}
+    Using \cref{FTScale} \textbf{(ii)}, we have:
+    \[
+      f(x) = \mathcal{F}^{-1}_{\lambda \to x}[\hat{f}(\lambda)] = -\mathcal{F}^{-1}_{\lambda \to x} [\hat{f}(-\lambda)] = -\frac{1}{|-1|} f(-x) = -f(-x)
+    \]
+    i.e. $f$ is also odd.
+  \end{proofdirection}
+\end{proof}
+\begin{proposition}
+  The solution to \textbf{(A)} is:
+  \[
+    u(x, t) = \Phi_t \ast g_{\text{odd}}(x) + \pderiv{}{t}[\Phi_t \ast f_{\text{odd}}(x)] \text{ for } x > 0
+  \]
+\end{proposition}
+\begin{proof}
+  Consider the following problem over the full line:
+  \[
+    \begin{cases}
+    w_{t t} - c^2 w_{x x} = 0 & \text{ for } t > 0 \text{ and } x \in \R \\
+    w(x, 0) = f_{\text{odd}}(x) & \text{ for } x \in \R \\
+    w_t(x, 0) = g_{\text{odd}}(x) &  \text{ for } x \in \R
+    \end{cases}
+  \]
+  We found the solution to this problem in \cref{waveRnNoForce} with $n = 1$ and so we have a solution over the full real line:
+  \[
+    w(x, t) = \Phi_t \ast g_{\text{odd}}(x) + \pderiv{}{t}[\Phi_t \ast f_{\text{odd}}(x)]
+  \]
+  Taking Fourier transforms of this, using the convolution theorem, we obtain:
+  \[
+    \hat{w}(\lambda, t) = \hat{\Phi}_t \hat{g}_{\text{odd}}(\lambda) + \pderiv{}{t}[\hat{\Phi_t}(\lambda) \hat{f}_{\text{odd}}(\lambda)]
+  \]
+  Recall that:
+  \[
+    \hat{\Phi}_t(x) = \frac{\sin(ct|\lambda|)}{c |\lambda|} \text{ and } \pderiv{}{t} \hat{\Phi}_t(\lambda) = \cos(ct |\lambda|)
+  \]
+  which are both even.
+  Thus $\hat{w}(\lambda, t)$ is odd in $\lambda$ and hence by \cref{FTParity} \textbf{(ii)}, $w(x, t)$ is odd in $x$.
+  In particular, $w(0, t) = 0$ for all $t \in \R$, which is the desired behaviour at $x = 0$.
+
+  Thus as $f_{\text{odd}} = f$ and $g_{\text{odd}} = g$ for $x > 0$, the restriction:
+  \[
+    u(x, t) = \at{w(x, t)}{x > 0}
+  \]
+  is the solution to \textbf{(A)} since it satisfies \cref{halfLineNew} for $x > 0$ with $F = 0$.
+\end{proof}
+We can employ a similar strategy for \textbf{(B)}.
+\begin{proposition}
+  The solution to \textbf{(B)} is:
+  \[
+    u(x, t) = \int_{0}^{t} \int_{-\infty}^{\infty} \Phi_{t - s}(x - y) F_{\text{odd}}(y, s) \d{y} \d{s} \text{ for } x > 0
+  \]
+  where:
+  \[
+    F_{\text{odd}} = \begin{cases}
+    F(x, t) & \text{ if } x > 0 \text{ and } t > 0 \\
+    -F(-x, t) &  \text{ if } x \leq 0 \text{ and } t > 0
+    \end{cases}
+  \]
+\end{proposition}
+\begin{proof}
+  Consider the following problem over the full line:
+  \[
+    \begin{cases}
+    w_{t t} - c^2 w_{x x} = F_{\text{odd}}(x, t) & \text{ for } t > 0 \text{ and } x \in \R \\
+    w(x, 0) = 0 & \text{ for } x \in \R \\
+    w_t(x, 0) = 0 &  \text{ for } x \in \R
+    \end{cases}
+  \]
+  We found the solution to this problem in \cref{waveRnNoIC} with $n = 1$ and so we have a solution over the full real line:
+  \[
+    w(x, t) = \int_{0}^{t} \int_{-\infty}^{\infty} \Phi_{t - s}(x - y) F_{\text{odd}}(y, s) \d{y} \d{s}
+  \]
+  Taking Fourier transforms of this, using the convolution theorem, we obtain:
+  \[
+    \hat{w}(\lambda, t) = \int_{0}^{t} \hat{\Phi}_{t - s}(\lambda) \hat{F}_{\text{odd}}(\lambda, s) \d{s}
+  \]
+  Similarly to before $\hat{w}(\lambda, t)$ is odd in $\lambda$ and so by \cref{FTParity} \textbf{(ii)}, $\mapsto w(x, t)$ is odd in $x$.
+  In particular, $w(0, t) = 0$ for all $t \in \R$, which is the desired behaviour at $x = 0$
+
+  Thus as $F_{\text{odd}} = F$ for $x > 0$, the restriction:
+  \[
+    u(x, t) = \at{w(x, t)}{x > 0}
+  \]
+  is the solution to \textbf{(B)} since it satisfies \cref{halfLineNew} for $x > 0$ with $f = 0$ and $g = 0$.
+\end{proof}
 \end{document}
