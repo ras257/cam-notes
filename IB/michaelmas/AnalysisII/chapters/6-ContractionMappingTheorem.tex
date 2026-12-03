@@ -1,7 +1,7 @@
 \documentclass[../main.tex]{subfiles}
 \begin{document}
-\chapter{Contraction Mapping Theorem}
-\section{Statement and Proof}
+\chapter{Contraction Mapping Theorem and Applications}
+\section{Contraction Mapping Theorem}
 \begin{definition}[Contraction map]
   Let $(X, d)$ be a metric space.
   We say that a function $f: X \to X$ is a \textit{contraction map} if there exists $\lambda \in \R$ with $0 \leq \lambda < 1$ such that:
@@ -69,7 +69,7 @@
   \]
 \end{remark}
 \begin{corollary}[Contraction mapping theorem for iterates]
-  If $(X, d)$ is a non-empty complete metric space and $f: X \to X$ is such that $f^{m}$ is a contraction map for some $m \in \N$, then $f$ has a unique fixed point.
+  If $(X, d)$ is a non-empty complete metric space and $f: X \to X$ is such that $f^{m}$ is a contraction map for some $m \in \N$, then $f$ has a unique fixed point. \label{CMPIter}
 \end{corollary}
 \begin{proof}
   Since $f^{m}$ is a contraction map, applying \cref{CMT} to $f^{m}$, we obtain that there is a unique fixed point $x \in X$ such that $f^{m}(x) = x$.
@@ -89,10 +89,13 @@
 \end{definition}
 \begin{theorem}[Inverse function theorem]
   Let $U \subseteq \R^{n}$ be open, $a \in U$, and suppose that $f: U \to \R^{n}$ is $C^{1}$.
-  If $Df(a) \in \mathcal{L}(\R^{n}, \R^{n})$ is invertible, then there exists an open set $V \subseteq U$ with $a \in V$ and an open set $W \subseteq \R^{n}$ with $f(a) \in W$ such that $\at{f}{V}: V \to W$ is a diffeomorphism.
+  If $Df(a) \in \mathcal{L}(\R^{n}, \R^{n})$ is invertible, then there exists an open set $V \subseteq U$ with $a \in V$ and an open set $W \subseteq \R^{n}$ with $f(a) \in W$ such that $\at{f}{V}: V \to W$ is a diffeomorphism. \label{IFT}
 \end{theorem}
 \begin{remark}[Intuition]
-  For a $C^{1}$ map $f: U \to \R$, if the linear approximation to $f$ is invertible at a point $a$ then $f$ is invertible in near $a$.
+  For a $C^{1}$ map $f: U \to \R$, if the linear approximation to $f$ is invertible at a point $a$ then $f$ is invertible \textbf{near} $a$.
+\end{remark}
+\begin{remark}[Warning]
+  Even if $f$ is $C^{1}$ and $Df(a)$ is invertible for all $a \in U$, it is not necessarily the case that $f$ is a global diffeomorphism into its image.
 \end{remark}
 \begin{remark}
   If $A \in \mathcal{L}(\R^{n}, \R^{m})$ then for any $a, h \in \R^{n}$:
@@ -133,8 +136,329 @@
 
 
   \textbf{Bijection}\par
-  We will now show that $\at{f}{V}: V \to W$ is bijective.
+  We will now show that $\at{f}{V}: V \to W$ is bijective, i.e. for each $y \in W$, we need to find a unique $x \in V$ such that $f(x) = y$.
+  We would like to set this up as a fixed point problem so we can appeal to \cref{CMT}.
+  Given $y \in W$, if we define $T: U \to \R^{n},\ x \mapsto y + x - f(x)$, then any fixed points of $T$ satisfy:
+  \[
+    x = T(x) = y + x - f(x) \iff f(x) = y
+  \]
+  We need this fixed point to be in $V = f^{-1}(W) \cap B_r(a)$ and so we want to restrict $T$ to $B_r(a)$.
+  However $B_r(a)$ is not closed and so is not complete as a subset of $\R^{n}$.
+  We therefore instead consider the restriction of $T$ to the closure of $B_r(a)$, i.e. $\overline{B_r(a)}$:
+  \[
+    \at{T}{\overline{B_r(a)}}: \overline{B_r(a)} \to \R^{n}
+  \]
+  We will start by showing that $T$ maps back into $\overline{B_r(a)}$.
+  For all $x \in \overline{B_r(a)}$, we have:
+  \begin{align*}
+    \norm{T(x) - a} &= \norm{y + x - f(x) - a} \\
+                    &= \norm{(y - f(a)) + (f(a) - a) - (f(x) - x)} \\
+                    &\leq \norm{y - f(a)} + \norm{f(a) - a -(f(x) - x)}
+  \end{align*}
+  By the mean value inequality (\cref{MVIBall}):
+  \begin{align*}
+    \norm{f(a) - a -(f(x) - x)} &= \norm{(f - I_n)[a] - (f - I_n)[x]} \\
+                                &\leq \left[\sup_{x \in \overline{B_r(a)}}  \norm{Df(x) - I_n}_{\text{op}}\right] \norm{x - a}
+  \end{align*}
+  We showed earlier that for all $x \in B_r(a)$:
+  \[
+    \norm{Df(x) - I_n}_{\text{op}} < \frac{1}{2}
+  \]
+  Since $Df$ is continuous, for all $x \in \overline{B_r(a)}$:
+  \[
+    \norm{Df(x) - I_n}_{\text{op}} \leq \frac{1}{2}
+  \]
+  and so for all $x \in B_r(a)$:
+  \begin{align*}
+    \norm{T(x) - a} &\leq \norm{y - f(a)} + \frac{1}{2} \norm{x - a} \\
+                    &< \frac{1}{2} r + \frac{1}{2} r \text{ as } y \in W = B_{r/2}(a) \text{ and } x \in B_r(a) \\
+                    &= r
+  \end{align*}
+  So $\at{T}{\overline{B_r(a)}}$ maps into $B_r(a)$, in particular:
+  \[
+    \at{T}{\overline{B_r(a)}}: \overline{B_r(a)} \to B_r(a) \subseteq \overline{B_r(a)}
+  \]
 
-  Continued next lecture.
+  We now need to check that $\at{T}{\overline{B_r(a)}}$ is a contraction map.
+  For $x_1, x_2 \in \overline{B_r(a)}$, we use the mean value inequality again to yield:
+  \begin{align*}
+    \norm{T(x_1) - T(x_2)} &= \norm{x_1 - f(x_1) - (x_2 - f(x_2))} \\
+                           &\leq \left[\sup_{x \in \overline{B_r(a)}} \norm{Df(x) - I}_{\text{op}}\right] \norm{x_1 - x_2} \\
+                           &\leq \frac{1}{2} \norm{x_1 - x_2}
+  \end{align*}
+  Thus $\at{T}{\overline{B_r(a)}}$ is a contraction mapping into $\overline{B_r(a)}$.
+  By the contraction mapping theorem (\cref{CMT}), there exists a unique $x \in \overline{B_r(a)}$ such that $T(x) = x$.
+  Any $x' \in V$ with $f(x) = y$ must satisfy $T(x') = x'$ and so since $\at{T}{\overline{B_r(a)}}$ maps into $\overline{B_r(a)}$, by uniqueness $x' = x$.
+  So $x$ is the unique $x \in V$ with $f(x) = y$.
+
+  Thus for each $y \in W$, there exists a unique $x \in V$ such that $f(x) = y$, i.e. $f$ is bijective.
+  We can now define $g: W \to V$ to be the inverse of $\at{f}{V}$.
+
+  \textbf{Showing $g$ is Lipschitz}\par
+  Since $g$ is bijective, for any $y_1, y_2 \in W$, there exists unique $x_1, x_2 \in V$ such that $x_1 = g(y_1)$ and $x_2 = g(y_2)$.
+  We then see that:
+  \begin{align*}
+    \norm{x_1 - x_2} - \norm{f(x_1) - f(x_2)} &\leq \norm{x_1 - x_2 - (f(x_1) - f(x_2))} \\
+                                              &\leq \frac{1}{2} \norm{x_1 - x_2} \text{ as $V = f^{-1}(W) \cap B_r(a)$} \\
+    \implies \norm{x_1 - x_2} &\leq 2\norm{f(x_1) - f(x_2)} \\
+    \implies \norm{g(y_1) - g(y_2)} &\leq 2\norm{y_1 - y_2}
+  \end{align*}
+  Thus $g$ is Lipschitz.
+
+  \textbf{Showing $Df(x)$ is invertible near $a$}\par
+  By assumption, we know that $Df(x)$ is invertible at $x = a$, however we can extend this to $Df(x)$ being invertible for all $x \in B_r(a)$.
+  For any $v \in \R^{n} \setminus \{0\}$ and $x \in B_r(a)$:
+  \[
+    \norm{Df(x)v - v} \leq \frac{1}{2}\norm{v} \implies Df(x)v \neq 0
+  \]
+  So $\ker(Df(x)) = \{0\}$, i.e. $Df(x)$ is injective.
+  Thus as $Df(x) \in \mathcal{L}(\R^{n}, \R^{n})$, it is invertible as it is square.
+
+  \textbf{Showing $g$ is differentiable}\par
+  We can now show that for each $b \in W$, $g$ is differentiable at $b$ with $Dg(b) = (Df(g(b)))^{-1}$.
+  Let $c = g(b)$, $k \in \R^{n}$ and $h(k) = (Df(c))^{-1} k \in \R^{n}$.
+  We then see that:
+  \begin{align*}
+    \norm{g(b + k) - g(b) - (Df(c))^{-1}k} &= \norm{g(f(c) + k) - c - (Df(c))^{-1}k} \\
+                                           &= \norm{g(f(c) + Df(c)h) - c - h} \\
+                                           &= \norm{g(f(c + h) - o(h)) - g(f(c + h))} \\
+                                           &\leq 2\norm{f(c + h) - o(h)  - f(c + h)} \text{ as $g$ Lipschitz} \\
+                                           &= 2 o(\norm{h}) \\
+                                           &= o(k) \text{ as $k = Df(c)h$}
+  \end{align*}
+  Thus $g$ is differentiable at $b$ with $Dg(b) = (Df(g(b)))^{-1}$.
+
+  \textbf{Showing $Dg$ is continuous}\par
+  We note that:
+  \begin{itemize}
+    \item $A \mapsto A^{-1}$ is continuous in $\GL_n(\R)$
+    \item $g$ is continuous since it is differentiable
+    \item $Df$ is continuous as $f$ is $C^{1}$ by assumption
+  \end{itemize}
+  So $Dg(b) = (Df(g(b)))^{-1}$ is continuous, i.e. $g$ is $C^{1}$ also.
+\end{proof}
+\section{Implicit Function Theorem}
+\begin{remark}[Notation]
+  For $m < n$, write $\R^{n} = \R^{n - m} \times \R^{m}$ and for $v \in \R^{n}$, we will use coordinates:
+  \[
+    v = (x_1, \ldots, x_{n - m}, y_1, \ldots, y_m) \text{ where } x \in \R^{n - m} \text{ and } y \in \R^{m}
+  \]
+  Let $U \subseteq \R^{n}$ be open.
+  For differentiable $f: U \to \R^{m}$, we will write:
+  \[
+    Df(x, y) = (D_x f(x, y), D_y f(x, y)) \in \mathcal{M}_{m \times m}(\R)
+  \]
+  where:
+  \[
+    D_x f(x, y) = \left(\pderiv{f_i}{x_j}\right)_{\substack{1 \leq i \leq m \\ 1 \leq j \leq n - m}} \in \mathcal{M}_{m \times (n - m)}(\R)
+  \]
+  and:
+  \[
+    D_y f(x, y) = \left(\pderiv{f_i}{y_j}\right)_{\substack{1 \leq i \leq m \\ 1 \leq j \leq m}} \in \mathcal{M}_{m \times m}(\R)
+  \]
+\end{remark}
+\begin{theorem}[Implicit function theorem]
+  Let $U \subseteq \R^{n}$ be open and let $f: U \to \R^{m}$ where $m < n$.
+  Define the set $\Sigma$ to be the \textit{zero-locus} of $f$, that is:
+  \[
+    \Sigma = \{(x, y) \in U: f(x, y) = 0\} = f^{-1}(\{0\})
+  \]
+  We then have that if $f$ is $C^{-1}$ and $(a, b) \in \Sigma$ is such that the map $D_y f(a, b) \in \mathcal{M}_{m \times m}(\R)$ is invertible, then there exists an open set $V \subseteq U$ with $(a, b) \in V$ and an open set $W \subseteq \R^{n - m}$ with $a \in W$ and a map $g: W \to \R^{m}$ such that:
+  \[
+    \Sigma \cap V = \operatorname{graph}(g) = \{(x, g(x)): x \in W\}
+  \]
+\end{theorem}
+\begin{proof}
+  Define the map:
+  \[
+    F: U \to \R^{n} \equiv \R^{n - m} \times \R^{m},\ (x, y) \mapsto (x, f(x, y))
+  \]
+  We see that:
+  \[
+    DF(a, b) = \left(\begin{array}{c|c}
+    I_{n - m} & O \\ \hline
+    D_x f(a, b) & D_y f(a, b)
+    \end{array}\right) \in \mathcal{M}_{m \times n}(\R)
+  \]
+  In IB Linear Algebra, we saw that the determinant of block matrices of this form is given by:
+  \[
+    \det(DF(a, b)) = \det(I_{n - m}) \det(D_y f(a, b)) \neq 0
+  \]
+  So $DF(a, b)$ is invertible.
+
+  Applying the inverse function theorem (\cref{IFT}) to $F$, there exists an open set $V \subseteq U$ with $(a, b) \in V$ and an open set $Q \subseteq \R^{n}$ such that $F: V \to Q = F(V)$ is a diffeomorphism.
+  Let $G: Q \to V$ be the inverse of $F$ and write:
+  \[
+    G(x, y) = (G_1(x, y), G_2(x, y)) \in \R^{m} \text{ where } G_1 \in \R^{n - m} \text{ and } G_2 \in \R^{m}
+  \]
+  Since $F \circ G = \id_Q$, for any $(x, y) \in Q$:
+  \[
+    (x, y) = F \circ G(x, y) = (G_1(x, y), f(G_1(x, y), G_2(x, y)))
+  \]
+  That is, $G_1(x, y) = x$ and $f(G_1(x, y), G_2(x, y)) = y$ for all $(x, y) \in Q$.
+
+  Similarly, $G \circ F = \id_V$ so for any $(x, y) \in V$:
+  \[
+    (x, y) = G \circ F(x, y) = (G_1(x, f(x, y)), G_2(x, f(x, y)))
+  \]
+  That is, $G_1(x, f(x, y)) = x$ and $G_2(x, f(x, y)) = y$ for all $(x, y) \in V$.
+
+  Since $(a, b) \in \Sigma$ which is the zero-locus of $f$, $f(a, b) = 0$, in particular $F(a, b) = (a, f(a, b)) = (a, 0)$.
+  Moreover, since $(a, b) \in V$ and $F: V \to Q$, we also have $(a, 0) \in Q$.
+
+  Define:
+  \[
+    W = \{x \in \R^{n - m}: F(x, y) = (x, 0) \in Q \text{ for some } (x, y) \in V\} \subseteq \R^{n - m}
+  \]
+  $W$ is open in $\R^{n - m}$ since $F(V) = Q$ is open in $\R^{n}$.
+  Moreover, $a \in W$ as $F(a, b) = (a, 0) \in Q$.
+
+  Finally, define $g: W \to \R^{m}$ as:
+  \[
+    g(x) = G_2(x, 0)
+  \]
+  So if $(x, y) \in \Sigma \cap V$, then $f(x, y) = 0$ so $y = G_2(x, f(x, y)) = G_2(x, 0) = g(x)$, i.e. $(x, y) = (x, g(x)) \in \operatorname{graph}(g)$.
+  Conversely, if $(x, y) \in \operatorname{graph}(g)$ then $x \in W$ and $y = g(x)$.
+  As shown $x = G_1(x, y) = G_1(x, 0)$ and $y = g(x) = G_2(x, 0)$ so $(x, y) = (G_1(x, 0), G_2(x, 0)) = G(x, 0) \in V$ and:
+  \[
+    f(x, y) = f(G_1(x, 0), G_2(x, 0)) = 0
+  \]
+  i.e. $(x, y) \in \Sigma$, thus $(x, y) \in \Sigma \cap V$.
+  Thus $\Sigma \cap V = \operatorname{graph}(g)$.
+\end{proof}
+\section{Existence and Solutions to Systems of ODEs}
+Given $t_0 \in [a, b]$, $x_0 \in \R^{n}$, $R > 0$, and a continuous $F: [a, b] \times \overline{B_R(x_0)} \to \R^{n}$ where $B_R(x_0) \subseteq \R^{N}$, we consider solving the system:
+\[
+  \deriv{f}{t}(t) = F(t, f(t)) \text{ with } f(t_0) = x_0
+\]
+Writing out the components, this is a coupled system of ODEs:
+\[
+  \deriv{f_1}{t} = F_1(t, f_1(t), f_2(t), \ldots, f_n(t)),\ \ldots\ , \deriv{f_n}{t} = F_n(t, f_1(t), f_2(t), \ldots, f_n(t))
+\]
+This can be potentially very complicated, however we still have the following theorem:
+\begin{theorem}[Picard-Lindel\"of existence theorem]
+  Let $x_0 \in \R^{n}$, $R > 0$, $a, b \in \R$ with $a < b$, $t_0 \in [a, b]$, and let $F: [a, b] \times \overline{B_R(x_0)} \to \R^{n}$ be continuous.
+  Suppose further that there exists $K > 0$ such that for all $t \in [a, b]$ and $x,y \in \overline{B_R(x_0)}$:
+  \[
+    \norm{F(t, x) - F(t, y)} \leq K \norm{x - y}
+  \]
+  i.e. $F$ is Lipschitz in $x$.
+
+  We then have:
+  \begin{enumerate}
+    \item \textbf{Local Existence -} There exists an $\varepsilon > 0$ and a unique differentiable function:
+      \[
+        f: [t_0 - \varepsilon, t_0 + \varepsilon] \cap [a, b] \to \overline{B_R(x_0)}
+      \]
+      which solves the couple system, i.e.:
+      \[
+        \deriv{f}{t}(t) = F(t, f(t))\ \forall t \in [a, b] \text{ and } f(t_0) = x_0
+      \]
+    \item \textbf{Full Existence -} If we further have:
+      \[
+        \sup_{[a, b] \times \overline{B_R(x_0)}} \norm{F(t, x)} \leq \frac{R}{b - a}
+      \]
+      then there exists a unique differentiable $f: [a, b] \to \overline{B_R(x_0)}$ which solves the coupled system for all $t \in [a, b]$.
+  \end{enumerate}
+\end{theorem}
+\begin{remark}
+  Since $F$ is continuous, so are its components and so any solution is immediately $C^{1}$ over its domain.
+\end{remark}
+To prove this, we will first prove \textbf{(ii)} and then show that \textbf{(ii)}$\implies$\textbf{(i)}.
+\begin{proof}[\textbf{ii}]
+  Define the vector space of functions:
+  \[
+    X = C([a, b]; \overline{B_R(x_0)}) = \{(f: [a, b] \to \overline{B_R(x_0)}): f \text{ is continuous}\}
+  \]
+  If we take $(X, \norm{\argdot}_{\infty})$, i.e. $X$ with the supremum norm, then by \cref{compClosed}, $X$ is complete as it is a closed subset of the complete space $C([a, b]; \R^{n})$.
+  Define the map $T$ on $f \in X$ by:
+  \[
+    T(f)[t] = x_0 + \int_{t_0}^{t} F(s, f(s)) \d{s}
+  \]
+  To find the codomain of $T$, for for any $f \in X$ and $t \in [a, b]$:
+  \begin{align*}
+    \norm{T(f)[t] - x_0} &= \norm{\int_{t_0}^{t} F(s, f(s)) \d{s}} \\
+                         &\leq \abs{\int_{t_0}^{t} \norm{F(s, f(s))} \d{s}} \text{ by Example Sheet 2 Q11} \\
+                         &\leq (t - t_0) \sup_{[a, b] \times \overline{B_r(x_0)}} \norm{F} \\
+                         &\leq (b - a) \sup_{[a, b] \times \overline{B_r(x_0)}} \norm{F} \\
+                         &\leq R \text{ by assumption}
+  \end{align*}
+  So $T(f)[t] \in \overline{B_r(x_0)}$ for all $t \in [a, b]$.
+  Since $F$ is continuous, so is $T(f)[t]$ and thus $T(f) \in X$, i.e. $T: X \to X$.
+
+  We now want to show that $T$ is a contraction map.
+  For any $f_1, f_2 \in X$ and $t \in [a, b]$:
+  \begin{align*}
+    \norm{T(f_1)[t] - T(f_2)[t]} &= \norm{\int_{t_0}^{t} (F(s, f_1(s)) - F(s, f_2(s))) \d{s}} \\
+                                 &\leq \abs{\int_{t_0}^{t} \norm{F(s, f_1(s)) - F(s, f_2(s))} \d{s}} \\
+                                 &\leq K (b - a) \sup_{t \in [a, b]} \norm{f_1(t) - f_2(t)}
+  \end{align*}
+  So taking supremum of both sides over $t \in [a, b]$:
+  \begin{align*}
+    \norm{T(f_1) - T(f_2)}_{\infty} &= \sup_{t \in [a, b]} \norm{T(f_1)[t] - T(f_2)[t]} \\
+                                    &\leq K (b - a) \sup_{t \in [a, b]} \norm{f_1(t) - f_2(t)} \\
+                                    &= K (b - a) \norm{f_1 - f_2}_{\infty}
+  \end{align*}
+  We have two cases dependent on the size of $K(b - a)$.
+  \begin{proofcases}
+    \begin{case}{$K(b - a) < 1$}
+      In this case, $T: X \to X$ is already a contraction mapping so by \cref{CMT}, there exists a unique $f \in X$ such that $T(f) = f$.
+      We then observe that:
+      \[
+        f(t_0) = T(f)[t_0]  = x_0 + 0 = x_0
+      \]
+      i.e. the initial condition is satisfied.
+
+      Moreover:
+      \begin{align*}
+        T(f) = f &\iff x_0 + \int_{t_0}^{t} F(s, f(s)) \d{s} = f(t)\ \forall t \in [a, b] \text{ and } f(t_0) = x_0 \\
+                 &\iff F(t, f(t)) = \deriv{f}{t}(t)\ \forall t \in [a, b] \text{ and } f(t_0) = x_0 \\
+                 &\iff f \text{ solves the coupled system}
+      \end{align*}
+      So $f$ is the unique solution to the coupled system with $f(t_0) = x_0$.
+    \end{case}
+    \begin{case}{$K(b - a) > 1$}
+      We would like to show that if we iterate $T$ sufficiently many times, then we can appeal to \cref{CMPIter}.
+
+      We claim that for all $m \in \N$, $f_1, f_2 \in X$, and $t \in [a, b]$:
+      \[
+        \norm{T^m(f_1)[t] - T^{m}(f_2)[t]} \leq \frac{|t - t_0|^{m} K^{m}}{m!} \norm{f_1 - f_2}_{\infty}
+      \]
+      We have already shown the case of $m = 1$ in the above.
+      Proceeding by induction, for $m \geq 2$ assume that it holds true for $m - 1$.
+      Without loss of generality, we can assume $t \geq t_0$ as the result is just the negation otherwise, which is absorbed by $|\argdot|$.
+      We then have:
+      \begin{align*}
+        \norm{T^{m}(f_1)[t] - T^{m}(f_2)[t]} &\leq K \int_{t_0}^{t} T^{m - 1}(f_1)[s] - T^{m - 1}(f_2)[s] \d{s} \\
+                                             &\leq K \norm{f_1 - f_2}_{\infty} \cdot \frac{K^{m - 1}}{(m - 1)!} \int_{t_0}^{t} (s - t_0)^{m - 1} \d{s} \\
+                                             &\leq \frac{(t - t_0)^{m} K^{m}}{m!} \norm{f_1 - f_2}_{\infty} \\
+                                             &= \frac{|t - t_0|^{m} K^{m}}{m!} \norm{f_1 - f_2}_{\infty}
+      \end{align*}
+      Thus the result is true for all $m \in \N$ by induction.
+
+      Taking the supremum over $[a, b]$ of both sides:
+      \[
+        \norm{T^{m}(f_1) - T^{m}(f_2)}_{\infty} \leq \frac{(b - a)^{m} K^{m}}{m!}\norm{f_1 - f_2}_{\infty}
+      \]
+      We then observe that:
+      \[
+        \frac{(b - a)^{m} K^{m}}{m!} \to 0 \text{ as } m \to \infty
+      \]
+      In particular, it must be less than 1 for sufficiently large $m$.
+      So for such $m$, $T^{m}$ is a contraction map and thus we can use \cref{CMTIter} and conclude as in the previous case.
+    \end{case}
+  \end{proofcases}
+  In either case, we obtain a unique solution to the coupled system with $f(t_0) = x_0$, as required.
+\end{proof}
+\begin{proof}[\textbf{(ii)} $\implies$ \textbf{(i)}]
+  If we pick any $\varepsilon > 0$ with:
+  \[
+    2\varepsilon \leq \frac{R}{\sup\limits_{[a, b] \times \overline{B_R(x_0)}} \norm{F(t, x)}}
+  \]
+  and let $[a_1, b_1] = [t_0 - \varepsilon, t_0 + \varepsilon] \cap [a, b]$, then:
+  \[
+    \sup_{[a_1, b_1] \times \overline{B_R(x_0)}} \norm{F} \leq \sup_{[a, b] \times \overline{B_R(x_0)}}  \norm{F} \leq \frac{R}{2\varepsilon} \leq \frac{R}{b_1 - a_1}
+  \]
+  Thus since \textbf{(ii)} holds, we apply it with $a = a_1$ and $b = b_1$ to yield \textbf{(i)}.
 \end{proof}
 \end{document}
