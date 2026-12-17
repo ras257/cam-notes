@@ -2,14 +2,15 @@
 \begin{document}
 \chapter{Introduction}
 \section{Classical Mechanics}
-\textit{Classical Mechanics} is based on two distinct concepts:
+\textit{Classical Mechanics} is largely based on the following distinct concepts:
 \begin{enumerate}
   \item \textbf{Particles} are ``point like'' objects with position given by $\vec{x}(t)$ and velocity $\dot{\vec{x}}(t)$.
     If we have an initial stating position and velocity $\vec{x}(t)$ and $\dot{\vec{x}}(t)$, then their motions are fully determined by Newton's Second Law:
     \[
-      m \ddot{\vec{x}}(t) = F(\vec{x}(t), \dot{\vec{x}}(t))
+      m \ddot{\vec{x}}(t) = \vec{F}(\vec{x}(t), \dot{\vec{x}}(t))
     \]
-  \item \textbf{Waves} are ``spread out'' objects described by $f(\vec{x}, t)$ which is periodic in both space and time.
+  \item \textbf{Waves} are propagating disturbances, for example, displacement of air molecules.
+    Mathematically, waves are described by functions $f(\vec{x}, t)$ which are periodic in both space and time.
     In one dimension, i.e. $\vec{x} = x \in \R$, their propagation is governed by the PDE:
     \[
       \pderiv[2]{f}{t} - c^2 \pderiv[2]{f}{x} = 0
@@ -19,7 +20,7 @@
       f_{\pm}(x, t) = A_{\pm}\exp[i(\pm kx - \omega t)] \label{1DWaveSoln}
     \end{equation}
     for $A_{\pm} \in \C$ and $k, \omega \in \R$.
-    These waves travel at a speed $c$ either to the right or to the left depending on the sign of the $\pm$.
+    These waves travel at a speed $c$ either to the right or to the left depending on the sign we take for $\pm$.
     Such solutions obey the \textit{dispersion relation}:
     \[
       \omega = ck
@@ -47,28 +48,29 @@
 \end{enumerate}
 \section{Photoelectric Effect}
 Suppose we have some monochromatic light (i.e. light of only one frequency) of frequency $\lambda$ incident on a metal plate.
-When the photons interact with the electrons in the metal, they transfer energy to them, allowing them to escape from their atoms and be emitted from the plate.
+When the light interacts with the electrons in the metal, it transfers energy to them, allowing them to escape from their atoms and be emitted from the surface of the plate.
 
 \subsection{Classical Expectation}
-From a classical perspective:
+From a classical perspective, we expect the following:
 \begin{enumerate}
-  \item Regardless of the frequency of the light, we would expect electrons to eventually be freed as energy builds over time from the light. This would also cause there to be a lag between when the metal is exposed to the light until when electrons are emitted.
-  \item As the intensity (and therefore energy) of the light increases, we expect the velocity of emitted electrons to increase.
+  \item Regardless of the frequency of the light, we would expect electrons to eventually be freed as energy builds over time from the light. This would also cause there to be a lag between when the metal is exposed to the light and when electrons are first emitted.
+  \item As the intensity (and therefore energy) of the light increases, we expect the kinetic energy (or equivalently velocity) of emitted electrons to increase.
   \item We also expect the rate of emission of electrons to remain constant, even as the intensity of the light increases.
 \end{enumerate}
 \subsection{Reality}
 However, when we carry out this experiment we obtain the following three results:
 \begin{enumerate}
-  \item Below a certain frequency $\omega_{\text{min}}$, no electrons were emitted.
+  \item Below a certain frequency, say $\omega_{\text{min}}$, no electrons are ever emitted.
+    Moreover, electron emission is instant when this frequency is exceeded.
   \item The velocity (and therefore the kinetic energy) of the electrons did not change with the intensity.
-  \item The emission rate increased with energy.
+  \item The emission rate increased with intensity.
 \end{enumerate}
 In 1905, Einstein theorised an explanation.
 He theorised that light comes in small \textit{quanta} called \textit{photons}, each carrying a small amount of energy:
 \[
   E = \hbar \omega = \frac{h \omega}{2\pi}
 \]
-and momentum:
+with momentum:
 \[
   \vec{p} = \hbar \vec{k}
 \]
@@ -80,28 +82,30 @@ The kinetic energy of the emitted electron is then the difference between the bi
   E = \hbar \omega - \phi
 \]
 Thus, since $E \geq 0$, the minimum energy for an incident photon to cause an emission is $E_{\text{min}} = \phi$, or equivalently, $\omega_{\text{min}} = \phi / \hbar$.
-This explains \textbf{(i)}, as we have to exceed the threshold frequency for emission, and also \textbf{(ii)}, as we see the energy of emitted electrons does not depend on the intensity.
+This explains \textbf{(i)}, as we have to exceed the threshold frequency for emission and the intersection is one-to-one, and also \textbf{(ii)}, as we see the energy of emitted electrons does not depend on the intensity.
 
-Light quanta also explains explains \textbf{(iii)}.
+Light quanta also explains \textbf{(iii)}.
 Increasing intensity (or equivalently energy), leads to more incident light quanta per unit time (since they are monochromatic they all have the same energy), and therefore a greater emission rate of electrons provided $\omega \geq \omega_{\text{min}}$.
 \section{Atomic Spectra}
-In 1908, Rutherford supposed that the atom contained a small nucleus where the mass and positive charge of the atom was concentrated with electrons orbiting around it in a continuous cloud.
-However this model was flawed as electrons moving in a circular orbit would radiate energy, but nothing was preventing them from collapsing in towards the nucleus.
-Furthermore, when we irradiated an atom was light, it gained energy and then re-emitted light as it lost energy.
-However the wavelength of this re-emitted light was only ever at set of discrete frequencies given by:
-\begin{equation}
-  \omega_{mn} = 2\pi c R_0 \left(\frac{1}{n^2} - \frac{1}{m^2}\right) \label{reEmittedFreq}
-\end{equation}
-where $n, m \in \N$ and $R_0$ is the \textit{Rydberg constant}.
-This suggests that the electrons instead orbit at set energy levels.
+In 1908, Rutherford supposed that the mass an positive charge of an atom was concentrated in a small nucleus with negatively charged electrons orbiting around the nucleus.
 
-In 1913, Bhor proposed that the orbits around the nucleus are quantised (i.e. electrons orbit at discrete levels) and that their angular momentum around the nucleus is given by:
+However, this model has a few issues:
+\begin{enumerate}
+  \item Since the electrons are moving in circular orbit they are constantly undergoing a centripetal acceleration and so according to Maxwell's equations, they must be emitting electromagnetic radiation and therefore losing energy, however, if this were to be the case then nothing would prevent the electrons from collapsing in towards the nucleus, contradicting the fact that electrons are (in general) stable.
+  \item When we irradiated atoms with light, we saw that the re-emitted light was only ever at set of discrete frequencies given by:
+    \begin{equation}
+      \omega_{mn} = 2\pi c R_0 \left(\frac{1}{n^2} - \frac{1}{m^2}\right) \label{reEmittedFreq}
+    \end{equation}
+    where $n, m \in \N$ and $R_0$ is the \textit{Rydberg constant}.
+    This suggests that the electrons instead orbit at discrete \textit{energy levels} and that these frequencies correspond to the differences in energy between each of the energy levels.
+\end{enumerate}
+In 1913, Bhor proposed that the orbits of electrons around the nucleus are \textit{quantised} (i.e. electrons orbit the nucleus at discrete energy levels) and that their angular momentum around the nucleus is given by:
 \begin{equation}
   L_{n} = n \hbar \label{quantL}
 \end{equation}
-for each $n \in \N^{+}$.
+for each $n \in \N^{+} = \{1, 2, 3, \ldots\}$.
 \begin{proposition}
-  If the angular momentum $L$ is quantised, then so are the radius $r$, velocity $v$, and energy $E$. \label{quantE}
+  If the angular momentum $L$ is quantised as $L_n$, then so are the radius $r$, velocity $v$, and energy $E$ as $r_n$, $v_n$ and $E_n$ respectively. \label{quantE}
 \end{proposition}
 \begin{proof}
   The angular momentum of an electron at position $\vec{r}$ is given by:
@@ -116,9 +120,9 @@ for each $n \in \N^{+}$.
   \[
     v_{n} = \frac{n \hbar}{m_e r}
   \]
-  We now want to use Newton's Second Law.
-  The electron moves in a circular orbit under the Coulomb force for charge $q = -e$, with centripetal acceleration $a = v^2 / r$ (see IA Dynamics and Relativity).
-  We assume also that the electron is in a hydrogen atom and so is orbiting a single proton with charge $Q = e$.
+  We now want to appeal to Newton's Second Law.
+  The electron moves in a circular orbit under the Coulomb force for a test charge $q = -e$, creating a centripetal acceleration $a = v^2 / r$ (see IA Dynamics and Relativity).
+  We assume also that the electron is in a hydrogen atom and so the electron is orbiting a single proton with source charge $Q = e$.
   Thus we have:
   \[
     |\vec{F}| = \frac{e^2}{4 \pi \varepsilon_0} \frac{1}{r^2} = m_e \frac{v^2}{r}
@@ -159,10 +163,10 @@ for each $n \in \N^{+}$.
   \]
   and so all three are quantised.
 \end{proof}
-This should that electrons exist at discrete \textit{energy levels} $E_n$.
+This shows us that under the assumption that the angular momentum $L$ of electrons is quantised, electrons exist at discrete \textit{energy levels} $E_n$.
 They can interact with photons to gain energy, causing them to jump to a higher energy level, and then over time, decay back to a lower energy level, emitting a photon with energy equal to the difference between the energy levels it decays between.
-We call the lowest energy level $E_1$, the \textit{ground state}.
-Often, an electron will take multiple steps to return to a lower energy state and so it will emit multiple different wavelengths of light.
+We call the lowest energy level $E_1$ the \textit{ground state}.
+Often, an excited electron will take multiple steps to return to a lower energy state and so it will emit multiple different wavelengths of light.
 \begin{remark}
   \begin{itemize}
     \item From our expression for $v_n$, $r_n$, and $E_n$ we obtain the following relations involving the energy level $n$:
@@ -183,7 +187,7 @@ Often, an electron will take multiple steps to return to a lower energy state an
       \[
         R_0 = \frac{m_e e^4}{64 \pi^3 \varepsilon^2_0 \hbar^3 c} = \frac{m_e c}{2h}\left(\frac{e^2}{4\pi \varepsilon_0 \hbar c}\right)^2
       \]
-      which is consistent with experimental measurements of $R_0$.
+      which is consistent with experimental measurements obtained for $R_0$.
   \end{itemize}
 \end{remark}
 \section{De Broglie Wavelength} \label{deBroglieSec}
