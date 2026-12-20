@@ -2,29 +2,38 @@
 \begin{document}
 \chapter{Foundations of Quantum Mechanics}
 \section{Relation to Linear Algebra}
-In this course we will use linear algebra on infinite dimensional vectors within a \textit{function space}.
-It is useful to draw parallels between concepts in finite dimensional vector spaces and concepts of the infinite dimensional function spaces used in quantum mechanics.
+In this course we will utilise linear algebra over infinite-dimensional \textit{function spaces}.
+It is useful to draw parallels between familiar concepts in finite-dimensional vector spaces (from IA Vectors and Matrices) and concepts of the infinite-dimensional function spaces used in quantum mechanics.
 \begin{center}
 \begin{tabular}{c|c}
-Finite dimensional vector space & Quantum mechanics Concept \\
+Concept in finite dimensions & Quantum mechanics concept \\
 \hline
 \hline
-Vector in $\C^{n}$ & infinite dimensional state vector \\
-$\vec{v}, \vec{w}, \ldots$ & $\phi, \psi, \ldots$ \\
+Vector in $\C^{n}$ & Infinite-dimensional state vector \\
+Usually denoted $\vec{v}, \vec{w}, \ldots$ & Usually denoted $\phi, \psi, \ldots$ \\
 \hline
 Discrete basis $\{\vec{e}_{j}\}_{j = 1}^{n}$ & Continuous basis $\vec{x} \in \R^3$ \\
 $\vec{v} = (v_1, \ldots, v_n)^{\trans}$ & $\psi(\vec{x}, t)$ is a component in the continuous basis \\
 \hline
 Underlying set $\C^{n}$ & Underlying set $L^2(\R^3)$ \\
-$n$-dimensional tuples in $\C$ & Complex-valued square integrable functions \\
+$n$-dimensional tuples over $\C$ & Complex-valued square integrable functions \\
 \hline
 Inner Product &  Inner Product\\
 $(\vec{v}, \vec{w}) = \overline{v_1} w_1 + \cdots + \overline{v_n} w_n$ & $(\psi, \phi) = \int_{\R^3} \psi(\vec{x}, t)^{*} \phi(\vec{x}, t) \d{V}$ \\
 \hline
 Linear Maps $\C^{n} \to \C^{n}$ &  Maps $L^2(\R^3) \to L^2(\R^3)$\\
-$n \times n$ matrices, $\vec{w} = A \vec{v}$ & Operators $\hat{O}$, $\phi = \hat{O} \psi$\\
+$n \times n$ matrices $A$ & Operators $\hat{O}$ \\
+Transform as $\vec{w} = A \vec{v}$ & Transform as $\phi = \hat{O} \psi$\\
 \end{tabular}
 \end{center}
+\begin{remark}[Notation]
+  Throughout this course we will use the notation $z^{*}$ to mean the complex conjugate of $z \in \C$.
+\end{remark}
+\begin{remark}[Position Basis]
+  When we refer to a continuous \textit{position basis} over $\R^3$, we mean that given $\psi(t)$ evolving with time, we can obtain the complex valued function $\psi(\vec{x}, t)$ that gives the component of $\psi(t)$ at each $\vec{x} \in \R^3$.
+
+  We can in fact use different bases such as the \textit{momentum basis} however these are not covered within this course.
+\end{remark}
 \begin{definition}[Square Integrable]
   We say that a function $f: \R^3 \to \C$ is \textit{square integrable} if $\int_{\R^3} |f(\vec{x})|^2 \d{V} < \infty$.
 \end{definition}
@@ -32,40 +41,41 @@ $n \times n$ matrices, $\vec{w} = A \vec{v}$ & Operators $\hat{O}$, $\phi = \hat
   If $f$ is square integrable on $\R^3$, then we must have $f \to 0$ as $|\vec{x}| \to \infty$.
 \end{remark}
 \section{State, Wavefunctions, and Probabilities}
-In classical mechanics, a particle has \textit{definite} position $\vec{x}$ and momentum $\vec{p} = m \dot{\vec{x}}$.
-To completely specific a particle, all we need to do is specify these two vectors.
+In classical mechanics, a particle of mass $m$ has \textit{definite} position $\vec{x}$ and momentum $\vec{p} = m \dot{\vec{x}}$.
+To completely specific a particle, all we need to do is specify these two vectors and a mass $m$.
 
 However in Quantum Mechanics, a particle is described by a \textit{state} $\psi$.
 This describes the dynamics of the particle in a \textit{probabilistic} way.
 \begin{definition}[State]
-  The state of a particle is an infinite dimensional vector $\psi$ which mathematically describes the particle.
+  The state of a particle is an infinite dimensional vector $\psi$ which mathematically describes all the measurable properties of the particle.
 \end{definition}
-\begin{remark}
-  We need not specify \textit{how} the state represents a particle, just that is using the infinite amount of information provided by $\psi$.
+\begin{remark}[Remarks]
+  \begin{itemize}
+    \item We need not specify \textit{how} the state represents all the measurable properties of the particle, just that \textit{it does} using the infinite amount of information provided by $\psi$.
+    \item In this course we will often study states which evolve over time, i.e. $\psi(t)$, but will also consider states $\psi$ which are independent of time.
+  \end{itemize}
 \end{remark}
 \begin{definition}[Wavefunction]
-  The \textit{wavefunction} of a state $\psi$ is a function which returns the complex coefficient of $\psi$ in the continuous basis $\vec{x}$ at a given time $t$:
+  The \textit{wavefunction} of a state $\psi(t)$ is a function which returns the complex coefficient of $\psi$ in the continuous position basis $\vec{x}$ at a given time $t$:
   \[
     \psi(\vec{x}, t): \R^3 \to \C\ \forall t \in \R
   \]
 \end{definition}
-We impose that $\psi$ satisfies the mathematical properties dictated by its \textit{physical interpretation}.
-This physical interpretation is the first postulate of quantum mechanics and is known as \textit{Born's rule}.
-It tells us that the probability density function $\rho(\vec{x}, t)$ for a particle described by $\psi$ to be at a point $\vec{x} \in \R^3$ at some fixed time $t$ satisfies:
+We impose that $\psi$ satisfies the properties dictated by its \textit{physical interpretation}.
+This ``physical interpretation'' is the first postulate of quantum mechanics and is known as \textit{Born's rule}.
+It postulates that the probability density function $\rho(\vec{x}, t)$ for a particle described by $\psi$ to be at a point $\vec{x} \in \R^3$ at some fixed time $t$ satisfies:
 \begin{equation}
   \rho(\vec{x}, t) \propto |\psi(\vec{x}, t)|^2 = \psi(\vec{x}, t)^{*} \psi(\vec{x}, t) \label{bornsRule}
 \end{equation}
-where $\psi^{*}$ is the complex conjugate of $\psi$.
-
 So if $\d{V}$ is a volume element centered at the point $\vec{x}$, then $\rho(\vec{x}, t) \d{V}$ is the probability that the particle is in the volume element $\d{V}$ at time $t$.
 
 This leads us to the following properties: \label{wfProps}
 \begin{enumerate}
-  \item The particle represented by $\psi$ has to be \textit{somewhere} in space and so $\psi$ must be integrable over $\R^3$:
+  \item The particle represented by $\psi$ has to be \textit{somewhere} in space and so:
     \begin{equation}
-      \int_{\R^3} \overline{\psi(\vec{x}, t)} \psi(\vec{x}, t) \d{V} = \int_{\R^3} |\psi(\vec{x}, t)|^2 \d{V} = \mathcal{N}(t) < \infty\ \forall t > 0 \label{NDef}
+      \int_{\R^3} \overline{\psi(\vec{x}, t)} \psi(\vec{x}, t) \d{V} = \int_{\R^3} |\psi(\vec{x}, t)|^2 \d{V} = \mathcal{N}(t) > 0\ \forall t > 0 \label{NDef}
     \end{equation}
-    We also note that $\mathcal{N}(t) \neq 0$ else the particle would be nowhere.
+    where $\mathcal{N}$ is some function of $t$.
   \item For $\rho$ to be a valid probability density function over $\R^3$, its integral over $\R^3$ must be 1.
     Since $\rho(\vec{x}, t) \propto |\psi(\vec{x}, t)|^2$ for each $t$, $\rho = k(t)^2 |\psi|^2$ for some $k(t)$, thus:
     \[
@@ -76,6 +86,7 @@ This leads us to the following properties: \label{wfProps}
       \overline{\psi}(\vec{x}, t) = \frac{1}{\sqrt{\mathcal{N}(t)}} \psi(\vec{x}, t)
     \]
     so that we can write $\rho(\vec{x}, t) = |\overline{\psi}(\vec{x}, t)|^2$.
+  \item Since we require wavefunctions representing physical states to have this probabilistic interpretation, we must have $\mathcal{N}(t) < \infty$ for all $t$, i.e. $\psi$ is square integrable for all $t$, else the wave function would not be normalisable.
   \item
     For normalised wavefunctions $\widetilde{\psi}$ and $\psi$, if $\widetilde{\psi}(\vec{x}, t) = e^{i \alpha} \psi(\vec{x}, t)$ for a constant $\alpha \in \R$, or equivalently $|\widetilde{\psi}(\vec{x}, t)|^2 = |\psi(\vec{x}, t)|^2$, then both states share the same probability density.
 
@@ -92,7 +103,7 @@ This leads us to the following properties: \label{wfProps}
 \end{remark}
 \begin{remark}[Notation]
   It will usually be clear from the context if the wavefunctions we are working with are normalised or not and so we will often just use $\psi$ to mean the normalised wavefunction.
-  Despite this, it is important to remember that they need to be normalised when computing probabilities.
+  Despite this, it is important to remember that wavefunctions need to be normalised before we can use them to compute probabilities.
 \end{remark}
 \section{The Hilbert Space}
 \subsection{Definition}
@@ -103,30 +114,31 @@ This leads us to the following properties: \label{wfProps}
   If $\psi_1, \psi_2 \in \mathcal{H}$ and $a_1, a_2 \in \C$, then $\psi = a_1 \psi_1 + a_2 \psi_2 \in \mathcal{H}$.
 \end{proposition}
 \begin{remark}
-  This superposition principle is key to quantum mechanics, taking the linear combination of two physical wave function gives us another wave function that also has a physical meaning.
+  This superposition principle is key to quantum mechanics, taking the linear combination of two physical (i.e. normalisable) states gives us another physical state.
 
-  This is unlike in classical physicals where taking the sum of, for example, two orbits does not necessarily give you another valid orbit.
+  This is unlike in classical mechanics where taking the sum of two physical states does not necessarily yield another physical state.
+  For example, taking the sum of two two orbits does not necessarily give you another valid orbit.
 \end{remark}
 \begin{proof}
   Since $\psi_1, \psi_2 \in \mathcal{H}$, by definition of square integrability:
   \[
-    \int_{\R^3} |\psi_1(\vec{x}, t)|^2 \d{V} = N_1 < \infty \text{ and } \int_{\R^3} |\psi_2(\vec{x}, t)|^2 \d{V} = N_2 < \infty
+    \int_{\R^3} |\psi_1(\vec{x}, t)|^2 \d{V} = \mathcal{N}_1 < \infty \text{ and } \int_{\R^3} |\psi_2(\vec{x}, t)|^2 \d{V} = \mathcal{N}_2 < \infty
   \]
   To show that $\psi \in \mathcal{H}$, we need to show that it is square integrable.
   Using the triangle inequality we have:
   \begin{align*}
-    |\psi(\vec{x}, t)| &= |a_1 \psi_1(\vec{x}, t) + a_2 \psi_2(\vec{x}, t)|^2 \\
-                       &\leq (|a_1 \psi_1(\vec{x}, t)| + |a_2 \psi_2(\vec{x}, t)|)^2 \\
-                       &= |a_1 \psi_1(\vec{x}, t)|^2 + |a_2 \psi_2(\vec{x}, t)|^2 + 2|a_1 \psi_1(\vec{x}, t)||a_2 \psi_2(\vec{x}, t)|
+    |\psi(\vec{x}, t)|^2 &= |a_1 \psi_1(\vec{x}, t) + a_2 \psi_2(\vec{x}, t)|^2 \\
+                         &\leq (|a_1 \psi_1(\vec{x}, t)| + |a_2 \psi_2(\vec{x}, t)|)^2 \\
+                         &= |a_1 \psi_1(\vec{x}, t)|^2 + |a_2 \psi_2(\vec{x}, t)|^2 + 2|a_1 \psi_1(\vec{x}, t)||a_2 \psi_2(\vec{x}, t)|
   \end{align*}
   We then use that for $z_1, z_2 \in \C$, $(|z_1| - |z_2|)^2 \geq 0 \implies 2|z_1||z_2| \leq |z_1|^2 + |z_2|^2$ and so:
   \[
-    |\psi(\vec{x}, t)| \leq 2(|a_1 \psi_1(\vec{x}, t)|^2 + |a_2 \psi_2(\vec{x}, t)|^2) \\
+    |\psi(\vec{x}, t)|^2 \leq 2(|a_1 \psi_1(\vec{x}, t)|^2 + |a_2 \psi_2(\vec{x}, t)|^2) \\
   \]
   Integrating $|\psi|^2$ over $\R^3$ we have:
   \begin{align*}
     \int_{\R^3} |\psi(\vec{x}, t)|^2 \d{V} &\leq 2 |a_1|^2 \int_{\R^3} |\psi_1(\vec{x}, t)| \d{V} + 2 |a_2|^2 \int_{\R^3} |\psi_2(\vec{x}, t)| \d{V} \\
-                                           &= 2 |a_1|^2 N^2_1 + 2 |a_2|^2 N^2_2 < \infty
+                                           &= 2 |a_1|^2 \mathcal{N}^2_1 + 2 |a_2|^2 \mathcal{N}^2_2 < \infty
   \end{align*}
   and so $\psi \in \mathcal{H}$.
 \end{proof}
@@ -136,25 +148,8 @@ This leads us to the following properties: \label{wfProps}
   \[
     (\psi, \phi) = \int_{\R^3} \psi(\vec{x}, t)^{*} \phi(\vec{x}, t) \d{V}
   \]
-  for $\psi, \phi \in \mathcal{H}$.
+  for all $\psi, \phi \in \mathcal{H}$.
 \end{definition}
-We need to check that this is well defined for square integrable $\psi$ and $\phi$.
-\begin{proposition}
-  If $\psi, \phi \in \mathcal{H}$, then the inner product $(\psi, \phi)$ is guaranteed to be finite.
-\end{proposition}
-\begin{proof}
-  Since $\psi_1, \psi_2 \in \mathcal{H}$, by definition of square integrability:
-  \[
-    \int_{\R^3} |\psi_1(\vec{x}, t)|^2 \d{V} = N_1 < \infty \text{ and } \int_{\R^3} |\psi_2(\vec{x}, t)|^2 \d{V} = N_2 < \infty
-  \]
-  We then use the Cauchy-Schwarz inequality to yield:
-  \begin{align*}
-    |(\psi, \phi)| &\leq \sqrt{\norm{\psi}^2 \norm{\phi}^2} \\
-                   &= \sqrt{\left[\int_{\R^3} |\psi(\vec{x}, t)|^2 \d{V}\right] \left[\int_{\R^3} |\phi(\vec{x}, t)|^2 \d{V}\right]} \\
-                   &= \sqrt{N_1 N_2} < \infty
-  \end{align*}
-  and so $(\psi, \phi)$ is finite.
-\end{proof}
 We can check that this satisfies the properties required by an inner product for a $\C$-vector space:
 \begin{enumerate}
   \item \textbf{Hermitian -} $ (\psi, \phi) = (\phi, \psi)^{*}\ \forall \psi,\phi \in \mathcal{H}$
@@ -169,15 +164,32 @@ We can check that this satisfies the properties required by an inner product for
     \]
     with equality if and only if $\psi \equiv 0$.
     However, the state $\psi \equiv 0$ is not physical as the particle must be somewhere.
-    Thus $(\psi, \psi) > 0$ for physical states $\psi \in \mathcal{H}$.
+    Thus $(\psi, \psi) > 0$, for physical states $\psi \in \mathcal{H}$.
 \end{enumerate}
-We can use this inner product to define a norm on $\mathcal{H}$.
+We can then use this inner product to define a norm on $\mathcal{H}$:
 \begin{definition}[Norm]
   We define the \textit{norm} of a wavefunction $\psi$ to be:
   \[
     \norm{\psi} = \sqrt{(\psi, \psi)}
   \]
 \end{definition}
+We can also show that this inner product is finite for $\psi, \phi \in \mathcal{H}$:
+\begin{proposition}
+  If $\psi, \phi \in \mathcal{H}$, then the inner product $(\psi, \phi)$ is guaranteed to be finite.
+\end{proposition}
+\begin{proof}
+  Since $\psi_1, \psi_2 \in \mathcal{H}$, by definition of square integrability:
+  \[
+    \int_{\R^3} |\psi_1(\vec{x}, t)|^2 \d{V} = \mathcal{N}_1 < \infty \text{ and } \int_{\R^3} |\psi_2(\vec{x}, t)|^2 \d{V} = \mathcal{N}_2 < \infty
+  \]
+  We know that $(\argdot, \argdot)$ satisfies the properties of an inner product and so we can use the Cauchy-Schwarz inequality to yield:
+  \begin{align*}
+    |(\psi, \phi)| &\leq \sqrt{\norm{\psi}^2 \norm{\phi}^2} \\
+                   &= \sqrt{\left[\int_{\R^3} |\psi(\vec{x}, t)|^2 \d{V}\right] \left[\int_{\R^3} |\phi(\vec{x}, t)|^2 \d{V}\right]} \\
+                   &= \sqrt{N_1 N_2} < \infty
+  \end{align*}
+  and so $(\psi, \phi)$ is finite.
+\end{proof}
 \begin{definition}[Normalised]
   We say that a wavefunction $\psi$ is \textit{normalised} if $\norm{\psi} = 1$.
 \end{definition}
@@ -199,19 +211,19 @@ We can use this inner product to define a norm on $\mathcal{H}$.
   for coefficients $c_n \in \C$.
 \end{definition}
 \begin{lemma}
-  If $\{\psi_n\}$ forms a complete and orthonormal, then we can write any $\phi \in \mathcal{H}$ as:
+  If $\{\psi_n\}$ is complete and orthonormal, then we can write any $\phi \in \mathcal{H}$ as:
   \[
     \phi = \sum_{n = 0}^{\infty} c_n \psi_n
   \]
   where the coefficients are given by $c_n = (\psi_n, \phi)$.
 \end{lemma}
 \begin{proof}
-  Since $\{\psi_n\}$ is complete, we can always write it as a linear combination of elements of $\{\psi_n\}$.
+  Given any $\phi \in \mathcal{H}$, since $\{\psi_n\}$ is complete, we can always write $\phi$ as a linear combination of elements of $\{\psi_n\}$.
   Taking the inner product of this linear combination with $\psi_n$, we obtain:
   \begin{align*}
     (\psi_n, \phi) &= \left(\psi_n, \sum_{m = 0}^{\infty} c_m \phi_m\right) \\
                    &= \sum_{m = 0}^{\infty} c_m (\psi_n, \psi_m) \\
-                   &= \sum_{m = 0}^{\infty} c_m \delta_{m n} \text{ as $\psi_n$ and $\psi_m$ are orthogonal} \\
+                   &= \sum_{m = 0}^{\infty} c_m \delta_{m n} \text{ as $\{\psi_n\}$ is orthonormal} \\
                    &= c_n
   \end{align*}
   as required.
@@ -224,9 +236,9 @@ To investigate this, we need to introduce the second postulate of quantum mechan
 \end{equation}
 where $\hbar$ is the reduced Planck constant, $m$ is the mass of the particle, $U(\vec{x}) \in \R$ is the potential, and $\nabla^2 \equiv \pderiv[2]{}{x} + \pderiv[2]{}{y} + \pderiv[2]{}{z}$ is the Laplacian.
 
-This is a first order differential equation in $t$ and so if we know $\psi(\vec{x}, t_0)$ then we know $\psi(\vec{x}, t)$ for all times $t > t_0$.
-However it is a second order differential equation in $\vec{x}$.
-This asymmetry between $\vec{x}$ and $t$ is related to the fact that the TDSE is a non-relativistic equation.
+This is a first order differential equation in $t$ and so if we know $\psi(\vec{x}, t_0)$, then we also know $\psi(\vec{x}, t)$ for all times $t > t_0$.
+However, it is a second order differential equation in $\vec{x}$.
+This asymmetry between $\vec{x}$ and $t$ is related to the fact that the TDSE is a \textit{non-relativistic} equation.
 \subsubsection{Heuristic Justification in 1D}
 We can get a heuristic justification to why this equation holds by considering its 1D version:
 \begin{equation}
@@ -238,7 +250,7 @@ From \cref{1DWaveSoln}, we see that solutions to the 1D wave equation are of the
 \end{equation}
 where $k$ and $\omega$ satisfy the dispersion relation $\omega = ck$.
 
-Considering the TDSE for a free particle, that is with $U = 0$, we obtain:
+Considering the TDSE for a free particle, i.e. with $U = 0$, we obtain:
 \begin{equation}
   i \hbar \pderiv{\psi(x, t)}{t} = - \frac{\hbar^2}{2m} \pderiv[2]{\psi(x, t)}{x} \label{TDSE1D} \tag{$\ast$}
 \end{equation}
@@ -262,7 +274,7 @@ Thus using De Broglie's equations, we have:
 Which is consistent with the solution to \cref{TDSE1D} we found above, suggesting that in this case, the TDSE is capturing the quantum behaviour we are interested in.
 \subsubsection{Compatibility with Born's Rule}
 We need to check that the TDSE is compatible with the restrictions imposed by Born's rule in \cref{bornsRule}.
-It in fact turns out that TDSE tells us that the normalisation factor of $\psi$ is constant in time and that probability is conserved.
+It in fact turns out that TDSE tells us that the normalisation factor of $\psi$ is constant in time and that \textit{probability is conserved}.
 \begin{proposition}
   If $\psi$ obeys the TDSE and $|\psi| \to 0$ as $|\vec{x}| \to \infty$, then its normalisation factor $\mathcal{N}(t)$ is constant in time.
 \end{proposition}
@@ -311,20 +323,19 @@ If we define the \textit{probability current} as:
 \begin{equation}
   \vec{J} = -\frac{i \hbar}{2m} (\psi^{*} \nabla \psi - \psi \nabla \psi^{*}) \label{probCurrent}
 \end{equation}
-then we obtain a continuity equation:
-\[
-  \pderiv{\rho}{t} + \nabla \cdot \vec{J} = 0
-\]
-We saw such equations in IA Vector Calculus.
-This one encodes the conservation of probability for solutions of the TDSE.
+then we obtain the following continuity equation:
+\begin{equation}
+  \pderiv{\rho}{t} + \nabla \cdot \vec{J} = 0 \label{probCons}
+\end{equation}
+We saw the general form of continuity equations like this in IA Vector Calculus.
+This one encodes the \textit{conservation of probability} for solutions of the TDSE (i.e. probability cannot be ``created or destroyed'' but flows between regions over time).
 \section{Measurements} \label{measurements}
 \subsection{Observables}
-Currently, we do not have a way of retrieving information other about the particle from its state $\psi$, other than the probability density of its position.
-How can we extract other information, like momentum or energy.
+Currently, we only have a way of retrieving the probability density of the position of a particle from its state $\psi$ and do not yet have a way of retrieving any other information such as momentum or energy from $\psi$.
 \begin{definition}[Observable]
-  We say that a property of particle is \textit{observable} if it can be measured.
+  We say that a physical property of particle is \textit{observable} if it can be measured.
 \end{definition}
-Observables are represented using operators $\hat{O}$ acting on $\psi$ and their measurements are the expectation value of the operator $\langle \hat{O} \rangle$.
+In quantum systems, observables are represented using \textit{linear operators} $\hat{O}$ which act on states $\psi \in \mathcal{H}$ and their measurements are the expectation value $\langle \hat{O} \rangle$ of the operator.
 \subsubsection{Heuristic Derivation of Expectation Values} \label{heurDeriv}
 For ease, we will work in 1D.
 From Born's rule (\cref{bornsRule}), we can find the expected value of the position $x$ using the integral:
@@ -334,7 +345,7 @@ From Born's rule (\cref{bornsRule}), we can find the expected value of the posit
 \end{align*}
 \begin{remark}[Note]
   $\langle x \rangle$ is \textbf{not} the average value obtained when repeatedly measuring a single particle.
-  The first measurement, whose outcome is not deterministic, causes the wavefunction to collapse causing any further measurements to result in the same outcome.
+  The first measurement, whose outcome is not deterministic, causes the wavefunction to \textit{collapse} causing any further measurements to result in the same outcome.
   Instead, this is the average value obtained when measuring a particle once in many identically configured states.
 
   This will be discussed further in \cref{expSec}.
@@ -345,17 +356,20 @@ Assuming that we can exchange derivatives and expectations like this, and assumi
   \langle p \rangle &= m \deriv{\langle x \rangle}{t} \\
                     &= m \deriv{}{t} \int_{-\infty}^{\infty} \psi^{*} x \psi \d{x} \\
                     &= m \int_{-\infty}^{\infty} x \pderiv{}{t} \psi^{*}\psi \d{x} \\
-                    &= \frac{i\hbar}{2} \int_{-\infty}^{\infty} x \pderiv{}{x}\left(\psi^{*} \pderiv{\psi}{x} - \psi \pderiv{\psi^{*}}{x}\right) \d{x} \\
+                    &= \frac{i\hbar}{2} \int_{-\infty}^{\infty} x \pderiv{}{x}\left(\psi^{*} \pderiv{\psi}{x} - \psi \pderiv{\psi^{*}}{x}\right) \d{x} \text{ by \cref{probCons}} \\
                     &= \frac{i\hbar}{2} \cancelto{0}{\eval{x\left(\psi^{*} \pderiv{\psi}{x} - \psi \pderiv{\psi^{*}}{x}\right)}{-\infty}{\infty}} - \frac{i\hbar}{2} \int_{-\infty}^{\infty} \left(\psi^{*} \pderiv{\psi}{x} - \psi \pderiv{\psi^{*}}{x}\right) \d{x} \\
                     &= -\frac{i\hbar}{2} \int_{-\infty}^{\infty} \psi^{*} \pderiv{\psi}{x} \d{x} + \frac{i\hbar}{2} \cancelto{0}{\eval{\psi \psi^{*}}{-\infty}{\infty}} - \frac{i\hbar}{2} \int_{-\infty}^{\infty} \psi^{*} \pderiv{\psi}{x} \d{x} \\
                     &= \int_{-\infty}^{\infty} \psi^{*} \left(-i\hbar \pderiv{}{x}\right)\psi \d{x}
 \end{align*}
-Where we assumed that $\psi \to 0$ as $|x| \to \infty$ faster than $1/x$ does.
+\begin{remark}[Note]
+  In the above we assume that $\psi \to 0$ as $|x| \to \infty$ faster than $1/x$ does.
+\end{remark}
 
 Comparing our expressions for $\langle x \rangle$ and $\langle p \rangle$, we see that they both are of the form of an integral over $\R$ of $\psi^{*}\hat{O}\psi$ for some operator $\hat{O}$.
 We say that the operator $\hat{x} = x$ represents the position of the particle and the operator $\hat{p} = - i\hbar \pderiv{}{x}$ represents the momentum of the particle.
 We will look at this in depth later in this chapter.
 \subsection{Hermitian Operators}
+More formally, we can define an operator as follows:
 \begin{definition}[Operator]
   A \textit{operator} $\hat{O}$ acting on $\mathcal{H}$ is any map $\hat{O}: \mathcal{H} \to \mathcal{H}$ that is linear, i.e.:
   \[
@@ -364,7 +378,7 @@ We will look at this in depth later in this chapter.
   for any $a_1, a_2 \in \C$ and $\psi_1, \psi_2 \in \mathcal{H}$.
 \end{definition}
 \begin{example}
-  The following operators are all linear:
+  Considering a 1D Hilbert space, the following operators are all linear:
   \begin{itemize}
     \item Finite differential operators, that is, operators of the form:
       \[
@@ -374,26 +388,29 @@ We will look at this in depth later in this chapter.
       Both $\hat{x}$ and $\hat{p}$ from the above are finite differential operators.
     \item Translation operators:
       \[
-        \hat{s}_1: \mathcal{H} \to \mathcal{H},\ \psi(x) \mapsto \psi(x  - a)
+        \hat{s}_a: \mathcal{H} \to \mathcal{H},\ \psi(x) \mapsto \psi(x  - a)
       \]
-      for $a \in \R$
+      for $a \in \R$.
     \item The parity operator:
       \[
-        \hat{p}: \mathcal{H} \to \mathcal{H},\ \psi(x) \mapsto \psi(-x)
+        \hat{\mathcal{P}}: \mathcal{H} \to \mathcal{H},\ \psi(x) \mapsto \psi(-x)
       \]
   \end{itemize}
 \end{example}
 In this course, we will focus on a particular type of operators called \textit{hermitian operators}.
 We will focus on such operators because all physical observables are associated with hermitian operators.
 \begin{definition}[Hermitian conjugate]
-  The \textit{hermitian conjugate}of an operator $\hat{O}$ is the operator $\hat{O}^{\dag}$ such that: \label{hermConjDef}
+  The \textit{hermitian conjugate} of an operator $\hat{O}$ is the unique operator $\hat{O}^{\dag}$ such that: \label{hermConjDef}
   \[
     (\hat{O}^{\dag} \psi_1, \psi_2) = (\psi_1, \hat{O} \psi_2)
   \]
   for all $\psi_1, \psi_2 \in \mathcal{H}$.
 \end{definition}
+\begin{remark}
+  Existence and uniqueness of such an operator is a consequence of the Reisz representation theorem from IB Linear Algebra.
+\end{remark}
 \begin{proposition}[Properties of hermitian conjugate]
-  For all $a_1, a_2 \in \C$ and operators $A_1, A_2, A, B: \mathcal{H} \to \mathcal{H}$, the Hermitian conjugate satisfies the following properties: \label{opProp}
+  For all $a_1, a_2 \in \C$ and operators $\hat{A}_1, \hat{A}_2, \hat{A}, \hat{B}: \mathcal{H} \to \mathcal{H}$, the Hermitian conjugate satisfies the following properties: \label{opProp}
   \begin{enumerate}
     \item $(a_1 \hat{A}_1 + a_2 \hat{A}_2)^{\dag} = a^{*}_1 \hat{A}^{\dag}_1 + a^{*}_2 \hat{A}^{\dag}_2$
     \item $(\hat{A} \hat{B})^{\dag} = \hat{B}^{\dag} \hat{A}^{\dag}$
@@ -430,14 +447,14 @@ We will focus on such operators because all physical observables are associated 
   So by definition $(\hat{A}^{\dag})^{\dag} = \hat{A}$.
 \end{proof}
 \begin{definition}[Hermitian Operator]
-  We say that an operator $\hat{O}$ is \textit{hermitian} if $\hat{O}^{\dag} = \hat{O}$, or equivalently:
+  We say that an operator $\hat{O}$ is \textit{hermitian} if $\hat{O}^{\dag} = \hat{O}$ or equivalently:
   \[
     (\hat{O} \psi_1, \psi_2) = (\psi_1, \hat{O} \psi_2)
   \]
   for all $\psi_1, \psi_2 \in \mathcal{H}$.
 \end{definition}
 \begin{example}[Examples of operators and observables]
-  We give some examples of operations defining quantum observables in the 1D case. \label{opExamples}
+  We provide some examples of operators which define quantum observables in the 1D case. \label{opExamples}
   \begin{enumerate}
     \item The position operator:
       \[
@@ -474,13 +491,14 @@ We will focus on such operators because all physical observables are associated 
       \[
         \hat{U}: \mathcal{H} \to \mathcal{H},\ \psi(x, t) \mapsto U(\hat{x}) \psi(x, t) = U(x) \psi(x, t)
       \]
+      for $U(x) \in \R$.
       We can verify that $\hat{U}$ is hermitian:
       \begin{align*}
         (\hat{U} \psi_1, \psi_2) &= \int_{-\infty}^{\infty} U(x)^{*} \psi^{*}_1 \psi_2 \d{x} \\
                                  &= \int_{-\infty}^{\infty} \psi^{*}_1 U(x) \psi_2 \d{x} \text{ since $U(x) \in \R$} \\
                                  &= (\psi_1, \hat{U} \psi_2)
       \end{align*}
-    \item The total energy operator:
+    \item The total energy or \textit{Hamiltonian} operator:
       \[
         \hat{H}: \mathcal{H} \to \mathcal{H},\ \psi(x, t) \mapsto (\hat{T} + \hat{U})\psi(x, t) = -\frac{\hbar^2}{2m} \pderiv[2]{\psi}{x} + U \psi
       \]
@@ -492,44 +510,44 @@ We will focus on such operators because all physical observables are associated 
   \end{enumerate}
 \end{example}
 \begin{proposition}
-  For a hermitian operator $\hat{A}$ we have the following: \label{hermProp}
+  If $\hat{A}$ is a Hermitian operator, then we have the following: \label{hermProp}
   \begin{enumerate}
-    \item The eigenvalues of a hermitian operator $\hat{A}$ are all real.
-    \item Eigenstates $\psi_1$ and $\psi_2$ corresponding to eigenvalues $a_1, a_2$ such that $a_1 \neq a_2$ are orthogonal.
-    \item The discrete set of eigenstates of $\hat{A}$ form a complete orthonormal basis for $\mathcal{H}$.
+    \item All of its eigenvalues are real
+    \item Eigenstates $\psi_1$ and $\psi_2$ corresponding to distinct eigenvalues $a_1$ and $a_2$ are orthogonal.
+    \item If its set of eigenstates $\{\psi_i\}$ is discrete (i.e. it is countable), then they form a complete orthonormal basis for $\mathcal{H}$.
       That is, any $\psi \in \mathcal{H}$ can be written as:
       \[
         \psi(x, t) = \sum_{i = 0}^{\infty} a_i \psi_i(x, t)
       \]
-      for $a_i \in \C$ and $\{\psi_i\}$ the set of eigenstates of $\hat{A}$.
+      where $a_i = (\psi_i, \psi) \in \C$.
   \end{enumerate}
 \end{proposition}
 \begin{remark}[Remarks]
   \begin{itemize}
     \item Property \textbf{(iii)} above is useful as if we can find the set of eigenstates $\{\psi_i\}$ for a hermitian operator $\hat{A}$, then any wavefunction can be written in terms of these eigenstates.
-    \item We can also have a continuous set of eigenstates, i.e. $\psi_\lambda$ for $\lambda \in \R$.
-      In this case \textbf{(iii)} tells us that any $\psi \in \mathcal{H}$ can be written as:
+    \item We can also extend \textbf{(iii)} to the case of a continuous set of eigenstates, i.e. $\psi_\lambda$ for $\lambda \in \R$.
+      In this case, the analogue of \textbf{(iii)} tells us that any $\psi \in \mathcal{H}$ can be written as:
       \[
         \psi(x, t) = \int_{\Delta \lambda} a(\lambda) \psi_\lambda(x, t) \d{\lambda}
       \]
-      where $a(\lambda) \in \C$ and $\Delta \lambda \subseteq \R$ is the set of all $\lambda$ such that $\psi_\lambda$ is an eigenstate.
+      where $a(\lambda) \in \C$ and $\Delta \lambda \subseteq \R$ is the set of all $\lambda \in \R$ such that $\psi_\lambda$ is an eigenstate.
   \end{itemize}
 \end{remark}
 \begin{proof}[\textbf{i}]
-  Let $\psi \in \mathcal{H}$ and $a \in \C$ be an eigenstate-eigenvalue pair for $\hat{A}$.
+  Let $\psi \in \mathcal{H}$ and $a \in \C$ be any eigenstate-eigenvalue pair of $\hat{A}$.
 
   We see that:
   \[
     (\psi, \hat{A} \psi) = (\psi, a \psi) = a \norm{\psi}^2
   \]
-  Since $\hat{A}$ is hermitian:
+  Moreover, since $\hat{A}$ is hermitian:
   \[
-    (\psi, \hat{A} \psi) = (\hat{A} \psi \psi) = (a \psi, \psi) = a^{*} \norm{\psi}^2
+    (\psi, \hat{A} \psi) = (\hat{A} \psi, \psi) = (a \psi, \psi) = a^{*} \norm{\psi}^2
   \]
-  We know that $\norm{\psi}^2 \neq 0$, else it would not be an eigenstate, nor would it be physical, and so we must have $a = a^{*} \implies a \in \R$.
+  We know that $\norm{\psi}^2 \neq 0$, else it would not be an eigenstate, nor would it be physical, and so we must have $a = a^{*} \implies a \in \R$, i.e. the eigenvalue is real.
 \end{proof}
 \begin{proof}[\textbf{ii}]
-  Since $a_1 \in \R$ by \textbf{(i)}, we have:
+  We know from \textbf{(i)} that $a_1 \in \R$ and so:
   \[
     a_1 (\psi_1, \psi_2) = a^{*}_1 (\psi_1, \psi_2) = (a_1 \psi_1, \psi_2) = (\hat{A}\psi_1, \psi_2)
   \]
@@ -541,35 +559,48 @@ We will focus on such operators because all physical observables are associated 
   \[
     (\hat{A} \psi_1, \psi_2) = (\psi_1, \hat{A}\psi_2) \implies (a_1 - a_2)(\psi_1, \psi_2) = 0
   \]
-  Thus $(\psi_1, \psi_2) = 0$
+  Thus as $a_1 \neq a_2$, we obtain $(\psi_1, \psi_2) = 0$ as desired.
 \end{proof}
 \begin{proof}
   Not lectured.
 \end{proof}
-\subsection{Expectation Values and Measurements} \label{expSec}
+\begin{definition}[Degenerate]
+  We say that an eigenvalue $\lambda$ of a Hermitian operator $\hat{A}$ is \textit{degenerate} if $\hat{A}$ has more than one linearly independent eigenstate with eigenvalue $\lambda$.
+\end{definition}
+\subsection{Postulates For Measurements} \label{expSec}
+Equipped with the definition of Hermitian operators, we can now introduce the quantum mechanical postulates which allow us to relate the eigenvalues of Hermitian operators to the probabilities for outcomes of measurements.
+
 Let $\hat{O}$ be a hermitian operator and $\psi$ a normalised state, i.e. $\norm{\psi} = 1$.
-The \textit{Copenhagen} interpretation is the following collection of postulates:
+We then postulate the following:
 \begin{enumerate}
   \item The eigenvalues of $\hat{O}$ are the possible outcomes for a measurement of the observable $O$.
   \item If $\hat{O}$ has a discrete set of normalised eigenstates $\{\psi_i\}$ with distinct eigenvalues $\{\lambda_i\}$, then the probability that the measurement of $O$ on a particle described by the state $\psi$ yields $\lambda_i$ is:
     \[
       \P(O = \lambda_i) = |a_i|^2 = |(\psi_i, \psi)|^2
     \]
-    where $a_i$ is the coefficient of $\psi$ when expressed using the eigenbasis $\{\psi_i\}$.
+    where $a_i$ is the coefficient of $\psi_i$ when $\psi$ is expressed in the eigenbasis $\{\psi_i\}$.
 
-    In the case of a repeated eigenvalue $\lambda$, if $\{\psi_j\}_{j \in J}$ is the subset of eigenstates with eigenvalue $\lambda$, then:
+    In the case of a degenerate eigenvalue $\lambda$ where $\{\psi_j\}_{j \in J}$ is the subset of eigenstates with eigenvalue $\lambda$, we instead have:
     \[
       \P(O = \lambda) = \sum_{j \in J} |a_j|^2 = \sum_{j \in J} |(\psi_j, \psi)|^2
     \]
-  \item \textbf{Projection Postulate -} Suppose all the eigenvalues of $\hat{O}$ are distinct.
-    If $O$ is measured using $\hat{O}$ on the state $\psi$ at some time $t$ and the outcome of the measurement is $\lambda_i$, then the wavefunction \textit{collapses} to the eigenstate $\psi_i$ instantaneously at $t$.
 
-    In the case of repeated eigenvalues, if the outcome of the measurement is $\lambda$, then the wavefunction collapses to become $\sum_{j \in J} \psi_j$ instantaneously at $t$ where again $\{\psi_j\}_{j \in J}$ is the set of eigenstates with eigenvalue $\lambda$
+    In particular, if $\psi = \psi_i$, then:
+    \[
+      \P(O = \lambda_i) = |(\psi_i, \psi_i)|^2 = 1
+    \]
+    i.e. we always measure $\lambda_i$ on an eigenstate $\psi_i$ with eigenvalue $\lambda_i$.
+  \item \textbf{Projection Postulate -} Suppose all the eigenvalues of $\hat{O}$ are distinct.
+    If we measure the observable $O$ on the state $\psi$ at some time $t$ and the outcome of the measurement is $\lambda_i$, then the wavefunction \textit{collapses} to the eigenstate $\psi_i$ instantaneously at $t$.
+
+    In the case of repeated eigenvalues, if the outcome of the measurement is $\lambda$, then the wavefunction collapses to become $\sum_{j \in J} \psi_j$ instantaneously at $t$ where as before, $\{\psi_j\}_{j \in J}$ is the set of eigenstates with eigenvalue $\lambda$.
 \end{enumerate}
-\begin{remark}[Interpretation]
+\begin{remark}[Interpretation of the Projection Postulate]
   Physically, the collapse of the wavefunction means that if an observable $O$ is measured twice within an infinitesimal time interval, both observations will share the same result with probability 1.
 
   This is why we think of the expectation of an observable to be the average of repeated measurements on many identical particles at the same time and not just on a single particle as otherwise all the measurements would necessarily have the same outcome.
+
+  Mathematically, if we take a measurement $\lambda_i$ on a state $\psi$ at a time $t_0$ then for $t > t_0$ the state $\psi(t)$ evolves under the TDSE with initial condition $\psi(t_0) = \psi_i$.
 \end{remark}
 \begin{remark}[Sanity check]
   In the case of distinct eigenvalues in \textbf{(ii)}, we can check that the sum of all the probabilities is indeed 1:
@@ -582,6 +613,7 @@ The \textit{Copenhagen} interpretation is the following collection of postulates
                                             &= 1 \text{ since $\norm{\psi}^2 = 1$}
   \end{align*}
 \end{remark}
+Given an orthonormal eigenstate basis $\{\psi_i\}$, suppose we define the following operator:
 \begin{definition}[Projection Operator]
   For a discrete set of eigenstates $\{\psi_i\}$, the \textit{projection operator} $\hat{P}_i$ is defined as:
   \[
@@ -589,14 +621,47 @@ The \textit{Copenhagen} interpretation is the following collection of postulates
   \]
   Note that $(\psi_i, \psi) = a_i$ is the coefficient of $\psi_i$ when $\psi$ is written in the eigenbasis $\{\psi_i\}$.
 \end{definition}
-With this postulate, we know that a measurement of $O$ can only take values in the discrete set $\{\lambda_i\}$, thus its expectation when measuring the state $\psi$ in the statistical sense is:
+For a given normalised state $\psi$ with $(\psi_i, \psi) \neq 0$ (i.e. there is a chance that we can measure $\lambda_i$ on $\psi$), we can therefore rewrite:
+\[
+  \psi_i = \frac{\hat{P}_i \psi}{(\psi_i, \psi)} \sim \frac{\hat{P}_i \psi}{\norm{\hat{P}_i \psi}} \text{ since $\norm{\psi_i} = 1$}
+\]
+So the projection postulate tells us that immediately after a measurement of $\lambda_i$ on $\psi$, the state $\psi$ collapses to (up to an irrelevant phase shift factor) the renormalised projection of $\psi$ onto the eigenstate $\psi_i$, hence the name \textit{projection} postulate.
+
+Postulate \textbf{(ii)} above provides an interpretation of modulus squared of the inner-product in the case of an arbitrary normalised state and an eigenstate.
+But what about between two arbitrary normalised states, say $\psi$ and $\phi$?
+Similarly to what we did with the eigenstates above, we can define the \textit{projection operator onto $\phi$} as:
+\[
+  \hat{P}_{\phi}: \mathcal{H} \to \mathcal{H},\ \psi \to (\phi, \psi) \phi
+\]
+We see that for any $\psi_1, \psi_2 \in \mathcal{H}$ we have:
 \begin{align*}
-  \langle O \rangle_{\psi} &= \sum_{j = 0}^{\infty} \lambda_j \P(O = \lambda_j) \\
+  (\psi_1, \hat{P}_{\phi} \psi_2) &= (\psi_1, (\phi, \psi_2) \phi) \\
+                                  &= (\phi, \psi_2) (\psi_1, \phi) \text{ by linearity in the 2nd argument} \\
+                                  &= \overline{(\phi, \psi_1)} (\phi, \psi_2) \text{ by Hermitianity} \\
+                                  &= ((\phi, \psi_1) \phi, \psi_2) \text{ by anti-linearity in the 1st argument} \\
+                                  &= (\hat{P}_{\phi} \psi_1, \psi_2)
+\end{align*}
+i.e. $\hat{P}_{\phi}$ is Hermitian.
+Moreover:
+\[
+  \hat{P}_{\phi} \phi = (\phi, \phi) \phi = \phi
+\]
+i.e. $\phi$ is an eigenstate of $\hat{P}_{\phi}$ with eigenvalue 1.
+Since this operator is Hermitian, it corresponds to a quantum mechanical observable, however whether we could construct appropriate apparatus to measure this as a physical property would depend on the state $\phi$.
+Regardless, since $\hat{P}_{\phi}$ is Hermitian, applying \textbf{(ii)} above, the probability we observe the system described by $\psi$ to be in the state $\phi$ is exactly:
+\[
+  |(\phi, \psi)|^2 = \abs{\int_{\R^3} \phi^{*}(\vec{x}, t) \psi(\vec{x}, t) \d{V}}^2
+\]
+The quantity $(\phi, \psi)$ is called the \textit{probability amplitude of $\psi$ to be found in $\phi$}, thus it can be thought to measure the ``overlap'' of two wavefunctions in a similar way to how the dot product between two vectors measures how much they point in the same direction.
+\subsection{Expectation Values}
+Since a measurement of $O$ can only take values in the discrete set $\{\lambda_i\}$, the expectation of an observable $O$ on a state $\psi$ in the statistical sense is:
+\begin{align*}
+  \langle \hat{O} \rangle_{\psi} &= \sum_{j = 0}^{\infty} \lambda_j \P(O = \lambda_j) \\
                            &= \sum_{j = 0}^{\infty} \lambda_j |(\psi_j, \psi)|^2
 \end{align*}
-Since $(\psi_i, \psi_j) = \delta_{i j}$ for a normalised eigenbasis $\{\psi_i\}$, we can rewrite the summand of this as:
+Since $(\psi_i, \psi_j) = \delta_{i j}$ for a orthonormal eigenbasis $\{\psi_i\}$, for each $j \in \N_0$ we can rewrite the summand of this as:
 \[
-  |(\psi_j, \psi)|^2 = \sum_{i = 0}^{\infty} (\psi_j, \psi)(\psi_i, \psi)(\psi_i, \psi_j)
+  \lambda_j |(\psi_j, \psi)|^2 = \lambda_j \sum_{i = 0}^{\infty} (\psi_j, \psi)(\psi_i, \psi)(\psi_i, \psi_j)
 \]
 and so:
 \begin{align*}
@@ -605,7 +670,9 @@ and so:
 \end{align*}
 But $\{\psi_j\}$ are eigenstates of $\hat{O}$ with eigenvalues $\{\lambda_j\}$, i.e. $\hat{O} \psi_j = \lambda_j \psi_j$ for each $j$, and so:
 \begin{align*}
-  \langle O \rangle_{\psi} &= (\psi, \hat{O} \psi) \\
+  \langle O \rangle_{\psi} &= \left(\sum_{i = 0}^{\infty} (\psi_i, \psi)\psi_i, \sum_{j = 0}^{\infty} (\psi_j, \psi) \hat{O}\psi_j\right) \\
+                           &= \left(\sum_{i = 0}^{\infty} (\psi_i, \psi)\psi_i, \hat{O}\left[\sum_{j = 0}^{\infty} (\psi_j, \psi) \psi_j\right]\right) \\
+                           &= (\psi, \hat{O} \psi) \\
                            &= \int_{\R^3} \psi^{*} \hat{O} \psi \d{V}
 \end{align*}
 Notice how this integral agrees with the form we saw in \cref{heurDeriv} for $\langle x \rangle$ and $\langle p \rangle$.
@@ -616,18 +683,12 @@ In light of this, we define the expectation of a measurable as follows.
     \langle \hat{O} \rangle_{\psi} = (\psi, \hat{O} \psi)
   \]
 \end{definition}
-Using this, we see that expectation is linear, that is, for $a_1, a_2 \in \C$ and hermitian operators $\hat{A}$ and $\hat{B}$ then:
+With this definition we see that expectation is linear, that is, for a normalised state $\psi \in \mathcal{H}$, $a_1, a_2 \in \C$ and hermitian operators $\hat{A}$ and $\hat{B}$, we have:
 \begin{align*}
   \langle a_1 \hat{A} + a_2 \hat{B} \rangle_{\psi} &= (\psi, a_1 \hat{A} \psi + a_2 \hat{B} \psi) \\
-                                                   &= a_1 (\psi, \hat{A} \psi) + a_2 (\psi, \hat{B} \psi) \text{ using linearity of the second argument} \\
+                                                   &= a_1 (\psi, \hat{A} \psi) + a_2 (\psi, \hat{B} \psi) \text{ using linearity in the second argument} \\
                                                    &= a_1 \langle \hat{A} \rangle_{\psi} + a_2 \langle \hat{B} \rangle_{\psi}
 \end{align*}
-\subsubsection{Generalisation of Born's Rule}
-If $\phi$ is any state that gives a desired \textbf{outcome} of a measurement on a particle described by $\psi$, then the probability that a measurement on $\psi$ (of not necessarily the same quantity) gives such a desired outcome is:
-\[
-  |(\phi, \psi)|^2 = \abs{\int_{\R^3} \phi^{*}(\vec{x}, t) \psi(\vec{x}, t) \d{V}}^2
-\]
-This quantity is called the \textit{probability amplitude of $\phi$ to be found in $\psi$} at time $t$, thus it can be thought to measure the ``overlap'' of two wavefunctions in a similar way to how the dot product between two vectors measures how much they point in the same direction.
 \section{Time Independent Schr\"odinger Equation}
 Recall the 1D version of the TDSE from \cref{1DTDSE}:
 \begin{align*}
@@ -674,9 +735,9 @@ As we postulated, these eigenvalues are all the possible outcomes when measuring
 \end{definition}
 \begin{remark}
   We can think of $\chi$ as a state with definite energy $E$.
-  This is because it is in the eigenbasis so $\P(H = E) = |(\chi, \chi)|^2 = 1$.
+  This is because it an eigenstate of $H$ and so $\P(H = E) = |(\chi, \chi)|^2 = 1$.
 \end{remark}
-We call these states \textit{stationary} as the probability density for the position is constant in time:
+We call these states \textit{stationary} as the position probability density is constant in time:
 \[
   \rho(x, t) = \abs{e^{-iEt/\hbar} \chi(x)}^2 = |\chi(x)|^2
 \]
@@ -688,18 +749,21 @@ We call these states \textit{stationary} as the probability density for the posi
 \end{proof}
 More explicitly, the above tells us that:
 \begin{itemize}
-  \item For systems where $\hat{H}$ has a discrete set $\{E_1, E_2, \ldots\}$ of eigenvalues associated to eigenstates $\{\chi_1, \chi_2\ldots\}$, then for any $\psi \in \mathcal{H}$ we can write:
+  \item For systems where $\hat{H}$ has a discrete eigenstate basis $\{\chi_1, \chi_2, \ldots\}$ with eigenvalues $\{E_1, E_2, \ldots\}$, then we can write any $\psi \in \mathcal{H}$ as:
     \[
       \psi(x, t) = \sum_{n = 1}^{\infty} a_n \chi_n(x) e^{-iE_nt/\hbar}
     \]
-  \item For systems where $\hat{H}$ has a continuous set of eigenvalues $E(\alpha)$ associated to eigenstates $\chi_{\alpha}$ for $\alpha \in \R$, then for any $\psi \in \mathcal{H}$ we can write:
+    for some coefficients $a_n$.
+  \item For systems where $\hat{H}$ has a continuous eigenstate basis $\chi_{\alpha}$ for $\alpha \in \R$ with eigenvalues $E_{\alpha}$, then we can write any $\psi \in \mathcal{H}$ as:
     \[
       \psi(x, t) = \int_{-\infty}^{\infty} A(\alpha) \chi_{\alpha}(x) e^{-iE_\alpha t/\hbar} \d{\alpha}
     \]
+    for some $A: \R \to \C$.
 \end{itemize}
 \begin{example}[System with two eigenvalues]
-  Suppose we have a system with only two eigenvalues $E_1$ and $E_2$ with $E_1 \neq E_2$ and associated eigenfunctions $\chi_1(x)$ and $\chi_2(x)$.
-  Thus, any $\psi \in \mathcal{H}$ can be written as:
+  Suppose we have a system with only two energy eigenvalues $E_1$ and $E_2$ with $E_1 \neq E_2$ corresponding to energy eigenfunctions $\chi_1(x)$ and $\chi_2(x)$.
+
+  We can therefore write any $\psi \in \mathcal{H}$ as:
   \[
     \psi(x, t) = a_1 \chi_1(x) e^{-iE_1 t/\hbar} + a_2 \chi_2(x) e^{-iE_2 t/\hbar}
   \]
@@ -711,13 +775,14 @@ More explicitly, the above tells us that:
                &= (a^{*}_1 \chi^{*}_1 e^{i E_1 t/\hbar} + a^{*}_2 \chi^{*}_2 e^{i E_2 t/ \hbar})(a_1 \chi_1 e^{-i E_1 t/\hbar} + a_2 \chi_2 e^{-i E_2 t/ \hbar}) \\
                &= |a_1|^2|\chi_1|^2 + |a_2|^2|\chi_2|^2 + a^{*}_1 a_2 e^{i(E_1 - E_2)t/\hbar} \chi^{*}_1 \chi_2 + a_1 a^{*}_2 e^{i(E_2 - E_1)t/\hbar} \chi_1 \chi^{*}_2
   \end{align*}
-  We would like $\chi_1$ and $\chi_2$ to be real, suppose they have argument $\alpha_1(x)$ and $\alpha_2(x)$ respectively.
-  So if we redefine:
+  We would like $\chi_1$ and $\chi_2$ to be real so suppose they have argument $\alpha_1(x)$ and $\alpha_2(x)$ respectively.
+  Now if we redefine:
   \begin{align*}
     \chi_1(x) \to e^{-\alpha_1(x)}\chi_1(x),&\ \chi_2(x) \to e^{-\alpha_2(x)}\chi_2(x) \\
     \text{and } a_1 \to |a_1| e^{i\alpha_1},&\ a_2 \to |a_2| e^{i \alpha_2}
   \end{align*}
-  then $a_1 \chi_1$ and $a_2 \chi_2$ are preserved under this but now $\chi_1, \chi_2 \in \R$.
+  We see that $a_1 \chi_1$ and $a_2 \chi_2$ are preserved under this trans formation however we now also have $\chi_1, \chi_2 \in \R$.
+
   We also then have
   \[
     a^{*}_1 a_2 = |a_1||a_2| e^{-i(\alpha_1 - \alpha_2)} \text{ and } a^{*}_2 a_1 = |a_1||a_2| e^{i(\alpha_1 - \alpha_2)}
@@ -727,7 +792,7 @@ More explicitly, the above tells us that:
     \rho(x, t) &= |a_1|^2 |\chi_1|^2 + |a_2|^2|\chi_2|^2 + |a_1||a_2| \chi_1\chi_2 \left[e^{i(E_1 - E_2)t/\hbar}e^{-i(\alpha_1 - \alpha_2)} + e^{-i(E_1 - E_2)t/\hbar}e^{i(\alpha_1 - a_2)}\right] \\
                &= |a_1|^2 |\chi_1|^2 + |a_2|^2 |\chi_2|^2 + 2|a_1||a_2| \chi_1\chi_2 \cos\left(\frac{(E_1 - E_2)t}{\hbar} + \alpha_1 - \alpha_2\right)
   \end{align*}
-  The only quantity here dependent on $t$ is $\frac{(E_1 - E_2)t}{\hbar}$ and so the probability density for any fixed point $x$ oscillates like:
+  The only quantity here dependent on $t$ is $\frac{(E_1 - E_2)t}{\hbar}$ and so the probability density for any fixed point $x$ oscillates in $t$ like:
   \[
     \cos\left(\frac{(E_1 - E_2)t}{\hbar}\right)
   \]
