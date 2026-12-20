@@ -593,7 +593,11 @@ We then postulate the following:
   \item \textbf{Projection Postulate -} Suppose all the eigenvalues of $\hat{O}$ are distinct.
     If we measure the observable $O$ on the state $\psi$ at some time $t$ and the outcome of the measurement is $\lambda_i$, then the wavefunction \textit{collapses} to the eigenstate $\psi_i$ instantaneously at $t$.
 
-    In the case of repeated eigenvalues, if the outcome of the measurement is $\lambda$, then the wavefunction collapses to become $\sum_{j \in J} \psi_j$ instantaneously at $t$ where as before, $\{\psi_j\}_{j \in J}$ is the set of eigenstates with eigenvalue $\lambda$.
+    In the case of degenerate eigenstates, if the outcome of the measurement is $\lambda$, then the wavefunction collapses to become the renormalised form (up to an irrelevant phase shift) of:
+    \[
+      \sum_{j \in J} a_j \psi_j = \sum_{j \in J} (\psi_j, \psi) \psi_j
+    \]
+    instantaneously at $t$, where as before $\{\psi_j\}_{j \in J}$ is the set of degenerate eigenstates with eigenvalue $\lambda$.
 \end{enumerate}
 \begin{remark}[Interpretation of the Projection Postulate]
   Physically, the collapse of the wavefunction means that if an observable $O$ is measured twice within an infinitesimal time interval, both observations will share the same result with probability 1.
@@ -621,12 +625,29 @@ Given an orthonormal eigenstate basis $\{\psi_i\}$, suppose we define the follow
   \]
   Note that $(\psi_i, \psi) = a_i$ is the coefficient of $\psi_i$ when $\psi$ is written in the eigenbasis $\{\psi_i\}$.
 \end{definition}
-For a given normalised state $\psi$ with $(\psi_i, \psi) \neq 0$ (i.e. there is a chance that we can measure $\lambda_i$ on $\psi$), we can therefore rewrite:
+Now suppose we have a state $\psi$ with $(\psi_i, \psi) \neq 0$ (i.e. there is a non-zero chance that we can measure $\lambda_i$ on $\psi$).
+In the case of $\lambda_i$ being non-degenerate, we can rewrite:
 \[
   \psi_i = \frac{\hat{P}_i \psi}{(\psi_i, \psi)} \sim \frac{\hat{P}_i \psi}{\norm{\hat{P}_i \psi}} \text{ since $\norm{\psi_i} = 1$}
 \]
 So the projection postulate tells us that immediately after a measurement of $\lambda_i$ on $\psi$, the state $\psi$ collapses to (up to an irrelevant phase shift factor) the renormalised projection of $\psi$ onto the eigenstate $\psi_i$, hence the name \textit{projection} postulate.
-
+\begin{remark}
+  We can generalise the above to the case of degenerate eigenvalues.
+  If $\lambda_i$ is degenerate, then we define a \textit{projection operator onto the eigensubspace} corresponding to the eigenvalue $\lambda_i$:
+  \[
+    \hat{P}_i \psi = \sum_{j \in J} (\psi_j, \psi) \psi_j
+  \]
+  Finding the modulus-squared of this, we see that:
+  \begin{align*}
+    \norm{\hat{P}_i \psi}^2 &= \sum_{i, j \in J} (\psi_j, \psi)^{*} (\psi_i, \psi) (\psi_j, \psi_i) \\
+                            &= \sum_{j \in J} |(\psi_j, \psi)|^2 \text{ as $\{\psi_i\}$ is orthonormal}
+  \end{align*}
+  Thus up to an irrelevant phase shift, upon a measurement of $\lambda_i$, $\psi$ collapses to:
+  \[
+    \frac{\hat{P}_i \psi}{\norm{\hat{P}_i \psi}} = \frac{\hat{P}_i \psi}{\sqrt{\sum_{j \in J} |(\psi_j, \psi)|^2}}
+  \]
+  Note that in the case of $|J| = 1$, this agrees with the result we obtained in the non-degenerate case.
+\end{remark}
 Postulate \textbf{(ii)} above provides an interpretation of modulus squared of the inner-product in the case of an arbitrary normalised state and an eigenstate.
 But what about between two arbitrary normalised states, say $\psi$ and $\phi$?
 Similarly to what we did with the eigenstates above, we can define the \textit{projection operator onto $\phi$} as:
@@ -724,6 +745,9 @@ We can also expand the second equation as:
 \end{equation}
 This is just an eigenvalue problem for the Hamiltonian operator $\hat{H}$.
 As we postulated, these eigenvalues are all the possible outcomes when measuring the energy of any state.
+\begin{remark}[Warning]
+  It is important to note that form of the energy eigenstates and eigenvalues varies wildly depending on the potential $U$, this is why we refer to wavefunctions in a particular ``system'' all subject to the same potential $U$.
+\end{remark}
 \section{Stationary States}
 \begin{definition}[Stationary State]
   We say that a state $\psi$ is \textit{stationary} if its wavefunction is of the form:
@@ -744,17 +768,32 @@ We call these states \textit{stationary} as the position probability density is 
 \begin{theorem}
   Every solution to the TDSE can be written as a linear combination of stationary states.
 \end{theorem}
-\begin{proof}
-  Not lectured.
+\begin{proof}[When $\hat{H}$ has a discrete eigenstate basis]
+  Suppose we an arbitrary solution $\psi(x, t)$ of the TDSE.
+  For some fixed $t_0$ in the solution domain of $\psi$, define the state $\phi(x) = \psi(x, t_0)$.
+  Since $\hat{H}$ is a Hermitian operator, appealing to \cref{hermProp} \textbf{(iii)}, we can write $\phi$ as:
+  \[
+    \phi(x) = \sum_{i = 1}^{\infty} a_i \chi_i(x)
+  \]
+  where $\{\chi_i\}$ is the eigenbasis for $\hat{H}$ with eigenvalues $\{E_i\}$ and $a_i$ are some coefficients.
+
+  We now construct the following wavefunction:
+  \begin{align*}
+    \widetilde{\psi}(x, t) &= \sum_{i = 1}^{\infty} a_i e^{-iE_i(t - t_0)/\hbar} \chi_i(x) \\
+                           &= \sum_{i = 1}^{\infty} b_i e^{-iE_it/\hbar} \chi_i(x) \text{ where $b_i = a_i e^{iEt_0/\hbar}$}
+  \end{align*}
+  which is a sum of stationary states.
+  Since the TDSE is linear and stationary states solve the TDSE, $\widetilde{\psi}$ solves the TDSE and also agrees with $\psi$ at $t_0$.
+  Thus by uniqueness of solutions, we must have $\psi = \widetilde{\psi}$, i.e. $\psi$ can be written as a linear combination of stationary states.
 \end{proof}
 More explicitly, the above tells us that:
 \begin{itemize}
-  \item For systems where $\hat{H}$ has a discrete eigenstate basis $\{\chi_1, \chi_2, \ldots\}$ with eigenvalues $\{E_1, E_2, \ldots\}$, then we can write any $\psi \in \mathcal{H}$ as:
+  \item For systems where $\hat{H}$ has a discrete eigenstate basis $\{\chi_1, \chi_2, \ldots\}$ with eigenvalues $\{E_1, E_2, \ldots\}$, then we can write any wavefunction $\psi$ in this system as:
     \[
       \psi(x, t) = \sum_{n = 1}^{\infty} a_n \chi_n(x) e^{-iE_nt/\hbar}
     \]
     for some coefficients $a_n$.
-  \item For systems where $\hat{H}$ has a continuous eigenstate basis $\chi_{\alpha}$ for $\alpha \in \R$ with eigenvalues $E_{\alpha}$, then we can write any $\psi \in \mathcal{H}$ as:
+  \item For systems where $\hat{H}$ has a continuous eigenstate basis $\chi_{\alpha}$ for $\alpha \in \R$ with eigenvalues $E_{\alpha}$, then we can write any wavefunction in this system as:
     \[
       \psi(x, t) = \int_{-\infty}^{\infty} A(\alpha) \chi_{\alpha}(x) e^{-iE_\alpha t/\hbar} \d{\alpha}
     \]
