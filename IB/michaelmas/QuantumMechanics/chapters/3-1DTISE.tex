@@ -1,15 +1,29 @@
 \documentclass[../main.tex]{subfiles}
 \begin{document}
 \chapter{1D Solutions of TISE}
-\section{Bound States}
-We would like to find the eigenstates and eigenvalues of the operator $\hat{H}$ for various potentials $U(x)$ as this allows us to express any state $\psi$ as a linear combination of such eigenstates.
+We saw in \cref{TDSELinCombo} that any solution to the TDSE can be written as the sum of stationary states.
+As discussed, to find such stationary states we need to find find the eigenstates and eigenvalues of the Hamiltonian operator $\hat{H}$.
+These depend on the potential $U(x)$ used in $\hat{H}$, in this chapter we will consider various examples of potentials.
 
-When we expand $\hat{H} \chi = E \chi$, we have:
+We first notice that we expand $\hat{H} \chi = E \chi$, we have:
 \[
   -\frac{\hbar^2}{2m} \chi''(x) + U(x) \chi(x) = E \chi(x)
 \]
-So if $U(x)$ is finite, then any eigenfunction $\chi(x)$ must be twice differentiable.
-Otherwise, if $U(x)$ is infinite in some regions, then $\chi$ is continuous but $\chi'$ will not be.
+As we saw when studying delta and Heaviside forcing in IA Differential equations:
+\begin{itemize}
+  \item If $U(x)$ is finite everywhere, then any eigenfunction $\chi(x)$ must be twice differentiable (and thus $\chi$ and $\chi'$ must be continuous).
+  \item Otherwise, if $U(x)$ is infinite in some regions, then $\chi \sim \delta$ at the boundaries of such regions and thus $\chi$ will continuous at the boundaries between such regions however $\chi'$ will not be.
+\end{itemize}
+\section{Bound States}
+We will first consider potentials which yield energy eigenstates that are \textit{bound states}.
+These are states which are normalisable, i.e. their modulus squared (or equivalently position probability density) decay sufficiently fast at $\pm \infty$ to be square integrable.
+Such states therefore correspond to particles whose position probability is negligible outside a particular region of space.
+Note that the same potential can lead to both bound and \textit{scattering states} (discussed later) depending on energy eigenvalue we look for.
+
+\begin{remark}
+  \nonexaminable
+  It can be shown that if we look for energy eigenstates with energy $E$ that satisfies $E < U(-\infty)$ and $E < U(+\infty)$, we will be able to find bound states, otherwise, if $E > U(+\infty)$ or $E > U(-\infty)$, then we will be able to find scattering states.
+\end{remark}
 \subsection{Infinite Potential Well}
 Suppose the potential $U$ is given by:
 \[
@@ -19,27 +33,40 @@ Suppose the potential $U$ is given by:
   \end{cases}
 \]
 where $a \in \R^{+}$ is some constant.
-This is \textit{the infinite potential square well}.
+This is known as \textit{the infinite potential square well} and looks like:
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+  \def\aconst{1}
+  \draw[->] (0, -1) -- (0, 3) node[right] {$U(x)$};
+  \draw[->] (-5, 0) -- (5, 0) node[right] {$x$};
 
-For $|x| > a$, we must have $\chi(x) = 0$ otherwise we would have $U\chi = \infty$.
-For $|x| \leq a$, we want to solve:
+  \draw[dashed, ->] (-2 * \aconst, 0) node[below] {$-a$} -- (-2 * \aconst, 3) node[below left] {$\infty$};
+  \draw[dashed, ->] (2 * \aconst, 0) node[below] {$a$} -- (2 * \aconst, 3) node[below right] {$\infty$};
+  \draw[thick] (-2 * \aconst, 0) -- (2 * \aconst, 0);
+\end{tikzpicture}
+\end{center}
+For $|x| > a$, we must have $\chi(x) = 0$ otherwise we would have $U\chi = \infty$, which cannot hold for a finite energy $E$.
+\begin{remark}[Note]
+  More rigorously, if we solve as in \cref{finitePotWell} for a finite potential well and $E < U_0$ (we will shortly take $U_0 \to \infty$ and so this will always be the case), we see that for $|x| > a$ the solution decays like $e^{-\overline{k} |x|}$.
+  As we take $U_0 \to \infty$, then $\overline{k} \to \infty$, i.e. the solutions vanish for $|x| > a$.
+\end{remark}
+For $|x| \leq a$, we wish to solve:
 \[
   \chi'' + \frac{2mE}{\hbar^2} \chi = 0
 \]
-with the continuity condition $\chi(a) = \chi(-a) = 0$.
+As discussed earlier, since $U$ becomes infinite for $|x| > a$, we have the continuity condition $\chi(a) = \chi(-a) = 0$ and expect $\chi'$ to be discontinuous at $\pm a$.
 
-If $E < 0$, then we always obtain the null state after applying the continuity conditions.
-Thus to look for eigenstates, we must have $E \geq 0$ and so we define $k^2 = \frac{2mE}{\hbar^2} \geq 0$.
+If we try to solve for $E < 0$, then we always obtain the null state after applying the continuity conditions, which cannot be an eigenstate.
+Thus to look for eigenstates, we must have $E \geq 0$ and so we can define $k = \sqrt{2mE/\hbar^2} \in \R$, $k^2 \geq 0$.
 In this case, we have:
 \[
   \chi'' + k^2 \chi = 0 \implies \chi(x) = A\sin(kx) + B\cos(kx)
 \]
-for constants $A$ and $B$.
+for complex constants $A$ and $B$ which we will later use for normalisation.
 
 Applying the continuity conditions, we obtain that both $A\sin(ka) = 0$ and $B\cos(ka) = 0$.
 We need both of these to hold and $\chi$ to not be identically 0.
 Since $\sin(ka)$ and $\cos(ka)$ cannot both be simultaneously 0, there are two options:
-There is therefore two options:
 \begin{enumerate}
   \item We have $A = 0$ and $B \neq 0$, thus $k_n = n \cdot \frac{\pi}{2a}$ for odd $n \geq 1$.
     Substituting in, we obtain the eigenfunctions:
@@ -54,18 +81,21 @@ There is therefore two options:
     \]
     for even $n \in \N$.
 \end{enumerate}
-Having found $k_n = n \cdot \frac{\pi}{2a}$ for $n \geq 1$, we can find the eigenvalues $E_n$ for $\hat{H}$:
+Since we have shown we can construct an eigenstate when $k_n = n \cdot \frac{\pi}{2a}$ for $n \geq 1$, we can find their corresponding energy eigenvalues:
 \[
   E_n = \frac{\hbar^2}{2m} k^2_n = \frac{\hbar^2\pi^2}{8ma^2}n^2 \text{ for } n \geq 1
 \]
-which are therefore only allowed energy levels for particles in the system.
-
-We would like our stationary states to be normalised and so we can determine $A$ and $B$ by imposing that:
+As discussed in \cref{expSec}, these eigenvalues are therefore the only measurable energy levels for particles in the system.
+\begin{remark}[Classical comparison]
+  Because $n \geq 1$, $E_n > 0$.
+  This is unlike in the classical case where we can have a particle inside the well resting motionlessly with zero energy.
+\end{remark}
+We would like our stationary states to be normalised and so we can determine $A$ and $B$ via:
 \[
   \int_{-a}^{a} |\chi_n(x)|^2 \d{x} = 1 \implies A = B = e^{i\alpha}\sqrt{\frac{1}{a}} \text{ for some } \alpha \in \R
 \]
-For convenience, we pick $\alpha = 0$ so that $A, B \in \R$ and so out eigenfunctions will also be real.
-Thus the eigenfunctions of $\hat{H}$ with this potential are:
+For convenience, we pick $\alpha = 0$ so that $A, B \in \R$ and so our eigenfunctions will also be real.
+Thus all the eigenfunctions of $\hat{H}$ defined with the infinite square well potential are:
 \[
   \chi_n(x) = \begin{cases}
   \sqrt{\frac{1}{a}} \cos\left(\frac{n \pi x}{2a}\right) & \text{ if } n \in \{1, 3, 5, \ldots\} \text{ and } |x| \leq a \\
@@ -73,7 +103,7 @@ Thus the eigenfunctions of $\hat{H}$ with this potential are:
   0 & \text{ if } |x| \geq a
   \end{cases}
 \]
-Graphically, the first three of these, which correspond to the three lowest energy states are:
+Graphically, the first three of these corresponding to the three lowest energy states are:
 \begin{center}
 \begin{tikzpicture}[>=stealth]
   \def\aconst{2}
@@ -95,10 +125,14 @@ Graphically, the first three of these, which correspond to the three lowest ener
   \end{scope}
 \end{tikzpicture}
 \end{center}
-We see that $\chi_n(x)$ has $n + 1$ zeroes or \textit{nodes}.
-As expected for an infinite potential, we see that, $\chi'_n$ is not continuous at $x = \pm a$.
-\begin{remark}
-  As we increase $n$, the number of turning points of this graph increases until $\chi_n(x)$ looks like a graph that constantly has $|\chi_n|^2 = \frac{1}{a}$, i.e. a uniform probability distribution on $[-a, a]$:
+Intuitively, it is as if the particle is ``trapped'' inside a box of width $2a$.
+As expected for an infinite potential, $\chi'_n$ is not continuous at $x = \pm a$.
+\begin{remark}[Classical comparison]
+  Recalling that in classical mechanics a particle with energy $E$ can exist in any regions for which $E \geq U(x)$, we see that for each $E_n$ the regions in which the particle can exist agrees with that of classical mechanics, i.e. $|x| < a$.
+\end{remark}
+We also see that for each $n \geq 1$, $\chi_n(x)$ has $n + 1$ zeroes or \textit{nodes}.
+\begin{remark}[Correspondence principle]
+  As we increase $n$, the number of turning points of this graph increases until $\chi_n(x)$ looks like a graph that constantly has $|\chi_n|^2 = 1/a$:
   \begin{center}
   \begin{tikzpicture}[>=stealth, scale=0.7]
     \def\aconst{2}
@@ -117,15 +151,25 @@ As expected for an infinite potential, we see that, $\chi'_n$ is not continuous 
     \end{scope}
   \end{tikzpicture}
   \end{center}
-  This is consistent with what we would expect for a classical result.
+  Thus as the wavefunctions associated to these eigenstates are stationary, the for all times $t$ position probability distribution approaches a uniform probability distribution on $[-a, a]$.
+  This is what we would expect for the classical result as a particle inside the well has a constant speed (since the potential is zero inside the well and the particle is just reflected of the barrier with opposite velocity) and so spends equal amounts of time in equal-length sections of the box, i.e. when randomly observed it is equally likely to be anywhere.
+
+  Moreover:
+  \[
+    \frac{E_{n + 1} - E_n}{E_n} = \frac{2n + 1}{n^2} \to 0 \text{ as } n \to \infty
+  \]
+  i.e. the spacing between the energy levels becomes negligible compared to the energy itself.
+  This is also consistent with the classical result as the discreteness of the energy levels would become increasingly difficult to measure and so the energy spectrum essentially appears continuous.
+
+  We call this limit to the classical behaviour the \textit{correspondence principle}.
 \end{remark}
-We note that $\chi_n$ is always an even function for odd $n$ and an odd function for even $n$.
-In fact, for any even potential $U$, eigenfunctions of $\hat{H}$ must be either even or odd functions.
+We observe that in the above, $\chi_n$ is always an even function for odd $n$ and an odd function for even $n$.
+In fact, for any even potential $U$ with non-degenerate energy eigenvalues, we can show that eigenfunctions of $\hat{H}$ must be either even or odd functions.
 \begin{lemma}
-  For a quantum system with non-degenerate eigenvalues, if $U(x) = U(-x)$, then the eigenfunctions of $\hat{H}$ have to be either odd or even functions. \label{evenOddEF}
+  For a quantum system with non-degenerate energy eigenvalues, if $U(x) = U(-x)$, then the eigenfunctions of $\hat{H}$ have to be either odd or even functions. \label{evenOddEF}
 \end{lemma}
 \begin{proof}
-  Since $U(x) = U(-x)$, the TISE is invariant under $x \mapsto -x$.
+  Since $U(x) = U(-x)$, we see the TISE is invariant under $x \mapsto -x$.
   So if $\chi(x)$ is an eigenfunction with eigenvalue $E$, then $\chi(-x)$ is also an eigenfunction with eigenvalue $E$.
   Since the eigenvalues are non-degenerate, $\chi(-x)$ must be $\chi(x)$ up to some constant multiplicative factor $\lambda$, i.e. $\chi(x) = \lambda\chi(-x)$ for some $\lambda \in \C$.
 
@@ -133,10 +177,10 @@ In fact, for any even potential $U$, eigenfunctions of $\hat{H}$ must be either 
   \[
     \chi(x) = \chi(-(-x)) = \lambda^2 \chi(x) \implies \lambda^2 = 1 \implies \lambda = \pm 1
   \]
-  So $\chi(x) = \pm\chi(-x)$, i.e. the eigenfunction is either even or odd.
+  So $\chi(x) = \pm\chi(-x)$, i.e. $\chi$ is either even or odd.
 \end{proof}
 \subsection{Finite Potential Well} \label{finitePotWell}
-We can also have a potential well which is finite.
+We can also have a finite square potential well.
 Suppose the potential $U$ is given by:
 \[
   U(x) = \begin{cases}
@@ -145,32 +189,69 @@ Suppose the potential $U$ is given by:
   \end{cases}
 \]
 where $a \in \R^{+}$ is some constant and $U_0 < \infty$.
+Graphically this is:
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+  \def\aconst{1}
+  \draw[->] (0, -1) -- (0, 3) node[right] {$U(x)$};
+  \draw[->] (-5, 0) -- (5, 0) node[right] {$x$};
 
-We will look for eigenfunctions with $0 \leq E \leq U_0$, the case of $E > U_0$ is an example of a scattering state and will be explored later.
-We see that $U(x) = U(-x)$ and so by \cref{evenOddEF}, we need only look for even or odd eigenfunctions.
-Here we will look only for even functions, but we will also look for the odd eigenfunctions of this on Example Sheet 2.
+  \draw[dashed] (-2 * \aconst, 0) node[below] {$-a$} -- (-2 * \aconst, 2) node[right] {$U_0$};
+  \draw[dashed] (2 * \aconst, 0) node[below] {$a$} -- (2 * \aconst, 2) node[left] {$U_0$};
+  \draw[thick] (2 * \aconst, 2) -- (5, 2);
+  \draw[thick] (-5, 2) -- (-2 * \aconst, 2);
+  \draw[thick] (-2 * \aconst, 0) -- (2 * \aconst, 0);
+\end{tikzpicture}
+\end{center}
+We see that $U(\pm \infty) = U_0$, thus as remarked at the start of this chapter, the case of $E > U_0$ will lead to a scattering state which we will explore later.
+To find bound states, we will look for eigenfunctions with $E \leq U_0$.
+\begin{remark}
+  We can show that we need not consider the case of $E < 0$.
+  In fact, we can show that under any potential, energy eigenstates which are normalisable must satisfy $E \geq U_{\text{min}}$.
 
-Unlike in the case of the infinite potential well, the solution is not necessarily trivial for $|x| \geq 0$ and so we need to solve slightly different cases of the TISE in two regions:
+  Recall from \cref{opExamples} the kinetic energy operator $\hat{T} = \hat{p}^2/2m$.
+  For any state $\psi$ we see that:
+  \begin{align*}
+    (\psi, \hat{T} \psi) &= \frac{1}{2m} (\psi, \hat{p}^2 \psi) \text{ by linearity} \\
+                         &= \frac{1}{2m} (\hat{p} \psi, \hat{p} \psi) \text{ as $\hat{p}$ is Hermitian} \\
+                         &= \frac{1}{2m} \norm{\hat{p} \psi}^2 \geq 0
+  \end{align*}
+  Recall also that we can write $\hat{H} = \hat{T} + \hat{U}$, so for an energy eigenstate $\psi$ with $\hat{H} \psi = E \psi$, we have:
+  \[
+    0 \leq (\psi, \hat{T} \psi) = (\psi, (\hat{H} - \hat{U})\psi) = \int_{-\infty}^{\infty} |\psi(x)|^2 (E - U(x)) \d{x}
+  \]
+  For contradiction, suppose that $E < U(x)$ everywhere, we then have:
+  \[
+    0 \leq \int_{-\infty}^{\infty} |\psi(x)|^2 (E - U(x)) \d{x} < 0
+\]
+  which is a contradiction.
+  We must therefore have $E \geq U_{\text{min}}$, as desired.
+\end{remark}
+Thus we look only for energy eigenstates with $0 \leq E \leq U_0$.
+Moreover, since $U(x) = U(-x)$, by \cref{evenOddEF}, we need only look for even or odd eigenfunctions.
+Here we will look only for even functions, however we will also look for the odd eigenfunctions of this on Example Sheet 2.
+
+Unlike in the case of the infinite potential well, the solution does not necessarily vanish for $|x| \geq 0$ and so we need to solve slightly different cases of the TISE in three regions:
 \[
   \begin{cases}
   -\frac{\hbar^2}{2m}\chi''(x) = E \chi(x) & \text{ for } |x| \leq a \\
   -\frac{\hbar^2}{2m}\chi''(x) = (E - U_0)\chi(x) & \text{ for } |x| > a
   \end{cases}
 \]
-Since $E \geq 0$, we let $k = \sqrt{\frac{2mE}{\hbar^2}}$ so that for $|x| \leq a$ we have:
+Since $E \geq 0$, we let $k = \sqrt{2mE/\hbar^2}$ so that for $|x| \leq a$ we have:
 \[
   \chi''(x) + k^2 \chi(x) = 0 \implies \chi(x) = A \sin(kx) + B \cos(kx)
 \]
-Since we are looking for even solutions, we must have $A = 0$.
+Here we are looking for even solutions and so we must take $A = 0$.
 
-Since $E \leq U_0$, we let $\overline{k} = \sqrt{\frac{2m(U_0 - E)}{\hbar^2}}$ so that for $|x| < a$ we have:
+Moreover, since $E \leq U_0$, we let $\overline{k} = \sqrt{2m(U_0 - E)/\hbar^2}$ so that for $|x| < a$ we have:
 \[
   \chi''(x) - \overline{k}^2 \chi(x) = 0 \implies \chi(x) = Ce^{\overline{k} x} + De^{-\overline{k} x}
 \]
-We need this function to be square integrable, thus it must be bounded so for $x > a$ we need $C = 0$ and for $x < -a$ we need $D = 0$.
+To obtain a bound state we need this function to be square integrable, so $x > a$ we need $C = 0$ and for $x < -a$ we need $D = 0$.
 Further, since $\chi(x)$ is even, we must have $C = D$.
 
-In summary:
+This yields the un-normalised solution:
 \[
   \chi(x) = \begin{cases}
   Ce^{\overline{k} x} & \text{ if } x < -a \\
@@ -178,8 +259,7 @@ In summary:
   Ce^{-\overline{k} x} & \text{ if } x > a
   \end{cases}
 \]
-Since $\chi(x)$ must be even, we have $C = D$.
-
+Since the potential is finite everywhere, we impose continuity of both $\chi$ and $\chi'$ at $\pm a$.
 Imposing continuity at $x = \pm a$ gives us:
 \[
   Ce^{-\overline{k} a} = B \cos(ka)
@@ -213,52 +293,60 @@ Graphically:
   \node at (4, 1) {$\xi^2 + \eta^2 = r^2_0$};
 \end{tikzpicture}
 \end{center}
-We will always have at least one intersection, and as the value of $r_0$ increases, we can get any finite number of intersections $p$.
+We will always have at least one intersection, and as the value of $r_0$ increases, we can get any finite number of intersections $p$, depending on the values of $m$, $U_0$, and $a$.
 
-Thus the eigenvalues of $\hat{H}$ correspond to these $p$ intersections:
+Thus the energy eigenvalues of $\hat{H}$ correspond to these $p$ intersections:
 \[
   E_n = \frac{\hbar^2}{2ma^2} \xi^2_n
 \]
 where $\xi_n$ are $\xi$-coordinates at the points of intersection for $n \in \{1, \ldots, p\}$.
-\begin{remark}[Remarks]
-  \begin{enumerate}
-    \item We can use the continuity conditions to determine $C$ in terms of $B$ and then impose normalisation to determine $C$.
-    \item Because of the exponential terms, these solutions have non-zero probability for $|x| > a$ which is forbidden classically.
-  \end{enumerate}
+
+We can then use the continuity conditions to determine $C$ in terms of $B$ and then impose normalisation to determine $C$, which therefore specifies the energy eigenstates $\chi_n$ for $n \in \{1, \ldots, p\}$.
+\begin{remark}[Classical comparison]
+  Because of the exponential terms, these solutions have a non-zero probability to exist in $|x| > a$.
+  This is in contrast to the classical case;
+  since we have $E \leq U_0$, particles existing in $|x| > a$ is forbidden classically.
 \end{remark}
 \subsection{Harmonic Oscillator} \label{harmonicSec}
 Suppose the potential $U$ is given by:
 \[
   U(x) = \frac{1}{2} kx^2 = \frac{1}{2} m\omega^2 x^2
 \]
-where $k \in \R^{+}$ is the \textit{elastic constant} and $\omega = \sqrt{\frac{k}{m}}$.
-Recall from IA Differential equations that in classical mechanics we had:
+where $k \in \R^{+}$ is the \textit{elastic constant} and $\omega = \sqrt{k/m}$.
+Recall from IA Differential equations that when working in classical mechanics, with this potential we obtain:
 \[
   \ddot{X}(t) = - \omega^2 X(t) \implies X(t) = A \sin(\omega t) + B \cos(\omega t)
 \]
-So $\omega$ is the frequency of the analogous classical harmonic oscillator.
+i.e. $\omega$ is the frequency of the analogous classical harmonic oscillator.
+\begin{remark}[Note]
+  Throughout the rest of this section, we will directly solve $\hat{H} \chi = E \chi$.
+  However in \cref{harmonicLadder} we will discuss a method of solving utilising \textit{ladder operators}.
+\end{remark}
+However in quantum mechanics, we are instead look for normalised eigenfunctions of $\hat{H}$, i.e. normalised $\chi(x)$ satisfying:
+\begin{equation}
+  -\frac{\hbar^2}{2m} \chi''(x) + \frac{1}{2} m \omega^2 x^2 \chi(x) = E \chi(x) \label{QMHO}
+\end{equation}
+We first observe that $U$ is an even function, thus by \cref{evenOddEF}, we will only have even or odd eigenfunctions.
 
-However in quantum mechanics, we look for normalised eigenfunctions of $\hat{H}$, i.e. $\chi(x)$ satisfying:
-\[
-  -\frac{\hbar^2}{2m} \chi''(x) + \frac{1}{2} m \omega^2 x^2 \chi(x) = E \chi(x)
-\]
-Since $U$ is an even function, by \cref{evenOddEF}, we will only have even or odd eigenfunctions.
-
-Looking for eigenfunctions becomes easier if we perform the change of variables:
+The process solving is greatly simplified if we make the following change of variables:
 \[
   \xi^2 = \frac{m\omega}{\hbar} x^2 \text{ and } \varepsilon = \frac{2E}{\hbar \omega}
 \]
-which gives:
+Upon substitution, this transforms \cref{QMHO} into:
 \[
   -\deriv[2]{}{\xi} \chi(\xi) + \xi^2 \chi(\xi) = \varepsilon \chi(\xi)
 \]
-Starting with the case $\varepsilon = 1$, i.e. $E_0 = \frac{\hbar \omega}{2}$, by inspection, we find the normalisable solution:
+Starting with the case $\varepsilon = 1$, i.e. $E_0 = \frac{\hbar \omega}{2}$, we obtain:
 \[
-  \chi_0(x) = \exp\left(-\frac{\xi^2}{2}\right)
+  -\deriv[2]{}{\xi} \chi(\xi) + \xi^2 \chi(\xi) = \chi(\xi)
+\]
+By inspection, we find the normalisable solution:
+\[
+  \chi_0(\xi) = \exp\left(-\frac{\xi^2}{2}\right)
 \]
 since:
 \[
-  \deriv{\chi}{\xi} = - \xi \chi \implies \deriv[2]{\chi}{\xi} = (\xi^2 - 1)\chi \implies -\deriv[2]{\chi}{\xi} + \xi^2 \chi = 1 \cdot \chi
+  \chi_0(\xi) = \exp\left(-\frac{\xi^2}{2}\right) \implies \deriv{\chi}{\xi} = - \xi \chi \implies \deriv[2]{\chi}{\xi} = (\xi^2 - 1)\chi \implies -\deriv[2]{\chi}{\xi} + \xi^2 \chi = 1 \cdot \chi
 \]
 To find the other eigenvalue-eigenfunction pairs, we look for a general solution of the form:
 \begin{align*}
@@ -266,38 +354,40 @@ To find the other eigenvalue-eigenfunction pairs, we look for a general solution
   \implies \deriv{\chi}{\xi} &= \left(\deriv{f}{\xi} - \xi f\right)\exp\left(-\frac{\xi^2}{2}\right) \\
   \implies \deriv[2]{\chi}{\xi} &= \left(\deriv[2]{f}{\xi} - 2 \xi \deriv{f}{\xi} + (\xi^2 - 1)f\right) \exp\left(-\frac{\xi^2}{2}\right)
 \end{align*}
-and so:
+Note that we expect $f$ to be a finite polynomial so that $\chi$ remains normalisable.
+Substituting the above derivatives in, we obtain:
 \begin{align*}
   &\varepsilon f(\xi) \exp\left(-\frac{\xi^2}{2}\right) = \left(-\deriv[2]{f}{\xi} - 2 \xi \deriv{f}{\xi} - (\xi^2 - 1)f + \xi^2 f\right)\exp\left(-\frac{\xi^2}{2}\right) \\
   &\implies - \deriv[2]{f}{\xi} + 2 \xi \deriv{f}{\xi} + (1 - \varepsilon)f = 0
 \end{align*}
-The point $\xi = 0$ is an ordinary point of this equation and so we look for a power series solution about $\xi = 0$:
+Recalling the classification of points from IA Differential Equations, we see that the point $\xi = 0$ is an ordinary point and so Fuch's theorem tells us to look for a power series solutions about $\xi = 0$:
 \begin{align*}
   f(\xi) = \sum_{n = 0}^{\infty} a_n \xi^n \implies f'(\xi) &= \sum_{n = 1}^{\infty} na_n \xi^{n - 1} \\
   \implies f''(\xi) &= \sum_{n = 2}^{\infty} n(n - 1) a_n \xi^{n - 2} = \sum_{n = 0}^{\infty} (n + 2)(n + 1)a_{n + 2} \xi^{n}
 \end{align*}
-and so:
+which satisfies:
 \[
   \sum_{n = 0}^{\infty} [(n + 1)(n + 2)a_{n + 2} - 2na_n + (\varepsilon - 1)a_n]\xi^{n} = 0
 \]
 which yields the following recurrence relation:
 \begin{equation}
-  a_{n + 2} = \frac{(2n - \varepsilon + 1)}{(n + 1)(n + 2)}a_n \label{coeffRel}
+  a_{n + 2} = \frac{(2n - \varepsilon + 1)}{(n + 1)(n + 2)}a_n \text{ for } n \geq 0 \label{coeffRel}
 \end{equation}
+with arbitrary constants $a_0$ and $a_1$.
 As mentioned, the eigenfunctions must be either even or odd functions of $\xi$.
-If $f$ is an odd function, i.e. $f(\xi) = -f(-\xi)$, then taking $\xi = 0$ tells us that $a_0 = 0$, thus $a_n = 0$ for all even $n$.
-If $f$ is instead an even function, i.e. $f(\xi) = f(-\xi)$, then its derivative $f'(\xi) = -f'(-\xi)$ is even, so taking $\xi = 0$ tells us that $a_1 = 0$, so $a_n = 0$ for all odd $n$.
+If $f$ is an odd function, i.e. $f(\xi) = -f(-\xi)$, then taking $\xi = 0$ tells us that $a_0 = 0$, giving $a_n = 0$ for all even $n$.
+If $f$ is instead an even function, i.e. $f(\xi) = f(-\xi)$, then its derivative $f'(\xi) = -f'(-\xi)$ is even, so taking $\xi = 0$ tells us that $a_1 = 0$, giving $a_n = 0$ for all odd $n$.
 \begin{proposition}
-  If the series solution for $f(\xi)$ does not terminate, then it is not normalisable.
+  If the series solution for $f(\xi)$ does not terminate, then $\chi(\xi)$ is not normalisable.
 \end{proposition}
 \begin{proof}
-  Suppose the series does not terminate.
+  Suppose for contradiction that the series solution for $f$ does not terminate.
 
-  From the recurrence relation, we see that the coefficients follow the asymptotic relation as $n \to \infty$:
+  From the recurrence relation, we see that the coefficients follow the asymptotic relation:
   \[
-    \frac{a_{n + 2}}{a_n} \sim \frac{2}{n}
+    \frac{a_{n + 2}}{a_n} \sim \frac{2}{n} \text{ as } n \to \infty
   \]
-  This is the same asymptotic behaviour as the coefficients of the Taylor series for the function:
+  Considering the coefficients of the Taylor series for the function:
   \[
     \exp(\xi^2) = \sum_{m = 0}^{\infty} \frac{\xi^{2m}}{m!} = \sum_{m = 0}^{\infty} b_m \xi^{m}
   \]
@@ -312,11 +402,12 @@ If $f$ is instead an even function, i.e. $f(\xi) = f(-\xi)$, then its derivative
   \[
     \frac{b_{n + 2}}{b_n} = \frac{(n / 2)!}{(n/2 + 1)!} = \frac{2}{n + 2} \sim \frac{2}{n}
   \]
-  Thus if the series solution for $\xi$ does not terminate $f(\xi) \sim \exp(\xi^2)$ and thus:
+  Thus as the series solution for $\xi$ does not terminate, as $\xi \to \pm\infty$, we have $f(\xi) \sim \exp(\xi^2)$ and thus:
   \[
     \chi(\xi) = f(\xi) \exp\left(-\frac{\xi^2}{2}\right) \sim \exp\left(\frac{\xi^2}{2}\right)
   \]
-  As $\xi \to \infty$, $\exp(\xi^2/2)$ diverges and so $\chi$ cannot be normalisable.
+  As $\xi \to \pm\infty$, $\exp(\xi^2/2)$ diverges and so $\chi$ cannot be normalisable.
+  Thus the series solution for $f$ must terminate.
 \end{proof}
 We require our eigenfunctions to be normalisable and so the series must terminate to a finite polynomial.
 Looking at our recurrence relation, we see that for there to exist $N \in \N_0$ such that $a_{N + 2} = 0$ but $a_{N} \neq 0$, we must have:
@@ -325,7 +416,7 @@ Looking at our recurrence relation, we see that for there to exist $N \in \N_0$ 
 \]
 for some $N \in \N_0$.
 
-By definition $\varepsilon = 2E/\hbar \omega$, and so the eigenvalues are given by:
+By definition $\varepsilon = 2E/\hbar \omega$, and so the energy eigenvalues are given by:
 \begin{equation}
   E = E_N = \left(N + \frac{1}{2}\right) \hbar \omega \label{energyOsc}
 \end{equation}
@@ -338,9 +429,9 @@ The corresponding eigenfunction for the eigenvalue $E_N$ is:
 \]
 where $f_N$ is the finite polynomial with coefficients following \cref{coeffRel} when $\varepsilon = 2N + 1$.
 Since the last non-zero coefficient is $a_N$, $f_N$ is a polynomial of order $N$.
-So since $f_N(\xi)$ is an even or odd function of $\xi$, if $N$ is even, so is $f_N$ and if $N$ is odd, so is $f_N$.
+By construction, since $f_N(\xi)$ is an even or odd function of $\xi$, if $N$ is even, so is $f_N$ and if $N$ is odd, so is $f_N$.
 We call $f_N$ the \textit{$N$-th Hermite polynomial}.
-If we take $a_0$ or $a_1$ as $1$, for even and odd $N$ respectively, then we obtain the un-normalised eigenfunctions $\chi_N$:
+If we take $a_0$ or $a_1$ as $1$ for even and odd $N$ respectively, then we obtain the un-normalised eigenfunctions $\chi_N$:
 \begin{center}
 \begin{tabular}{c|c|c|c}
   $N$ & $E_N$ & $f_N$ & $\chi_N(\xi)$ \\
@@ -352,46 +443,75 @@ If we take $a_0$ or $a_1$ as $1$, for even and odd $N$ respectively, then we obt
 $\vdots$ & $\vdots$ & $\vdots$ \\
 \end{tabular}
 \end{center}
+After normalisation, the first four of these corresponding to the three lowest energy states are:
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=0.8]
+  \def\aconst{2}
+  \draw[->] (0, -2) -- (0, 3) node[right] {$\chi_n(\xi)$};
+  \draw[->] (-8, 0) -- (8, 0) node[right] {$\xi$};
+
+  \node at (-2, 1.3) {$\chi_0$};
+  \node[gray!90] at (1.9, 1.6) {$\chi_1$};
+  \node[gray!60] at (-1.5, 0.3) {$\chi_2$};
+  \node[gray!30] at (-5.7, 1) {$\chi_3$};
+  \begin{scope}[scale=2]
+    \draw[thick, domain=-4:4, smooth, variable=\x, samples=50] plot ({\x}, {0.75112 * exp(-(\x)^2/2)});
+    \draw[thick, domain=-4:4, smooth, variable=\x, samples=50, gray!90] plot ({\x}, {1.06225 * \x * exp(-(\x)^2/2)});
+    \draw[thick, domain=-4:4, smooth, variable=\x, samples=50, gray!60] plot ({\x}, {0.53112 * (1 - 2 * (\x)^2) * exp(-(\x)^2/2)});
+    \draw[thick, domain=-4:4, smooth, variable=\x, samples=50, gray!30] plot ({\x}, {1.30098 * (\x - (2/3) * (\x)^3) * exp(-(\x)^2/2)});
+  \end{scope}
+\end{tikzpicture}
+\end{center}
 We can generate scaled versions of the above the Hermite polynomials, with leading coefficient $2^{n}$, known as the \textit{physicists Hermite polynomial}, using the equation:
 \begin{equation}
   f_n(\xi) = (-1)^{n} e^{\xi^2} \deriv[n]{}{\xi}\left(e^{-\xi^2}\right) \label{hermGen}
 \end{equation}
+\begin{remark}[Note]
+  Up to rescaling, these are the same Hermite polynomials we discussed in IB Methods.
+\end{remark}
 \section{Free Particles}
+In this section, we will consider \textit{free particles}, i.e. particles in a system subject to the potential $U(x) \equiv 0$.
 \subsection{Normalisation Issues} \label{normIssSec}
-Consider the TISE with $U(x) \equiv 0$:
+With $U(x) \equiv 0$, the TISE reduces to:
 \begin{align*}
   \frac{\hbar^2}{2 m} \chi''(x) + E\chi(x) &= 0 \\
-  \iff \chi''(x) + \frac{2mE}{\hbar^2} \chi(x) &= 0 \\
-  \iff \chi''(x) + k^2 \chi &= 0
+  \iff \chi''(x) + \frac{2mE}{\hbar^2} \chi(x) &= 0
 \end{align*}
-where $k^2 = \frac{2mE}{\hbar^2}$.
-This has solution:
+As seen in \cref{finitePotWell}, for a physical state, we must have $E \geq 0$ and so as before we let $k = \sqrt{2mE/\hbar^2}$.
+For $E = 0$, we obtain either the null state, or a non-phyiscal state.
+For $E > 0$, we obtain the solution:
 \[
-  \chi(x) = Ce^{ikx} + De^{-ikx}
+  \chi(x) = C\exp(ikx) + D\exp(-ikx)
 \]
-giving the wavefunction:
+Thus for $k \in \R$, we obtain set of energy eigenstates:
 \[
-  E_k = \frac{\hbar^2 k^2}{2m} \text{ and } \chi_k(x) = Ce^{ikx}
+  \chi_k(x) = C_k \exp(ikx) \text{ with } E_k = \frac{\hbar^2 k^2}{2m}
 \]
-Substituting this into the TISE, we obtain the wavefunctions:
+where $C_k$ is a constant we will attempt to normalise with.
+
+Adding the time evolution factor from the TDSE, we then obtain a set of stationary states:
 \[
-  \psi_k(x, t) = \chi_k(x) e^{-i E_k t/k} = C \exp\left[i\left(kx - \frac{\hbar k^2}{2m}t\right)\right]
+  \psi_k(x, t) = \chi_k(x) e^{-i E_k t/k} = C_k \exp\left[i\left(kx - \frac{\hbar k^2}{2m}t\right)\right]
 \]
-These solutions are not square integrable as, for $C \neq 0$:
+Unfortunately, these solutions are not square integrable as, for any $k \in \R$, if $C_k \neq 0$, then:
 \[
   \int_{-\infty}^{\infty} |\psi_k(x, t)|^2 \d{x} = \infty
 \]
-If $C = 0$, then $\psi_k$ is the unphysical null state and so these $\psi_k$ are not normalisable.
-We can hope to bypass this problem by building a linear superposition of these $\chi_k$ which is normalisable.
+If $C_k = 0$, then $\psi_k$ is the unphysical null state and so $\psi_k$ is not normalisable for any $k \in \R$.
+
+Despite $\psi_k$ not having any \textit{physical interpretation}, they still are \textit{mathematically useful} and we hope to use them to build a linear superposition of these $\chi_k$ which \textit{is} normalisable.
 \subsection{Gaussian Wavepacket} \label{hUncertWP}
-Since the above solutions are indexed by $k \in \R$, we can write a wavefunction $\psi$ as a continuous linear combination:
+Since the above solutions are indexed by $k \in \R$, we can construct a new solution $\psi$ as a continuous linear combination of stationary states:
 \begin{align*}
   \psi(x, t) &= \int_{-\infty}^{\infty} A(k) \psi_{k}(x, t) \d{k} \\
-             &= \int_{-\infty}^{\infty} A(k) \exp\left[i\left(kx - \frac{\hbar k^2}{2m}t\right)\right] \d{k}
+             &= \int_{-\infty}^{\infty} A(k) \exp\left[i\left(kx - \frac{\hbar k^2}{2m}t\right)\right] \d{k} \\
 \end{align*}
-where $A(k) \in \R$.
-
-One possible option for $A$ is:
+where $A: \R \to \C$.
+\begin{remark}
+  The integral in the above expression is just a scaled version of the inverse Fourier transform (see IB Methods) of $A(k)$.
+\end{remark}
+We want to pick $A(k)$ so that the resulting $\psi$ normalisable.
+One possible option for $A$ for which is this is possible is:
 \[
   A(k) = A_{\text{GP}}(k) = \exp\left[-\frac{\sigma}{2}(k - k_0)^2\right]
 \]
@@ -407,11 +527,11 @@ where we define $F(k)$ as:
        &= - \frac{1}{2}\left(\sigma + \frac{i\hbar t}{m}\right)k^2 + (k_0 \sigma + ix)k - \frac{\sigma}{2}k^2_0 \\
        &= - \frac{1}{2} \alpha k^2 + \beta k + \delta
 \end{align*}
-where we define:
+with:
 \[
   \alpha = \sigma + \frac{i\hbar t}{m},\ \beta = k_0 \sigma + ix,\ \delta = - \frac{\sigma}{2} k^2_0
 \]
-so that we can complete the square as:
+We can complete the square as:
 \[
   F(k) = - \frac{\alpha}{2} \left(k - \frac{\beta}{\alpha}\right)^2 + \frac{\beta^2}{2\alpha} + \delta
 \]
@@ -420,11 +540,11 @@ Since $\alpha$, $\beta$, and $\delta$ do not depend on $k$, we can pull them out
   \psi_{\text{GP}}(x, t) = \exp\left[\frac{\beta^2}{2\alpha} + \delta\right]  \int_{-\infty}^{\infty} \exp\left[-\frac{\alpha}{2}\left(k - \frac{\beta}{\alpha}\right)^2\right] \d{k}
 \]
 We want to try and relate this integral to the Gaussian integral.
-We split up:
+We first split $\beta/\alpha$ into its real and imaginary parts:
 \[
   \frac{\beta}{\alpha} = \Re\left(\frac{\beta}{\alpha}\right) + i \Im\left(\frac{\beta}{\alpha}\right)
 \]
-Letting $\widetilde{k} = k - \frac{\beta}{\alpha}$ and $\nu = \im[\beta/\alpha]$:
+Letting $\widetilde{k} = k - \frac{\beta}{\alpha}$ and $\nu = \Im[\beta/\alpha]$:
 \begin{align*}
   \psi_{\text{GP}}(x, t) &= \exp\left[\frac{\beta^2}{2\alpha} + \delta\right] \int_{-\infty}^{\infty} \exp\left[-\frac{\alpha}{2}\left(k - \frac{\beta}{\alpha}\right)^2\right] \d{k} \\
                          &= \exp\left[\frac{\beta^2}{2\alpha} + \delta\right] \int_{-\infty - i\nu}^{\infty - i\nu} \exp\left[-\frac{\alpha}{2}\widetilde{k}^2\right] \d{\widetilde{k}}
@@ -442,20 +562,20 @@ Thus:
   \psi_{\text{GP}}(x, t) &= \sqrt{\frac{2\pi}{\alpha}}\exp\left[\frac{\beta^2}{2\alpha} + \delta\right] \\
                          &= \sqrt{\frac{2\pi}{\sigma + \frac{i\hbar t}{m}}}\exp\left[\frac{(k_0 \sigma + ix)^2}{2\sigma + \frac{2i \hbar t}{m}} - \frac{\sigma}{2} k^2_0\right]
 \end{align*}
-As $x \to \pm \infty$, $\psi_{\text{GP}}$ decays exponentially and so it is square integrable.
-Thus $\psi_{\text{GP}}$ is a normalisable solution to the TISE for a free particle.
-We pick $C$ as:
+As $x \to \pm \infty$, $\psi_{\text{GP}}$ decays proportional to $e^{-x^2}$ and so it is square integrable, i.e. $\psi_{\text{GP}}$ is a normalisable solution to the TISE for a free particle as stipulated.
+
+To normalise, we define $D$ as:
 \[
-  C = \left[\int_{-\infty}^{\infty} |\psi_{\text{GP}(x, t)}|^2 \d{x}\right]^{-1/2}
+  D = \left[\int_{-\infty}^{\infty} |\psi_{\text{GP}(x, t)}|^2 \d{x}\right]^{-1/2}
 \]
-So that $\overline{\psi}_{\text{GP}} = C \psi_{\text{GP}}$ has $\norm{\overline{\psi}_{\text{GP}}} = 1$.
+so that $\overline{\psi}_{\text{GP}} = D \psi_{\text{GP}}$ has $\norm{\overline{\psi}_{\text{GP}}} = 1$.
 
 The position probability distribution for this state can then we shown to be:
 \begin{align*}
   \rho_{\text{GP}}(x, t) &= |\overline{\psi}_{\text{GP}}|^2 \\
                          &= \sqrt{\frac{\sigma}{\pi\left(\sigma^2 + \frac{\hbar^2 t^2}{m^2}\right)}} \exp\left[-\frac{\sigma\left(x - \frac{\hbar k_0 t}{m}\right)^2}{\sigma^2 + \frac{\hbar^2 t^2}{m^2}}\right]
 \end{align*}
-This is symmetric about its peak at $\frac{\hbar k_0 t}{m}$ for all $t$ and so we would guess that the expected position is $\frac{\hbar k_0 t}{m}$.
+This is symmetric about its peak at $\hbar k_0 t/m$ for all $t$ and so we would guess that the expected position is $\hbar k_0 t/m$ .
 Finding this explicitly, we can show that indeed:
 \[
   \langle \hat{x} \rangle_{\overline{\psi}_{\text{GP}}} = \int_{-\infty}^{\infty} \overline{\psi}_{\text{GP}}^{*} \overline{\psi}_{\text{GP}} \d{x} = \frac{\hbar k_0}{m} t
@@ -464,7 +584,9 @@ We will define the uncertainty of the position properly later, however, thinking
 \[
   \Delta x = \sqrt{\langle \hat{x}^2 \rangle_{\overline{\psi}_{\text{GP}}} - \langle \hat{x} \rangle^2_{\overline{\psi}_{\text{GP}}}} = \sqrt{\frac{1}{2}\left(\sigma + \frac{\hbar^2 t^2}{m^2 \sigma}\right)}
 \]
-Similarly, for the momentum of the particle represented by $\overline{\psi}_{\text{GP}}$, we can show that:
+So the position distribution of the particle represented by the state $\overline{\psi}_{\text{GP}}$ is normally distributed with mean and variance that increase in $t$, i.e. as $t$ increases, the position distribution widens and moves to the right.
+
+For the momentum of the particle represented by $\overline{\psi}_{\text{GP}}$, we can show that:
 \[
   \langle \hat{p} \rangle_{\overline{\psi}_{\text{GP}}} = \int_{-\infty}^{\infty} \overline{\psi}_{\text{GP}}^{*} \left(-i \hbar \pderiv{}{x} \overline{\psi}_{\text{GP}}\right) \d{x} = \hbar k_0
 \]
@@ -472,34 +594,47 @@ with uncertainty:
 \[
   \Delta p = \sqrt{\langle \hat{p}^2 \rangle_{\overline{\psi}_{\text{GP}}} - \langle \hat{p} \rangle^2_{\overline{\psi}_{\text{GP}}}} = \frac{\hbar}{\sqrt{2\sigma}}
 \]
-Interestingly, both of these are independent of time.
-We note that at $t = 0$, $\Delta x \Delta p = \hbar/2$ and for $t > 0$, $\Delta x \Delta p > \hbar / 2$.
-This is related to the \textit{Heisenberg uncertainty principle} that we will see later in the course.
-\subsection{Beam Interpretation}
-What would happen if we just ignored the normalisation problems we came across in \cref{normIssSec} and just took:
+We see that $\langle \hat{p} \rangle_{\overline{\psi}_{\text{GP}}}$ and $\Delta p$ are both independent of time.
+This makes sense as since the potential is zero, there is no force on the particle and so we would not expect the distribution of the momentum to change.
+\begin{remark}[Note]
+  We will demonstrate the relation between classical laws and the expectations of observables more rigorously in \cref{ehrenfest}.
+\end{remark}
+We also see that at $t = 0$, $\Delta x \Delta p = \hbar/2$ and for $t > 0$, $\Delta x \Delta p > \hbar / 2$.
+This is related to the \textit{Heisenberg uncertainty principle} that we will see later in the course in \cref{HUP}.
+\section{Beam Interpretation} \label{beamSec}
+We saw in \cref{normIssSec} that for $k \in \R$, the solutions:
 \[
-  \chi_k(x) = e^{i k x}
+  \psi_k(x, t) = \chi_k(x) e^{-i E_k t/k} = C_k \exp\left[i\left(kx - \frac{\hbar k^2}{2m}t\right)\right]
 \]
-to be the eigenfunctions of $\hat{H}$ with corresponding stationary states:
+are not normalisable.
+This is only an issue under our current physical interpretation of $\psi$ as representing a particle of mass $m$.
+Suppose that we instead interpret it as beam of particles with momentum and energy:
 \[
-  \psi_k(x, t) = A e^{ikx} e^{-\frac{i\hbar k^2 t}{2m}}
+  p_k = \hbar k \text{ and } E_k = \frac{\hbar^2 k^2}{2m} = \frac{p^2_k}{2m}
 \]
-For this to make sense, instead of thinking of $\psi_k$ as describing a single particle, we think of it as describing a beam of particles with:
-\[
-  p_k = \hbar k \text{ and } E_k = \frac{\hbar^2 k^2}{2m}
-\]
-Instead of interpreting $\rho_k(x, t) = |A|^2$ as the probability density of the position of a single particle, we instead interpret it as the \textit{average density} of particles in the beam.
-The probability current (from \cref{probCurrent}) of $\psi_k$ is then:
+In our previous interpretation, $\rho_k = |\psi_k|^2 = |C_k|^2$ was the probability density for the position of the particle.
+However, since $\psi_k$ is not longer normalisable, we instead can think of it as the \textit{average density} of particles in the beam.
+
+Computing the probability current (from \cref{probCurrent}) of $\psi_k$, we obtain:
 \begin{align*}
   J_k(x, t) &= - \frac{i \hbar}{2m} \left(\psi^{*}_k \pderiv{\psi_k}{x} - \psi_k \pderiv{\psi^{*}_k}{x}\right) \\
-            &= - \frac{i \hbar}{2m} \left(ik|A|^2 + ik|A|^2\right) \\
-            &= |A|^2 \cdot \frac{\hbar k}{m} \\
-            &= |A|^2 \cdot \frac{p_k}{m}
+            &= - \frac{i \hbar}{2m} \left(ik|C_k|^2 + ik|C_k|^2\right) \\
+            &= |C_k|^2 \cdot \frac{\hbar k}{m} \\
+            &= |C_k|^2 \cdot \frac{p_k}{m}
 \end{align*}
-which is the product of the average density of the beam $|A|^2$ multiplied by the velocity of the particles, i.e. $J_k$ can be interpreted is the average flux of a beam of particles.
+This is the product of the average density of the beam $|A|^2$ multiplied by the velocity of the particles, i.e. $J_k$ can be interpreted as the \textit{average flux of particles} in the beam.
 \section{Scattering States}
-\subsection{Reflection and Transmission Probabilities}
-Consider a potential barrier of height $U_0$ and with $a$.
+We will now consider potentials which can give rise to scattering states.
+\subsection{Reflection and Transmission Probabilities} \label{RTSec}
+Consider potential barrier of height $U_0$ and width $a$, explicitly:
+\[
+  U(x) = \begin{cases}
+  0 & x < a \\
+  U_0 & 0 \leq x \leq a \\
+  0 & x > a
+  \end{cases}
+\]
+Suppose that we have a particle of mass $m$ and energy $E$ (shown in black below) coming in from $-\infty$ and scattering off the potential barrier.
 \begin{center}
 \begin{tikzpicture}[>=stealth]
   \draw[->, gray!80] (3.6, 1.5) -- (4.4, 1.5);
@@ -514,15 +649,14 @@ Consider a potential barrier of height $U_0$ and with $a$.
   \draw[thick] (0, 0) -- (0, 3) node[left] {$U_0$} -- (2, 3) -- (2, 0) node[below] {$a$};
 \end{tikzpicture}
 \end{center}
-Suppose, we have a particle of mass $m$ and energy $E$ (black in the above) coming in from $-\infty$ and scattering on the potential barrier.
 
 In classical mechanics, if $E > U_0$, the particle overcomes the barrier and travels off to $x = \infty$, on the other hand, if $E < U_0$, the particle is reflected back towards $x = -\infty$.
 
 However in quantum mechanics, we can have both transmission and reflection.
-Consider a gaussian wavepacket with normalised wavefunction $\psi_{\text{GP}}(x, t)$.
-Suppose that the wavepacket is cent at $x_0 \ll 0$ at $t = 0$ with average momentum $\langle p \rangle > 0$ and evolves according to the TDSE, the can be both transmitted or reflected (grey in the above).
+For $x \notin [0, a]$, the particle is free and so suppose that we, for example, consider a particle represented by a gaussian wavepacket with normalised wavefunction $\psi_{\text{GP}}(x, t)$.
+Suppose that the wavepacket is incident from $x_0 \ll 0$ at $t = 0$ with average momentum $\langle p \rangle > 0$ and evolves according to the TDSE, this particle can be either transmitted or reflected (grey in the above).
 
-The position probability density is then $|\psi_{\text{GP}}(x, t)|^2$ and so the probability the particle is reflected is:
+The position probability density is $\rho_{\text{GP}}(x, t) = |\psi_{\text{GP}}(x, t)|^2$ and so the probability the particle is reflected is:
 \[
   R = \lim_{t \to \infty} \int_{-\infty}^{0} |\psi_{\text{GP}}(x, t)|^2  \d{x}
 \]
@@ -531,8 +665,9 @@ and the probability the particle is transmitted is:
   T = \lim_{t \to \infty} \int_{0}^{\infty} |\psi_{\text{GP}}(x, t)|^2  \d{x}
 \]
 These are called the \textit{reflection coefficient} and \textit{transmission coefficient} respectively.
-Since the total probability is conserved for all $t$, we have $R + T = 1$, i.e. a particle must either be transited or reflected.
+Since the total probability is conserved for all $t$, we have $R + T = 1$, i.e. the particle must either be transited or reflected.
 
+In the case that the wavefunction does not have a physical interpretation, we use the beam interpretation from \cref{beamSec}.
 In the beam interpretation, since $\rho_{\text{GP}}(x, t)$ is the average density of the beam, $R$ is the proportion of incoming particles that are reflected and $T$ is the proposition of incoming particles that are transmitted.
 \subsection{Scattering Off a Potential Step}
 Consider the potential step:
@@ -543,17 +678,42 @@ Consider the potential step:
   \end{cases}
 \]
 for $U_0 \in \R^{+}$.
-For this, we need solve the TISE in two regions.
+Graphically this is:
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+  \def\aconst{0}
+  \draw[->] (0, -1) -- (0, 3) node[right] {$U(x)$};
+  \draw[->] (-5, 0) -- (5, 0) node[right] {$x$};
+
+  \draw[thick] (0, 2) node[left] {$U_0$} -- (5, 2);
+  \draw[thick] (-5, 0) -- (0, 0);
+  \draw[thick, dashed] (0, 0) -- (0, 2);
+\end{tikzpicture}
+\end{center}
+With this potential, we need solve the TISE in two regions.
 
 For $x \leq 0$, $U(x) = 0$ and so:
 \[
   \chi''(x) + \frac{2mE}{\hbar^2} \chi(x) = 0
 \]
-As usual if $E > 0$, then we take $k = \sqrt{\frac{2mE}{\hbar^2}}$, giving:
+Since $U_{\text{min}} = 0$ we look for $E > 0$ and so as usual take $k = \sqrt{2mE/\hbar^2} > 0$ which gives:
 \[
   \chi_k(x) = A \exp(ikx) + B \exp(-ikx)
 \]
-In the beam interpretation, the first term is the beam of incident particles and the second term is the beam of reflected particles.
+This is always non-normalisable unless it is the unphysical null state and so we will use the beam interpretation from \cref{beamSec} for $x < 0$.
+\begin{remark}[Determining wave direction]
+  Consider the plane wave $f(x, t) = e^{i(k x - \omega t)}$ for fixed real $\omega > 0$ and $k \in \R \setminus \{0\}$.
+  To determine the ``direction'' of this plane wave as $t$ increases, fix some $\xi \in \R$ and evaluate $e^{i k\xi}$, we would like to see how points with this complex value on the plane wave evolve as $t$ increases.
+  If we write:
+  \[
+    x(t) = \xi + \frac{\omega}{k} t
+  \]
+  then $f(x(t), t) = e^{ik\xi}$ for all $t$.
+  To see how points on the plane wave move, we just examine how $x(t)$ changes as we increase $t$.
+  If $k > 0$, then $x$ increases with $t$, i.e. the point moves to the right.
+  If instead $k < 0$, then $x$ decreases with $t$, i.e. the point moves to the left.
+\end{remark}
+Since we are considering the region $x \leq 0$, in this interpretation when we add a time evolution factor and use the above remark, since $k > 0$ the first term is a beam of particles \textbf{coming from} $-\infty$ (i.e. moving to the right) and the second term is a beam of particles \textbf{moving towards} $-\infty$ (i.e. moving to the left).
 
 For $x > 0$, $U(x) = U_0$ and so:
 \[
@@ -565,24 +725,26 @@ We then define:
 \]
 which is real if and only if $E \geq E_0$.
 \begin{proofcases}
-  \begin{case}{$E \geq U_0$}
-    In this case $\overline{k} \in \R$ so:
+  \begin{case}{$E > U_0$}
+    In this case $\overline{k} \in \R$, $\overline{k} > 0$ so:
     \[
       \chi_{\overline{k}}(x) = C\exp(i\overline{k} x) + D \exp(-i\overline{k} x)
     \]
-    In the beam interpretation, first term is the beam of transmitted particles coming from $-\infty$ and the second term is a beam of particles coming from $+\infty$.
-    We assume that the beam of particles comes only from $-\infty$ and so $D = 0$.
-    Thus:
+    These are also non-normalisable and so we use the beam interpretation.
+    In the beam interpretation, keeping in mind that the above is for $x \geq 0$, the first term is the beam of transmitted particles coming from $-\infty$ and the second term is a beam of particles coming from $+\infty$.
+    For this example, we assume that a beam of particles is incident only from only from $-\infty$ and so we take $D = 0$.
+
+    We therefore have the following solution over $\R$:
     \[
       \chi_{k, \overline{k}}(x) = \begin{cases}
       A e^{i k x} + Be^{-ikx} & \text{ if } x \leq 0 \\
       Ce^{i \overline{k} x} & \text{ if } x > 0
       \end{cases}
     \]
-    We need to enforce continuity of $\chi$ and $\chi'$ at $x = 0$.
+    Since the potential is finite everywhere, as we have done before, we need to enforce continuity of $\chi$ and $\chi'$ at $x = 0$.
     For this, we require:
     \[
-      A + B = C \text{ and } ikA - ikB = i \overline{k} c \implies B = \frac{k - \overline{k}}{k + \overline{k}} \cdot A \text{ and } C = \frac{2k}{k + \overline{k}} \cdot A
+      A + B = C \text{ and } ikA - ikB = i \overline{k} C \implies B = \frac{k - \overline{k}}{k + \overline{k}} \cdot A \text{ and } C = \frac{2k}{k + \overline{k}} \cdot A
     \]
     and so:
     \[
@@ -591,7 +753,7 @@ which is real if and only if $E \geq E_0$.
       A \cdot \frac{2k}{k + \overline{k}} e^{i \overline{k} x} & \text{ if } x > 0
       \end{cases}
     \]
-    We can also find the probability current for these solutions:
+    We can also find the particle flux of the beam for this solution:
     \begin{align*}
       J_k(x, t) &= \frac{i\hbar}{2m}\left(\chi_k^{*} \pderiv{\chi_k}{x} - \chi_k \pderiv{\chi_k^{*}}{x}\right) \\
               &= \begin{cases}
@@ -599,13 +761,13 @@ which is real if and only if $E \geq E_0$.
               \frac{\hbar \overline{k}}{m} |C|^2 & \text{ if } x > 0
               \end{cases}
     \end{align*}
-    We can identify each part of the flux with each component of the wave function:
+    Each component of $\chi_{k, k}(x)$ contributes a term to the flux:
     \begin{align*}
       \text{The incident flux: } J_{\text{inc}}(x, t) &= \frac{\hbar k}{m}|A|^2 \\
       \text{The reflected flux: } J_{\text{ref}}(x, t) &= \frac{\hbar k}{m}|B|^2 \\
       \text{The transmitted flux: } J_{\text{trans}}(x, t) &= \frac{\hbar \overline{k}}{m}|C|^2
     \end{align*}
-    For a beam of particles, we define the reflection and transmission coefficients as:
+    Recalling from \cref{RTSec} that for a beam of particles, we define the reflection and transmission coefficients to be the proportion of particles in the beam that are reflected and transmitted respectively, that is:
     \[
       R = \frac{J_{\text{ref}}}{J_{\text{inc}}} \text{ and } T = \frac{J_{\text{trans}}}{J_{\text{inc}}}
     \]
@@ -616,38 +778,41 @@ which is real if and only if $E \geq E_0$.
     \end{align*}
     We observe the following properties:
     \begin{itemize}
-      \item $R + T = 1$, i.e. the number of particles is conserved.
+      \item $R + T = 1$, i.e. the total number of particles is conserved.
       \item As $E \to U_0$, $\overline{k} \to 0$ and so $T \to 0$, $R \to 1$.
-      \item As $E \to \infty$, $U_0$ becomes insignificant so $\overline{k} \sim k$, giving $T \to 1$ and $R \to 0$
+      \item As $E \to \infty$, $U_0$ becomes insignificant so $\overline{k} \sim k$, giving $T \to 1$ and $R \to 0$, which corresponds to the classical behaviour, i.e. this is another example of the correspondence principle.
     \end{itemize}
   \end{case}
   \begin{case}{$E < U_0$}
     In the case of $E < U_0$, for $x > 0$, let:
     \[
-      \eta = \sqrt{\frac{2m(U_0 - E)}{\hbar^2}} = i \overline{k}
+      \eta = \sqrt{\frac{2m(U_0 - E)}{\hbar^2}} \in \R,\ \eta > 0
     \]
-    and so we obtain:
+    and so we obtain the following solution over $\R$:
     \[
-      \chi_{k, \overline{k}} = \begin{cases}
+      \chi_{k, \eta}(x) = \begin{cases}
       Ae^{ikx} + Be^{-ikx} & \text{ for } x \leq 0 \\
       Ce^{-\eta x} + D e^{\eta x} & \text{ for } x > 0
       \end{cases}
     \]
-    We take $D = 0$ otherwise $\chi_{k, \overline{k}} \to \infty$ as $x \to \infty$.
+    We take $D = 0$ otherwise $\chi_{k, \eta}(x) \to \infty$ as $x \to \infty$, which is unphysical in both of our interpretations.
 
     After imposing continuity of $\chi$ and $\chi'$ at $x = 0$, the components of the flux are:
     \begin{align*}
       \text{The incident flux: } J_{\text{inc}}(x, t) &= \frac{\hbar k}{m}|A|^2 \\
       \text{The reflected flux: } J_{\text{ref}}(x, t) &= \frac{\hbar k}{m}|B|^2 \\
-      \text{The transmitted flux: } J_{\text{trans}}(x, t) &= 0
+      \text{The transmitted flux: } J_{\text{trans}}(x, t) &= 0 \text{ since $\chi_{k, \overline{k}} \in \R$ for $x > 0$}
     \end{align*}
-    Giving $R = 1$ and $T = 0$.
-    However $\chi_{\overline{k}}(x) \neq 0$ for $x > 0$, this is called an \textit{evanescent wave}.
-    In this case, particles can exist past the potential barrier, however they have no momentum.
+    Thus under the beam interpretation, we obtain $R = 1$ and $T = 0$.
+    This agrees with the classical behaviour as for $E < U_0$, the region $x > 0$ is classically forbidden.
+
+    We however see that $\chi_{k, \eta}(x) \neq 0$ for $x > 0$, in fact, it decays exponentially.
+    We call waves which decay exponentially inside a classically forbidden region \textit{evanescent waves}.
+    Since $\chi_{k, \eta}$ is normalisable for $x > 0$, considering $\chi$ under the particle interpretation, there is a probability that a particle can exist inside the potential barrier, however there is no net flow of probability and $\langle p \rangle = 0$.
   \end{case}
 \end{proofcases}
 \subsection{Scattering Off a Potential Barrier}
-Consider the potential barrier:
+Consider again the potential barrier which we introduced in \cref{RTSec}:
 \[
   U(x) = \begin{cases}
   0 & x \leq 0,\ x \geq a \\
@@ -655,7 +820,8 @@ Consider the potential barrier:
   \end{cases}
 \]
 for some $a, U_0 \in \R^{+}$.
-Considering the case of $E \leq U_0$, We let:
+
+Considering the case of $0 < E < U_0$, we let:
 \[
   k = \sqrt{\frac{2mE}{\hbar^2}} \text{ and } \eta = \sqrt{\frac{2m(U_0 - E)}{\hbar^2}}
 \]
@@ -667,8 +833,8 @@ and solve the TISE in three regions to yield:
   De^{ikx} + Ee^{-ikx} & \text{ if } x \geq a
   \end{cases}
 \]
-We take $E = 0$ as there is no incident beam from $+\infty$.
-We also assume that the coefficient of $e^{ikx}$ is 1 as it allows us to calculate the transmission coefficient as just $T = |D|^2/1 = |D|^2$.
+Note that we assume that the coefficient of $e^{ikx}$ (i.e. the incident beam from $-\infty$) is 1 as it allows us to calculate the transmission coefficient as just $T = |D|^2/1 = |D|^2$.
+As in the previous section, we assume that there is no incident beam coming from $\infty$ and so we take $E = 0$.
 
 Imposing continuity of $\chi$ and $\chi'$ at $x = 0$ and $x = a$, we obtain the system of equations:
 \[
@@ -679,16 +845,17 @@ Imposing continuity of $\chi$ and $\chi'$ at $x = 0$ and $x = a$, we obtain the 
   -\eta B e^{-\eta a} + \eta C e^{\eta a} = ik De^{ika} & \text{ from continuity of $\chi'$ at $x = a$}
   \end{cases}
 \]
-Upon solving:
+Upon solving, we obtain:
 \begin{align*}
   D &= - \frac{4i\eta k}{(\eta - ik)^2 \exp[(\eta + ik)a] - (\eta + ik)^2 \exp[-(\eta - ik)a]} \\
   \implies T &= \frac{|D|^2}{1^2} = \frac{4k^2 \eta^2}{(\eta^2 + k^2) \sinh^2(\eta a) + 4k^2 \eta^2}
 \end{align*}
 So the transmission coefficient is non-zero, despite the fact that $E \leq U_0$.
-This is not possible in classical mechanics and is referred to as \textit{quantum tunneling}.
-Even when $E \ll U_0$, we have $\eta a \gg 1$, giving:
+This is not possible in classical mechanics and is referred to as \textit{quantum tunneling} as the beam  is able to exist past the barrier.
+
+Even when $E \ll U_0$, provided that $a$ is sufficiently large, we have $\eta a \gg 1$ which gives:
 \[
-  T \to \frac{16 k^2 \eta^2}{(\eta^2 + k^2)^2} e^{-2\eta a} = \frac{16 k^2 \eta^2}{(\eta^2 + k^2)^2} e^{-\frac{2a}{\hbar}\sqrt{2m(U_0 - E)}}
+  T \sim \frac{16 k^2 \eta^2}{(\eta^2 + k^2)^2} e^{-2\eta a} = \frac{16 k^2 \eta^2}{(\eta^2 + k^2)^2} e^{-\frac{2a}{\hbar}\sqrt{2m(U_0 - E)}}
 \]
-So the proposition transmitted decreases as $U_0$ increases, but is always positive.
+So the proposition transmitted decreases as $U_0$ increases for large $U_0$, but is always positive.
 \end{document}
