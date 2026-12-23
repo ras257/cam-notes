@@ -7,31 +7,36 @@
   \[
     \hat{O} = \hat{O}^{\dag} \iff (\hat{O} \psi, \phi) = (\psi, \hat{O} \phi)\ \forall \psi, \phi \in \mathcal{H}
   \]
-  We also saw that the set of outcomes for a measurement of $O$ is exactly the set of eigenvalues of $\hat{O}$.
+  We also saw that the set of possible outcomes for a measurement of $O$ is exactly the set of eigenvalues of $\hat{O}$.
 
-  Moreover, if we write the state $\psi$ in the eigenbasis $\{\psi_i\}_{i = 1}^{\infty}$ with associated eigenvalues $\{\lambda_i\}^{i = 1}_{\infty}$ of the operator $\hat{O}$ then, for a distinct eigenvalue $\lambda_i$:
+  Moreover, if we write the normalised state $\psi$ in the orthonormal eigenbasis $\{\psi_i\}$ with associated eigenvalues $\{\lambda_i\}$ of the operator $\hat{O}$ then, for a distinct eigenvalue $\lambda_i$:
   \[
     \psi = \sum_{i = 1}^{\infty} a_i \psi_i \implies \P(O = \lambda_i) = |a_i|^2 = |(\psi_i, \psi)|^2
   \]
-  We saw that the Copenhagen interpretation postulates that immediately after a measurement with outcome $\lambda_i$, the wavefunction $\psi$ collapses immediately to $\psi_i$ at that time.
+  We also saw the projection postulate which tells us that immediately after a measurement with outcome $\lambda_i$, the normalised wavefunction $\psi$ collapses immediately to $\psi_i$ at that time.
 
-  Finally, we defined the \textit{expectation} of an observable $O$ on a state $\psi$ as:
+  Finally, we defined the \textit{expectation} of an observable $O$ on a normalised state $\psi$ as:
   \[
     \langle \hat{O} \rangle_{\psi} = (\psi, \hat{O} \psi)
   \]
+  which we showed agrees with our definition of expectation in the statistical sense.
 \end{remark}
 \section{Commutator} \label{commSec}
 \begin{definition}[Commutator]
-  The \textit{commutator} of the operators $\hat{A}$ and $\hat{B}$ is defined as:
+  We define the \textit{commutator} between the operators $\hat{A}$ and $\hat{B}$ as:
   \[
     [\hat{A},  \hat{B}] = \hat{A} \hat{B} - \hat{B} \hat{A}
   \]
+  This is just another operator $\mathcal{H} \to \mathcal{H}$.
 \end{definition}
-This has the following properties:
+\begin{remark}[Nomenclature]
+  We call this operator the \textit{commutator} as the operators $\hat{A}$ and $\hat{B}$ commute if and only if $[\hat{A}, \hat{B}] = 0$.
+\end{remark}
+The commutator has the following properties:
 \begin{enumerate}
   \item $[\hat{A}, \hat{B}] = -(\hat{B}\hat{A} - \hat{A}\hat{B}) = -[\hat{B}, \hat{A}]$
   \item $[\hat{A}, \hat{A}] = \hat{A}^2 - \hat{A}^2 = 0$
-  \item For $\hat{A}$, $\hat{B}$ and $\hat{C}$
+  \item For any $\hat{A}$, $\hat{B}$, and $\hat{C}$:
     \begin{align*}
       [\hat{A}, \hat{B} \hat{C}] &= \hat{A}\hat{B}\hat{C} - \hat{B}\hat{C}\hat{A} \\
                                  &= (\hat{A}\hat{B} - \hat{B}\hat{A})\hat{C} + \hat{B}(\hat{A} \hat{C} - \hat{C} \hat{A}) \\
@@ -43,8 +48,16 @@ This has the following properties:
                                  &= \hat{A}(\hat{B}\hat{C} - \hat{C}\hat{B}) + (\hat{A}\hat{C} - \hat{C} \hat{A}) \hat{B} \\
                                  &= \hat{A} [\hat{B}, \hat{C}] + [\hat{A}, \hat{C}] \hat{B}
     \end{align*}
+  \item Finally, we have linearity.
+    For linearity in the first argument, we show that for any $\lambda \in \C$:
+    \begin{align*}
+      [\hat{A} + \lambda \hat{B}, \hat{C}] &= (\hat{A} + \lambda \hat{B}) \hat{C} - \hat{C}(\hat{A} + \lambda \hat{B}) \\
+                                           &= \hat{A} \hat{C} - \hat{C} \hat{A} + \lambda(\hat{B} \hat{C} - \hat{C} \hat{B}) \\
+                                           &= [\hat{A}, \hat{C}] + \lambda[\hat{B}, \hat{C}]
+    \end{align*}
+    Linearity in the second argument then follows by applying \textbf{(i)}, the above, and then \textbf{(i)} again.
 \end{enumerate}
-\begin{example} \label{commExample}
+\begin{example}[Commuator of position and momentum] \label{commExample}
   Consider the position and momentum operators $\hat{x}$ and $\hat{p}$ in 1D from \cref{opExamples}.
   For any $\psi \in \mathcal{H}$:
   \begin{align*}
@@ -60,22 +73,48 @@ This has the following properties:
   and so $[\hat{x}, \hat{p}] = i\hbar \hat{I}$ where $\hat{I}$ is the \textit{identity operator}.
 \end{example}
 \begin{definition}[Simultanously diagonalisable]
-  We say that a pair of hermitian operators $\hat{A}$ and $\hat{B}$ are \textit{simultaneously diagonalisable} in $\mathcal{H}$ if there exists a complete basis $\mathcal{H}$ of eigenfunctions $\{\psi_i\}_{i \in I}$ for both $\hat{A}$ and $\hat{B}$ where:
+  We say that a pair of hermitian operators $\hat{A}$ and $\hat{B}$ are \textit{simultaneously diagonalisable} in $\mathcal{H}$ if there exists a complete basis $\mathcal{H}$ of eigenfunctions $\{\psi_i\}_{i \in I}$ for both $\hat{A}$ and $\hat{B}$, i.e.:
   \[
     \hat{A} \psi_i = a_i \psi_i \text{ and } \hat{B} \psi_i = b_i \psi_i
   \]
   for some eigenvalues $a_i, b_i \in \R$.
 \end{definition}
+\begin{remark}[Recap]
+  Specifying that the eigenvalues are real is not an additional restriction, it is just a consequence of $\hat{A}$ and $\hat{B}$ being Hermitian (see \cref{hermProp} \textbf{(i)}).
+\end{remark}
+They key property of simultaneously diagonalisable operators is that their associated observables can be \textit{measured simultaneously}.
+By this, we mean that, provided the measurements are taken in a infinitesimal time period so that there is no time evolution under the TDSE, taking a measurement of one of the observables always \textbf{does not} disturb a measurement of the other observable.
+
+To see this, consider an arbitrary state $\psi \in \mathcal{H}$ and suppose that the operators $\hat{A}$ and $\hat{B}$ have a non-degenerate simultaneous orthonormal eigenbasis $\{\psi_i\}$.
+We then perform the following:
+\begin{enumerate}
+  \item Take a measurement of the observable $A$ on $\psi$.
+    The only possible outcomes of this measurement are $a_i$, each with probability $|(\psi_i, \psi)|^2$.
+    Upon measurement, suppose we obtain $a_k$, then by the projection postulate, immediately after the measurement, $\psi$ collapses to $\psi_k$.
+  \item Now, take a measurement of the observable $B$ on the resulting state, i.e. $\psi_k$.
+    The possible outcomes of this measurement are $b_i$, however their probabilities are $|(\psi_i, \psi_k)|^2 = \delta_{i k}$, i.e. we measure $b_i$ with probability 1.
+    Thus by the projection postulate, $\psi_k$ collapses to $\psi_k$, i.e. it is unchanged by the measurement.
+  \item We now take a measurement of the observable $A$ on the resulting state.
+    By the same logic as in \textbf{(ii)}, we measure $a_k$ with probability 1.
+\end{enumerate}
+Thus if we take a measurement of $A$ on arbitrary state $\psi$, then take a measurement of $B$, and then take a measurement of $A$ again, we will always obtain the same result as in the first measurement of $A$, i.e. measurements of $A$ are unaffected by measurements of $B$ and vice-versa by relabelling.
 \begin{remark}
-  If two hermitian operators are simultaneously diagonalisable, then we can measure the observables related to each operator simultaneously.
+  In the case of simultaneously diagonalisable operators $\hat{A}$ and $\hat{B}$ where some of the eigenstates are degenerate for either one or both of the operators, we can still perform simultaneous measurements.
+
+  As shown in \cref{degenProj}, in the case of degenerate (and in the case of degeneracy 1 i.e. non-degenerate) eigenstates, the projection postulate tells us that $\psi$ collapses to its projection onto the eigenspace corresponding to the result of the measurement.
+  The proof proceeds identically, however, the measurement in step \textbf{(ii)} is no longer necessarily definite (if the eigenspace of $B$ corresponding to the measurement of $A$ is degenerate), however, the state which it collapses to will still be in the same eigenspace of $A$ and so the measurement in step \textbf{(iii)} will still match that of \textbf{(i)}.
 \end{remark}
 \begin{theorem}
   If $\hat{A}$ and $\hat{B}$ are hermitian operators, then they are simultaneously diagonalisable if and only if $[\hat{A}, \hat{B}] = 0$. \label{simDiag}
 \end{theorem}
+\begin{remark}
+  This an analogue of the theorem from IB Linear Algebra that linear commuting linear maps between vector spaces are simultaneously diagonalisable.
+  See the proof provided there for a more precise proof utilising tools from Linear Algebra.
+\end{remark}
 \begin{proof}
   \begin{proofdirection}{Assume $\hat{A}$ and $\hat{B}$ are simultaneously diagonalisable}
-    So there exists a complete basis for $\mathcal{H}$ of joint eigenfunctions $\{\psi_i\}_{i \in I}$ for $\hat{A}$ and $\hat{B}$.
-    So for any $\psi_i$:
+    By assumption there exists a complete basis for $\mathcal{H}$ of joint eigenfunctions $\{\psi_i\}_{i \in I}$ for $\hat{A}$ and $\hat{B}$.
+    For any $\psi_i$ in this basis:
     \begin{align*}
       [\hat{A}, \hat{B}]\psi_i &= \hat{A}\hat{B} \psi_i - \hat{B}\hat{A}\psi_i \\
                                &= (a_i b_i - b_i a_i) \psi_i \\
@@ -85,30 +124,33 @@ This has the following properties:
     \[
       \psi = \sum_{i \in I} c_i \psi_i
     \]
-    and so:
+    Applying the operator $[\hat{A}, \hat{B}]$ to this yields:
     \[
       [\hat{A}, \hat{B}] \psi = \sum_{i \in I} c_i [\hat{A}, \hat{B}] \psi_i = 0
     \]
     Thus for any $\psi \in \mathcal{H}$, $[\hat{A}, \hat{B}]\psi = 0$, i.e. $[\hat{A}, \hat{B}] = 0$.
   \end{proofdirection}
-  \begin{proofdirection}{Assume the commutator is 0}
+  \begin{proofdirection}{Assume $[\hat{A}, \hat{B}] = 0$}
     Since $\hat{A}$ is Hermitian, by \cref{hermProp}, there exists a complete basis $\{\psi_i\}_{i \in I}$for $\mathcal{H}$ eigenfunctions of $\hat{A}$.
 
-    For any $\psi_i$, we see that
+    For any $\psi_i$ with eigenvalue $a_i \in \R$, we see that:
     \[
       0 = [\hat{A}, \hat{B}] \psi_i = \hat{A} \hat{B} \psi_i - \hat{B} \hat{A} \psi_i \implies \hat{A}(\hat{B} \psi_i) = a_i \hat{B} \psi_i
     \]
-    so $\hat{B} \psi_i$ is also an eigenfunction of eigenvalue $a_i$.
-    Thus $\hat{B}$ maps the eigenspace $E_{a_i}$ of $\hat{A}$ with eigenvalue $a_i$ into itself.
-    So for any $\psi \in E_{a_i}$, since $a_i \in \R$:
-    \[
-      (\hat{B}\psi, \psi) = (\lambda \psi, \psi) = (\psi, \lambda \psi) = (\psi, \hat{B}\psi)
-    \]
-    Thus when restricted to the set $E_{a_i}$, $\hat{B}$ is a Hermitian operator on $E_{a_i}$.
-    This holds for all eigenspaces $E_{a_i}$ of $\hat{A}$, thus as $E_{a_i}$ collectively span $\mathcal{H}$, $\{\psi_i\}$ is also a basis of eigenfunctions of $\hat{B}$.
+    so $\hat{B} \psi_i$ is also an eigenfunction of $\hat{A}$ with eigenvalue $a_i$.
+    Thus $\hat{B}$ maps the eigenspace $E_{a_i}$ of $\hat{A}$ into itself.
+
+    We now consider the restriction $\at{\hat{B}}{E_{a_i}}: E_{a_i} \to E_{a_i}$.
+    Clearly as $\hat{B}$ is Hermitian, so is its restriction.
+    Applying \cref{hermProp} \textbf{(iii)} to this restriction, we obtain an orthonormal basis for $E_{a_i}$ consisting of eigenvectors of the restriction, which are also eigenvectors of $\hat{B}$.
+    Moreover, since these basis vectors are in $E_{a_i}$, they are eigenvectors of $\hat{A}$ also.
+
+    So for each eigenspace $E_{a_i}$ of $\hat{A}$ we can obtain a simultaneous eigenbasis for $E_{a_i}$ of $\hat{A}$ and $\hat{B}$.
+    Taking the union of these eigenbases, we obtain an orthonormal basis for $\mathcal{H}$ as we knew already that collectively $E_{a_i}$ for all eigenvalues $a_i$ spanned $\mathcal{H}$ and this process clearly produces a basis which shares the same span.
   \end{proofdirection}
 \end{proof}
-\section{Heisenberg Uncertainty Principle} \label{HUP}
+\section{Uncertainty in Measurements}
+\subsection{Definition and Properties}
 \begin{definition}[Uncertainty]
   The \textit{uncertainty} in the measurement of an observable $A$ on a state $\psi$ is defined as:
   \[
@@ -135,16 +177,19 @@ Thus we we can also write the uncertainty as:
 \[
   \Delta_{\psi} A = \sqrt{\langle \hat{A}^2 \rangle_{\psi} - \langle \hat{A} \rangle_{\psi}^2}
 \]
-We would like to check that $\Delta_{\psi} A$ is always real.
+We would like to check that $\Delta_{\psi} A$ is always real, i.e. $(\Delta_{\psi} A)^2 \geq 0$.
 \begin{lemma}
-  For an observable $A$ and state $\psi$:
+  For an observable $A$ associated with a Hermitian operator $\hat{A}$ and state normalised state $\psi$, we have:
   \begin{enumerate}
     \item $(\Delta_{\psi} A)^2 \geq 0$.
     \item $(\Delta_{\psi} A)^2 = 0$ if and only if $\psi$ is an eigenstate of $A$.
   \end{enumerate}
 \end{lemma}
+\begin{remark}
+  \textbf{(ii)} reflects the fact that eigenstates of $\hat{A}$ are the only states which have definite measurements of $A$.
+\end{remark}
 \begin{proof}[\textbf{i}]
-  To show that it is non-negative, we can write:
+  To show that $(\Delta_{\psi} A)^2$ is non-negative, we can write:
   \begin{align*}
     (\Delta_{\psi} A)^2 &= (\psi, (\hat{A} - \langle \hat{A} \rangle_{\psi} \hat{I})^2 \psi)  \\
                         &= ((\hat{A} - \langle \hat{A} \rangle_{\psi} \hat{I})\psi, (\hat{A} - \langle \hat{A} \rangle_{\psi} \hat{I})\psi) \text{ since $\hat{A}$ and $\hat{I}$ are hermitian} \\
@@ -162,7 +207,7 @@ We would like to check that $\Delta_{\psi} A$ is always real.
     Since this inner product is positive definite, we must have $\phi \equiv 0$ and thus $\hat{A} \psi = \langle \hat{A} \rangle_{\psi} \psi$, i.e. $\psi$ is an eigenstate of $A$ with eigenvalue $\langle \hat{A} \rangle_{\psi}$.
   \end{proofdirection}
   \begin{proofdirection}{Assume $\psi$ is an eigenstate}
-    Let $\psi$ be an eigenstate with eigenvalue $a$.
+    Let $\psi$ be a normalised eigenstate with eigenvalue $a$.
     We have:
     \[
       \langle \hat{A} \rangle_{\psi} = (\psi, \hat{A} \psi) = (\psi, a \psi) = a (\psi, \psi) = a
@@ -177,9 +222,15 @@ We would like to check that $\Delta_{\psi} A$ is always real.
     \]
   \end{proofdirection}
 \end{proof}
-\begin{lemma}
-  If $\psi, \phi \in \mathcal{H}$, then $|(\phi, \psi)|^2 \leq (\phi, \phi)(\psi, \psi)$ with equality if and only if $\psi = e^{i\alpha}\phi$ for some $\alpha \in \R$. \label{csIneq}
+\begin{lemma}[Cauchy-Schwarz Inequality]
+  If $\psi, \phi \in \mathcal{H}$, then $|(\phi, \psi)|^2 \leq (\phi, \phi)(\psi, \psi)$ with equality if and only if $\psi = c\phi$ for some $c \in \C$. \label{csIneq}
 \end{lemma}
+\begin{remark}[Remarks]
+  \begin{itemize}
+    \item Since $(\mathcal{H}, (\argdot, \argdot))$ forms an inner product space, this is also immediate as a result of the Cauchy-Schwarz inequality on a general inner product space from IB Linear Algebra.
+    \item If we have equality and $\psi, \phi$ are both normalised, then we must have $\psi = e^{i\alpha} \phi$ for some $\alpha \in \R$, i.e. the state $\psi$ and $\phi$ are physically equivalent.
+  \end{itemize}
+\end{remark}
 \begin{proof}
   For any $c \in \C$, we have:
   \[
@@ -190,17 +241,19 @@ We would like to check that $\Delta_{\psi} A$ is always real.
     0 &\leq (\psi, \psi) - 2 \cdot \frac{|(\psi, \phi)|^2}{(\phi, \phi)} + \frac{|(\psi, \phi)|^2}{(\phi, \phi)} \\
     \implies |(\psi, \phi)|^2 &\leq (\phi, \phi)(\psi, \psi)
   \end{align*}
-  By how we arrived at the result, we have equality if and only if $\norm{\psi - c\phi} = 0 \iff \psi = c \phi$.
-  Since both $\psi$ and $\phi$ are normalised, we must have $|c| = 1$, i.e. $c = e^{i\alpha}$ for some $\alpha \in \R$.
+  By virtue of how we arrived at the above, we have equality if and only if $\norm{\psi - c\phi} = 0 \iff \psi = c \phi$.
 \end{proof}
+\subsection{Generalised Uncertainty Theorem}\label{HUP}
+Before we can prove the generalised uncertainty theorem, we first need a few preliminary definitions and lemmas.
 \begin{definition}[Anti-Commutator]
-  The \textit{anti-commutator} of the operators $\hat{A}$ and $\hat{B}$ is defined as:
+  We define the \textit{anti-commutator} of the operators $\hat{A}$ and $\hat{B}$ as:
   \[
     \{\hat{A},  \hat{B}\} = \hat{A} \hat{B} + \hat{B} \hat{A}
   \]
+  As with the commutator, this is another operator $\mathcal{H} \to \mathcal{H}$.
 \end{definition}
 \begin{lemma}[Hermitian conjugates of commutators]
-  For operators $\hat{A}$ and $\hat{B}$:
+  For operators $\hat{A}$ and $\hat{B}$ which are not necessarily Hermitian, we have:
   \begin{enumerate}
     \item $[\hat{A}, \hat{B}]^{\dag} = -[\hat{A}^{\dag}, \hat{B}^{\dag}]$
     \item $\{\hat{A}, \hat{B}\}^{\dag} = \{\hat{A}^{\dag}, \hat{B}^{\dag}\}$
@@ -226,13 +279,13 @@ We would like to check that $\Delta_{\psi} A$ is always real.
   \end{align*}
 \end{proof}
 \begin{remark}
-  In the case of Hermitian $\hat{A}$ and $\hat{B}$, these reduce to:
+  In the case of Hermitian $\hat{A}$ and $\hat{B}$, the above reduce to:
   \begin{equation}
     [\hat{A}, \hat{B}]^{\dag} = - [\hat{A}, \hat{B}] \text{ and } \{\hat{A}, \hat{B}\}^{\dag} = \{\hat{A}, \hat{B}\} \label{commHerm}
   \end{equation}
 \end{remark}
 \begin{theorem}[Generalised uncertainty theorem]
-  If $A$ and $B$ are observables and $\psi \in \mathcal{H}$, then:
+  If $A$ and $B$ are observables associated with Hermitian operators $\hat{A}$ and $\hat{B}$ respectively and $\psi \in \mathcal{H}$ is normalised, then:
   \[
     (\Delta_{\psi} A)(\Delta_{\psi} B) \geq \frac{1}{2} |(\psi, [\hat{A}, \hat{B}]\psi)|
   \]
@@ -242,7 +295,7 @@ We would like to check that $\Delta_{\psi} A$ is always real.
   \[
     (\Delta_{\psi} A)^2 = (\psi, (\hat{A}')^2 \psi) = (\hat{A}'\psi, \hat{A}' \psi)
   \]
-  Define $\hat{B}'$ analogously so that $(\Delta_{\psi} B)^2 = (\hat{B}' \psi, \hat{B}'\psi)$.
+  and define $\hat{B}'$ analogously so that $(\Delta_{\psi} B)^2 = (\hat{B}' \psi, \hat{B}'\psi)$.
 
   Using \cref{csIneq}, we have:
   \begin{align*}
@@ -255,34 +308,33 @@ We would like to check that $\Delta_{\psi} A$ is always real.
   \]
   so:
   \begin{equation}
-    (\Delta_{\psi} A)^2 \geq \frac{1}{4} |(\psi, [\hat{A}', \hat{B}']\psi) + (\psi, \{\hat{A}', \hat{B}'\}\psi)| \label{absEqn} \tag{\dag}
+    (\Delta_{\psi} A)^2 \geq \frac{1}{4} |(\psi, [\hat{A}', \hat{B}']\psi) + (\psi, \{\hat{A}', \hat{B}'\}\psi)|^2 \label{absEqn} \tag{\dag}
   \end{equation}
   We then see that:
   \begin{align*}
     (\psi, [\hat{A}', \hat{B}'] \psi) &= ([\hat{A}', \hat{B}']^{\dag} \psi, \psi) \text{ by definition (\cref{hermConjDef})} \\
                                       &= -([\hat{A}', \hat{B}'] \psi, \psi) \text{ by \cref{commHerm}} \\
                                       &= -(\psi, [\hat{A}', \hat{B}']\psi)^{*} \text{ by hermitianity of $(\argdot, \argdot)$} \\
-    \implies \Re[(\psi, [\hat{A}', \hat{B}'] \psi)] &= 0
+    \implies \Re[(\psi, [\hat{A}', \hat{B}'] \psi)] &= 0 \text{ i.e. it is purely imaginary}
   \end{align*}
   and similarly:
   \begin{align*}
     (\psi, \{\hat{A}', \hat{B}'\} \psi) &= (\{\hat{A}', \hat{B}'\}^{\dag} \psi, \psi) \text{ by definition (\cref{hermConjDef})} \\
                                         &= (\{\hat{A}', \hat{B}'\} \psi, \psi) \text{ by \cref{commHerm}} \\
                                         &= (\psi, \{\hat{A}', \hat{B}'\}\psi)^{*} \text{ by hermitianity of $(\argdot, \argdot)$} \\
-    \implies (\psi, \{\hat{A}', \hat{B}'\} \psi) &\in \R
+    \implies (\psi, \{\hat{A}', \hat{B}'\} \psi) &\in \R \text{ i.e. it is purely real}
   \end{align*}
   This makes the modulus in \cref{absEqn} particularly easy to compute:
   \begin{align*}
-    (\Delta_{\psi} A)^2 &\geq \frac{1}{4}(|(\psi, [\hat{A}', \hat{B}']\psi) + (\psi, \{\hat{A}', \hat{B}'\}\psi)|) \\
+    (\Delta_{\psi} A)^2 &\geq \frac{1}{4}|(\psi, [\hat{A}', \hat{B}']\psi) + (\psi, \{\hat{A}', \hat{B}'\}\psi)|^2 \\
                         &= \frac{1}{4}(\psi, [\hat{A}', \hat{B}']\psi)^2 + \frac{1}{4}(\psi, \{\hat{A}, \hat{B}\}\psi)^2 \\
                         &\geq \frac{1}{4}(\psi, [\hat{A}', \hat{B}']\psi)^2
   \end{align*}
-  Converting back to $\hat{A}$ and $\hat{B}$ we see that:
+  To converting back to $\hat{A}$ and $\hat{B}$, we observe that:
   \begin{align*}
     [\hat{A}', \hat{B}'] &= [\hat{A} - \langle \hat{A} \rangle_{\psi} \hat{I}, \hat{B} - \langle \hat{B} \rangle_{\psi} \hat{I}] \\
-                         &= (\hat{A} - \langle \hat{A} \rangle_{\psi} \hat{I})(\hat{B} - \langle \hat{B} \rangle_{\psi} \hat{I}) - (\hat{B} - \langle \hat{B} \rangle_{\psi} \hat{I})(\hat{A} - \langle \hat{A} \rangle_{\psi} \hat{I})(\hat{B} - \langle \hat{B} \rangle_{\psi} \hat{I}) \\
-                         &= \hat{A} \hat{B} - \hat{B} \hat{A} \text{ as $\hat{I}$ commutes with everything} \\
-                         &= [\hat{A}, \hat{B}]
+                         &= [\hat{A}, \hat{B}] - \langle \hat{A} \rangle_{\psi} [\hat{I}, \hat{B}] - \langle \hat{B} \rangle_{\psi} [\hat{A}, \hat{I}] + \langle \hat{A} \rangle_{\psi} \langle \hat{B} \rangle_{\psi} [\hat{I}, \hat{I}] \\
+                         &= [\hat{A}, \hat{B}] \text{ as $\hat{I}$ commutes with everything}
   \end{align*}
   Thus, after taking taking square roots, we obtain:
   \[
@@ -292,27 +344,28 @@ We would like to check that $\Delta_{\psi} A$ is always real.
 \end{proof}
 The above has some important consequences:
 \begin{enumerate}
-  \item If $[\hat{A}, \hat{B}] = 0$, i.e. $\hat{A}$ and $\hat{B}$ commute, then $A$ and $B$ can be measured simultaneously with arbitrary precision on $\psi$
+  \item If $[\hat{A}, \hat{B}] = 0$, i.e. $\hat{A}$ and $\hat{B}$ commute, then by the above $(\Delta_{\psi} A)(\Delta_{\psi} B) \geq 0$, reflecting the fact that $A$ and $B$ can be measured simultaneously with arbitrary precision on $\psi$.
   \item Taking $\hat{A} = \hat{x}$ and $\hat{B} = \hat{p}$, we saw in \cref{commExample} that $[\hat{x}, \hat{p}] = i\hbar\hat{I}$ and so:
     \[
       (\Delta_{\psi} x)(\Delta_{\psi} p) \geq \frac{1}{2}|i\hbar(\psi, \psi)| = \frac{\hbar}{2}
     \]
     This is the \textit{Heisenberg uncertainty principle} that we saw when studying the Gaussian wavepacket in \cref{hUncertWP}.
-  \item Recall that when $\psi = \psi_{\text{GP}}$, we have:
+  \item Recall from \cref{gpUnc} that when $\psi = \psi_{\text{GP}}$, at $t = 0$, we have:
     \[
-      (\Delta_{\psi_{\text{GP}}} x)(\Delta_{\psi_{\text{GP}}} p) = \frac{\hbar}{2} \text{ at } t =0
+      (\Delta_{\psi_{\text{GP}}} x)(\Delta_{\psi_{\text{GP}}} p) = \frac{\hbar}{2}
     \]
-    i.e. $\psi_{\text{GP}}$ is a state of minimal uncertainty.
+    i.e. $\psi_{\text{GP}}(x, 0)$ is a state of minimal uncertainty.
     We can in fact show that $\psi$ is a state of minimal uncertainty if and only if $\hat{x} \psi = ia\hat{p} \psi$ for some $a \in \R$.
-    Which in turn is equivalent to $\psi(x) = Ce^{-bx^2}$ for some $C \in \C$ and $b \in \R^{+}$.
-  \item There exists states for which $\Delta_{\psi} p = 0$ and $\Delta_{\psi} x = \infty$.
+    This in turn is equivalent to $\psi(x) = Ce^{-bx^2}$ for some $C \in \C$ and $b \in \R$.
+  \item We can construct states for which $\Delta_{\psi} p = 0$ and $\Delta_{\psi} x = \infty$.
 \end{enumerate}
 \section{Ehrenfest Theorem} \label{ehrenfest}
 \begin{theorem}[Ehrenfest]
-  The expectation value of $\hat{A}$ on a state $\psi$ evolves according to:
+  The expectation value of a Hermitian operator $\hat{A}$ on a normalised state $\psi$ evolves according to:
   \[
     \deriv{}{t}\langle \hat{A} \rangle_{\psi} = \frac{i}{\hbar} \langle [\hat{H}, \hat{A}] \rangle_{\psi} + \left\langle \pderiv{\hat{A}}{t} \right\rangle_{\psi}
   \]
+  where by $\partial \hat{A} / \partial t$ we mean operator obtained upon differentiation of the \textbf{explicit $t$ dependence} in the operator $\hat{A}$.
 \end{theorem}
 \begin{proof}[In 1D]
   Differentiating under the integral sign, we obtain:
@@ -337,14 +390,14 @@ The above has some important consequences:
   as required.
 \end{proof}
 \begin{example}[Comparison to classical mechanics]
-  Upon substituting in various operators for $\hat{A}$, we see that the expectation values satisfy results which we know from classical mechanics:
+  Upon substituting in various operators for $\hat{A}$, we can show that the expectation values satisfy results which we know from classical mechanics:
   \begin{enumerate}
     \item If we take $\hat{A} = \hat{H}$, then $\langle \hat{A} \rangle = \langle \hat{H} \rangle = E$, so this becomes $\deriv{E}{t} = 0$, i.e. the conservation of total energy.
-    \item If we take $\hat{A} = \hat{P}$ then:
+    \item If we take $\hat{A} = \hat{p}$, then we obtain:
       \[
         \deriv{}{t}\langle \hat{p} \rangle_{\psi} = - \left\langle \deriv{U}{x} \right\rangle_{\psi} \\
       \]
-      where $U(x)$ is the potential.
+      where $U(x)$ is the potential used in $\hat{H}$.
       This is the quantum version of the classical relation $\deriv{p}{t} = - \deriv{U}{x} = F$.
     \item If we take $\hat{A} = \hat{x}$ then:
       \[
@@ -352,6 +405,7 @@ The above has some important consequences:
       \]
       This is the quantum version of the classical relation $p = mv$.
   \end{enumerate}
+  Proofs of the above are given as exercises on Example Sheet 3.
 \end{example}
 \section{Harmonic Oscillator Revisited} \label{harmonicLadder}
 \nonexaminable
@@ -361,16 +415,16 @@ Recall from \cref{harmonicSec} that the potential for the quantum harmonic oscil
 \]
 Recall also from \cref{opExamples} that we can write the Hamiltonian as:
 \[
-  \hat{H} = \frac{\hat{p}^2}{2m} + U(x)
+  \hat{H} = \frac{\hat{p}^2}{2m} + \hat{U}
 \]
-Thus Hamiltonian for the quantum harmonic oscillator can be written as:
+and so the Hamiltonian for the quantum harmonic oscillator can be written as:
 \[
   \hat{H} = \frac{\hat{p}^2}{2m} + \frac{1}{2}m \omega^2 \hat{x}^2
 \]
-We first notice that, in this case, we can factorise the operator $\hat{H}$ as:
+We first notice that, under this potential we can factorise the operator $\hat{H}$ as:
 \begin{align*}
   \hat{H} &= \frac{1}{2m} (\hat{p} + i \omega m \hat{x})(\hat{p} - im \omega \hat{x}) + \frac{i\omega}{2}(\hat{p} \hat{x} - \hat{x} \hat{p}) \\
-          &= \frac{1}{2m} (\hat{p} + i \omega m \hat{x})(\hat{p} - im \omega \hat{x}) + \frac{\hbar \omega}{2} \hat{I} \text{ using \cref{commExample}}
+          &= \frac{1}{2m} (\hat{p} + i \omega m \hat{x})(\hat{p} - im \omega \hat{x}) + \frac{\hbar \omega}{2} \hat{I} \text{ from \cref{commExample}}
 \end{align*}
 \begin{definition}[Harmonic oscillator ladder operators]
   For this problem, we define the \textit{ladder operators} as:
@@ -378,22 +432,23 @@ We first notice that, in this case, we can factorise the operator $\hat{H}$ as:
     \hat{a} &= \frac{1}{\sqrt{2m}}(\hat{p} - im\omega \hat{x}) \\
     \hat{a}^{\dag} &= \frac{1}{\sqrt{2m}}(\hat{p} + im\omega \hat{x})
   \end{align*}
+  These are individually called the \textit{lowering} and \textit{raising} operators respectively.
 \end{definition}
 \begin{remark}
-  Since $\hat{p}$ and $\hat{x}$ are hermitian operators, we see that $\hat{a}$ and $\hat{a}^{\dag}$ are actually hermitian conjugates of one another.
+  Since $\hat{p}$ and $\hat{x}$ are hermitian operators and $(i\hat{I})^{\dag} = -i \hat{I}$, we see that $\hat{a}$ and $\hat{a}^{\dag}$ are actually hermitian conjugates of one another.
 \end{remark}
 With this, we can write $\hat{H}$ as:
-\[
-  \hat{H} = \hat{a}^{\dag} \hat{a} + \frac{\hbar \omega}{2}\hat{I}
-\]
-We now want to compute the commutators between the three operators $\hat{a}, \hat{a}^{\dag}$ and $\hat{H}$.
+\begin{equation}
+  \hat{H} = \hat{a}^{\dag} \hat{a} + \frac{\hbar \omega}{2}\hat{I} \label{HLadder}
+\end{equation}
+We now wish to compute the commutators between the three operators $\hat{a}$, $\hat{a}^{\dag}$, and $\hat{H}$.
 From \cref{commExample}, we know that $[\hat{x}, \hat{p}] = i\hbar \hat{I}$ and so:
 \begin{align*}
   [\hat{a}, \hat{a}^{\dag}] &= \frac{1}{2m}[\hat{p} - im\omega\hat{x}, \hat{p} + im\omega\hat{x}] \\
                             &= \frac{1}{2m}([\hat{p}, \hat{p}] - im\omega[\hat{x}, \hat{p}] + im\omega[\hat{p}, \hat{x}] - (im\omega)^2[\hat{x}, \hat{x}]) \\
                             &= \frac{1}{2m}(-2im\omega[\hat{x}, \hat{p}]) \\
-                            &= -i\omega \cdot i\hbar\hat{I} \\
-                            &= \hbar \omega \hat{I} \\
+                            &= -i\omega \cdot i\hbar\hat{I} \text{ from \cref{commExample}} \\
+                            &= \hbar \omega \hat{I}
 \end{align*}
 Using the properties of the commutator from \cref{commSec}, we have:
 \begin{align*}
@@ -404,7 +459,7 @@ Using the properties of the commutator from \cref{commSec}, we have:
                      &= -\hbar\omega\hat{I} \hat{a} \\
                      &= -\hbar \omega \hat{a}
 \end{align*}
-Finally:
+Finally, we see that:
 \begin{align*}
   [\hat{H}, \hat{a}^{\dag}] &= \left[\hat{a}^{\dag} \hat{a} + \frac{\hbar\omega}{2}\hat{I}, \hat{a}^{\dag}\right] \\
                             &= [\hat{a}^{\dag} \hat{a}, \hat{a}^{\dag}] \\
@@ -412,9 +467,9 @@ Finally:
                             &= \hat{a}^{\dag} \hbar \omega \hat{I} \\
                             &= \hbar \omega \hat{a}^{\dag}
 \end{align*}
-Suppose that $\chi$ is an eigenstate of $\hat{H}$ with eigenvalue $E$, i.e. $\hat{H} \chi = E \chi$.
+Now, suppose that $\chi$ is an energy eigenstate of $\hat{H}$ with energy eigenvalue $E$, i.e. $\hat{H} \chi = E \chi$.
 Since $\hat{a}$ is an operator, $\hat{a} \chi$ is just another state.
-Using $\hat{H}$, we can calculate its energy:
+Applying $\hat{H}$ to this, we see that:
 \begin{align*}
   \hat{H}(\hat{a} \chi) &= \hat{H} \hat{a} \chi \\
                         &= \hat{H} \hat{a} \chi - \hat{a} \hat{H} \chi + \hat{a} \hat{H} \chi \\
@@ -422,25 +477,29 @@ Using $\hat{H}$, we can calculate its energy:
                         &= -\hbar \omega(\hat{a} \chi) + E(\hat{a} \chi) \\
                         &= (E - \hbar \omega) (\hat{a} \chi)
 \end{align*}
-and similarly for the state $\hat{a}^{\dag} \chi$:
+i.e. $\hat{a} \chi$ is an energy eigenstate with energy eigenvalue $E - \hbar \omega$.
+Similarly for the state $\hat{a}^{\dag} \chi$:
 \[
   \hat{H}(\hat{a}^{\dag} \chi) = (E + \hbar \omega)(\hat{a}^{\dag} \chi)
 \]
-So $\hat{a} \chi$ is an eigenstate of $\hat{H}$ with eigenvalue $E - \hbar \omega$ and $\hat{a}^{\dag} \chi$ is an eigenstate of $\hat{H}$ with eigenvalue $E + \hbar \omega$.
-Looking at \cref{energyOsc} from when we first considered this problem, we see that $\hbar \omega$ are the steps between energy quanta that are possible for solutions.
-So $\hat{a}$ transforms $\chi$ to the state with energy one quanta higher, and $\hat{a}$ transforms $\chi$ to the state with energy one quanta lower.
+i.e. $\hat{a}^{\dag} \chi$ is an energy eigenstate with energy eigenvalue $E + \hbar \omega$.
+
+Looking at \cref{energyOsc} from when we first considered this problem, we see is the fixed step $\hbar \omega$ are the steps between the possible energy quanta.
+Thus $\hat{a}$ transforms an energy eigenstate $\chi$ to the energy eigenstate state with energy one quanta higher, and $\hat{a}$ transforms $\chi$ to the energy eigenstate with energy one quanta lower.
 This is why $\hat{a}$ and $\hat{a}^{\dag}$ are known as ladder operators.
 
 We can apply $\hat{a}$ and $\hat{a}^{\dag}$ multiple times to yield:
 \begin{align*}
-  (\hat{a}^{n} \chi) &\to \text{eigenstate of $\hat{H}$ with eigenvalue } E - n \hbar \omega \\
-  ([\hat{a}^{\dag}]^{n} \chi) &\to \text{eigenstate of $\hat{H}$ with eigenvalue } E + n \hbar \omega \\
+  (\hat{a}^{n} \chi) &\to \text{energy eigenstate  with eigenvalue } E - n \hbar \omega \\
+  ([\hat{a}^{\dag}]^{n} \chi) &\to \text{energy eigenstate with eigenvalue } E + n \hbar \omega
 \end{align*}
-If it were true that $\hat{a}^{n} \chi$ was never 0, then we could always find an eigenfunction with arbitrarily low energy, i.e. there would be no ground state.
-However, since this potential is always positive and kinetic energy is always positive, we must have $E \geq 0$, i.e. $\langle \hat{H} \rangle_{\chi} \geq 0$.
-Thus we cannot have an eigenstate of arbitrarily low energy and thus we must have a group state.
+The one caveat is if $E \pm n \hbar \omega$ becomes 0, as then the resulting state is the null state, which is not an eigenstate.
 
-So we want to find an eigenstate $\chi_0$ such that $\hat{a} \chi_0 = 0$:
+Thus if $\hat{a}^{n} \chi$ was never 0, then we could always find an eigenfunction with arbitrarily low energy, i.e. there would be no ground state.
+However by the remark in \cref{UMinRemark}, we must have $E \geq 0$, i.e. we cannot have an eigenstate of arbitrarily low energy and thus we must have a ground state.
+
+To find the ground state, we want to find want to find an eigenstate $\chi_0$ of $\hat{H}$ such that $\hat{a} \chi_0 = 0$, i.e. when we apply the lowering operator $\hat{a}$, we obtain the null state.
+For $\chi_0$ to satisfy $\hat{a} \chi_0 = 0$, we must have:
 \begin{align*}
   \hat{a} \chi_0 &= 0 \\
   \iff \frac{1}{\sqrt{2m}}(\hat{p} - im\omega\hat{x})\chi_0 &= 0 \\
@@ -448,14 +507,12 @@ So we want to find an eigenstate $\chi_0$ such that $\hat{a} \chi_0 = 0$:
   \iff \chi_0(x) = Ce^{-m\omega x^2/2\hbar} \text{ for some } C \in \C
 \end{align*}
 where we can pick $C \in \C$ so that $\chi_0$ is normalised since $e^{-m\omega x^2/2}$ is square integrable.
-
-To find the energy of $\chi_0$:
+Applying $\hat{H}$ from \cref{HLadder} to $\chi_0$, we see that:
 \begin{align*}
   \hat{H} \chi_0 &= \hat{a}^{\dag} \hat{a} \chi_0 + \frac{\hbar \omega}{2} \hat{I} \chi_0 \\
                  &= \frac{\hbar \omega}{2} \chi_0
 \end{align*}
-Thus the eigenvalue of $\chi_0$ under $\hat{H}$ $\hbar\omega/2$.
-Thus $E_0 = \hbar \omega/2$ which agrees with what we saw in \cref{energyOsc}.
+i.e. $\chi_0$ is an energy eigenstate with energy eigenvalue $E_0 =  \hbar \omega/2$.
 
 To find eigenstates with $E > E_0$, we just apply the upwards ladder operator $n$ times to $\chi_0$:
 \begin{align*}
@@ -463,10 +520,16 @@ To find eigenstates with $E > E_0$, we just apply the upwards ladder operator $n
          &= \frac{1}{(2m)^{n/2}} (\hat{p} + imx\omega \hat{x})^{n}\chi_0 \\
          &= \frac{C}{(2m)^{n/2}} \left(-i\hbar \pderiv{}{x} + im\omega x\right)^{n} e^{-m\omega x^2/2\hbar}
 \end{align*}
-which is reminiscent of \cref{hermGen} used to generate Hermite polynomials.
-Since $E_0 = \hbar\omega/2$, using the properties of the ladder operator $\hat{a}^{\dag}$ as derived above, $\chi_n$ will have energies given by:
+which is reminiscent of \cref{hermGen} which is used to generate the Hermite polynomials.
+Since $E_0 = \hbar\omega/2$, using the properties of the ladder operator $\hat{a}^{\dag}$ as derived above, $\chi_n$ will have energy eigenvalues given by:
 \[
   E_n = \frac{\hbar \omega}{2} + n\hbar \omega = \left(n + \frac{1}{2}\right)\hbar\omega
 \]
 which is exactly as in \cref{energyOsc}.
+
+Suppose that we have an energy eigenstate $\chi$ with energy eigenvalue $E \neq (n + 1/2)\hbar \omega$ for any $n \in \N_0$.
+We know that we must have $E \geq 0$, however, either $E < 0$ already which is a contradiction, or we apply the lowering operator $\hat{a}$ repeatedly until $E - k \hbar \omega < 0$.
+By the argument above, $\hat{a} \psi = 0$ if and only if $\psi$ is a multiple of $\chi_0$ and so will always be able to an eigenstate with energy $E - k \hbar \omega < 0$.
+Thus we can always construct an energy eigenstate with negative energy, a contradiction.
+So $\chi_n$ and $E_n$ must be all the energy eigenstates and their respective eigenvalues (up to normalisation).
 \end{document}
