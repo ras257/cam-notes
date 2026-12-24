@@ -20,7 +20,7 @@ These are states which are normalisable, i.e. their modulus squared (or equivale
 Such states therefore correspond to particles whose position probability is negligible outside a particular region of space.
 Note that the same potential can lead to both bound and \textit{scattering states} (discussed later) depending on energy eigenvalue we look for.
 
-\begin{remark}
+\begin{remark} \label{boundEnergyRmk}
   \nonexaminable
   It can be shown that if we look for energy eigenstates with energy $E$ that satisfies $E < U(-\infty)$ and $E < U(+\infty)$, we will be able to find bound states, otherwise, if $E > U(+\infty)$ or $E > U(-\infty)$, then we will be able to find scattering states.
 \end{remark}
@@ -378,7 +378,7 @@ As mentioned, the eigenfunctions must be either even or odd functions of $\xi$.
 If $f$ is an odd function, i.e. $f(\xi) = -f(-\xi)$, then taking $\xi = 0$ tells us that $a_0 = 0$, giving $a_n = 0$ for all even $n$.
 If $f$ is instead an even function, i.e. $f(\xi) = f(-\xi)$, then its derivative $f'(\xi) = -f'(-\xi)$ is even, so taking $\xi = 0$ tells us that $a_1 = 0$, giving $a_n = 0$ for all odd $n$.
 \begin{proposition}
-  If the series solution for $f(\xi)$ does not terminate, then $\chi(\xi)$ is not normalisable.
+  If the series solution for $f(\xi)$ does not terminate, then $\chi(\xi)$ is not normalisable. \label{termProp1}
 \end{proposition}
 \begin{proof}
   Suppose for contradiction that the series solution for $f$ does not terminate.

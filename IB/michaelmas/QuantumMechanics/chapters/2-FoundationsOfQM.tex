@@ -710,7 +710,7 @@ With this definition we see that expectation is linear, that is, for a normalise
                                                    &= a_1 (\psi, \hat{A} \psi) + a_2 (\psi, \hat{B} \psi) \text{ using linearity in the second argument} \\
                                                    &= a_1 \langle \hat{A} \rangle_{\psi} + a_2 \langle \hat{B} \rangle_{\psi}
 \end{align*}
-\section{Time Independent Schr\"odinger Equation}
+\section{Time Independent Schr\"odinger Equation} \label{1DTISE}
 Recall the 1D version of the TDSE from \cref{1DTDSE}:
 \begin{align*}
   i \hbar \pderiv{\psi}{t}(x, t) &= - \frac{\hbar^2}{2m} \pderiv[2]{\psi}{x}(x, t) + U(x)\psi(x, t) \\
@@ -729,7 +729,7 @@ Substituting this in:
   \implies \frac{1}{T(t)} i \hbar \pderiv{T(t)}{t} &= \frac{\hat{H} \chi(x)}{\chi(x)}
 \end{align*}
 The right hand side of this depends only on $t$ and the left hand side of this depends only on $x$, thus both sides must be equal to a constant, say $E$.
-Thus we obtain the following two equations
+Thus we obtain the following two equations:
 \begin{align}
   \frac{1}{T} i \hbar \pderiv{T}{t} &= E \nonumber \\
   \text{and } \hat{H} \chi &= E \chi \label{TISE}
